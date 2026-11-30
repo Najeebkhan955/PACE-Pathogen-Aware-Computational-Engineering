@@ -1,0 +1,39 @@
+{
+  "source_phase8_sha256": "9daf9f932a07ec46121e9e65508c11d68874ceae5d771ec8dd7a3961342edeea",
+  "trained_model_source": "Full Phase 9 refitted PACE 90D models, same 7 prediction models for both optimizers",
+  "seeds": [
+    7,
+    29,
+    41,
+    53,
+    67,
+    79,
+    97,
+    113,
+    131,
+    149
+  ],
+  "unique_evaluation_budget_per_algorithm_per_seed": 9000,
+  "population": 240,
+  "maximum_generations": 45,
+  "initial_population": "Matched via same seed; same random_seq function, objective-independent",
+  "archive_selection": "Both algorithms: all evaluated unique sequences and the identical feasibility/diversity rules",
+  "selection_policies": [
+    "scalar ranking by original full PACE fitness",
+    "4D Pareto crowding then scalar fallback"
+  ],
+  "Pareto_4D": [
+    "mean log10MIC",
+    "worst log10MIC",
+    "negative log10 selectivity",
+    "3mer known-corpus similarity"
+  ],
+  "NSGA2_constraint_rules": "P(AMP)>=0.9; worst MIC<=32uM; TI>=10; known similarity<0.55",
+  "hypervolume_3D_reference": [
+    1.505149978319906,
+    1.505149978319906,
+    -1.0
+  ],
+  "comparison_scope": "In silico; MIC, hemolysis and selectivity are all predictions, no biological validation",
+  "important": "Different numbers of generations are allowed to achieve exactly the same 9000 unique-evaluation budget."
+}
