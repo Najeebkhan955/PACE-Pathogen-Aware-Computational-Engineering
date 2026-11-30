@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from sklearn.metrics import (roc_auc_score, average_precision_score, matthews_corrcoef,
                              accuracy_score, f1_score, confusion_matrix, roc_curve,
                              precision_recall_curve)
-W = '/home/claude/work/'
+from paths import W
 MEMBERS = ['GB', 'ET', 'SVM', 'RF']
 LABEL = 'Soft-voting ensemble'
 
@@ -47,9 +47,11 @@ Xtr = np.load(W + 'Xtr.npy')
 Xfull, yfull = np.vstack([Xtr, Xte]), np.concatenate([ytr, yte])
 import importlib
 mod = importlib.import_module('02b_classify_one') if False else None
-sys.path.insert(0, '/home/claude/scripts')
-from importlib.machinery import SourceFileLoader
-b = SourceFileLoader('b', '/home/claude/scripts/02b_classify_one.py').load_module()
+import importlib.util
+_runner_path = os.path.join(os.path.dirname(__file__), '02b_classify_one.py')
+_spec = importlib.util.spec_from_file_location('pace_classifier_runner', _runner_path)
+b = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(b)
 final = {}
 for k in MEMBERS:
     m = b.build(k); m.fit(Xfull, yfull); final[k] = m
