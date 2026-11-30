@@ -2,18 +2,19 @@
 
 ## Scope and data availability
 
-The original PACE scripts are preserved in this directory. Their paths have been made portable through `paths.py`; the pipeline now uses repository-relative defaults and supports environment overrides.
+The original PACE scripts are preserved in this directory. Paths are managed by `paths.py` and default to repository-relative locations.
 
-The upstream training datasets are **not bundled** in this repository. Obtain the source datasets from the repositories listed below, record their commit/version and comply with their licences/terms before running curation.
+The upstream training datasets are **not bundled** in this repository. Obtain the source datasets from the repositories listed below, record the exact upstream commit/version, and review their licences and terms before running the workflow. Do not treat the repository's existing result tables as a substitute for the raw inputs.
 
 ## Configure paths
 
 Defaults:
-- Input data root: `<repository>/data/raw/`
-- Intermediate and model outputs: `<repository>/work/`
-- Figures: `<repository>/results/figures/`
+- Input data root: `data/raw/`
+- Intermediate data, fitted models and logs: `work/`
+- Figures: `results/figures/`
+- Supplementary workbooks: `work/supplementary/`
 
-Override defaults when needed:
+Optional environment overrides:
 
 ```bash
 export PACE_DATA_DIR="/absolute/path/to/source-data"
@@ -22,7 +23,7 @@ export PACE_FIGURE_DIR="/absolute/path/to/figures"
 export PACE_SUPPLEMENTARY_DIR="/absolute/path/to/supplementary-workbooks"
 ```
 
-The data root must contain these extracted source folders with the expected filenames:
+The input root must contain these extracted directories with the expected source files:
 - `AMPlify-master/`
 - `amPEPpy-master/`
 - `Antimicrobial-Peptides-master/`
@@ -35,68 +36,101 @@ From the repository root:
 python -m venv .venv
 # Linux/macOS
 source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r code/original_PACE/requirements.txt
 ```
 
 ## Ordered workflow
 
-Run each command from the repository root, with the environment activated:
+Run commands from the repository root with the environment activated. Review each stage's logs and outputs before starting the next stage.
 
-1. Validate all expected source inputs and record their exact SHA-256 fingerprints:\n\n   ```bash\n   python code/original_PACE/check_source_data.py\n   ```\n\n   This writes `work/source_input_manifest.csv`. It records file paths, byte sizes and hashes; it does not download data or infer upstream release versions.\n\n2. Curate the source datasets:
+### 1. Validate and fingerprint raw source files
 
-   ```bash
-   python code/original_PACE/01_curate.py
-   ```
+```bash
+python code/original_PACE/check_source_data.py
+```
 
-Curation now removes exact sequences that occur in both AMP and non-AMP classes and records the number of contradictory-label sequences excluded in `curation_log.json`. This avoids assigning a label based only on source concatenation order. Review these counts before model training.\n\n3. Generate classifier feature matrices and labels. This is the explicit preprocessing stage required by the classifier runners:
+This verifies the required inputs and writes `work/source_input_manifest.csv` containing relative paths, byte sizes and SHA-256 hashes. It does not download source data or identify upstream release versions.
 
-   ```bash
-   python code/original_PACE/prepare_features.py
-   ```
+### 2. Curate the source datasets
 
-   It reads `cls_train.csv`, `cls_test.csv`, and `cls_external.csv`, then writes `Xtr.npy/ytr.npy`, `Xte.npy/yte.npy`, and `Xex.npy/yex.npy`, plus `feature_matrix_manifest.json`.
+```bash
+python code/original_PACE/01_curate.py
+```
 
-3. Train/evaluate each classifier:
+Curation writes intermediate curated tables under `work/`. Exact peptide sequences appearing in both AMP and non-AMP classes are treated as contradictory labels, excluded from the binary classifier data and counted in the curation log. Inspect that log and the resulting class counts before proceeding.
 
-   ```bash
-   for model in LR SVM RF ET GB MLP; do
-     python code/original_PACE/02b_classify_one.py "$model"
-   done
-   python code/original_PACE/02c_ensemble.py
-   ```
+### 3. Generate classifier feature matrices
 
-4. Train each pathogen-associated MIC regression model and the haemolysis model:
+```bash
+python code/original_PACE/prepare_features.py
+```
 
-   ```bash
-   for target in 0 1 2 3 4 5 hem; do
-     python code/original_PACE/03b_regress_one.py "$target"
-   done
-   ```
+This stage reads the curated classifier splits and creates the feature matrices and label arrays expected by the classifier runners. Confirm that the generated arrays and feature manifest exist in `work/`.
 
-5. Run interpretation and robustness analyses:
+### 4. Train and evaluate AMP classifiers
 
-   ```bash
-   python code/original_PACE/04_analysis.py
-   ```
+Linux/macOS shell:
 
-6. Run candidate design and lead selection:
+```bash
+for model in LR SVM RF ET GB MLP; do
+  python code/original_PACE/02b_classify_one.py "$model"
+done
+python code/original_PACE/02c_ensemble.py
+```
 
-   ```bash
-   python code/original_PACE/05_design_ga.py
-   python code/original_PACE/06_leads.py
-   ```
+On Windows PowerShell:
 
-7. Generate figures and supplementary workbooks. Figures are written under `PACE_FIGURE_DIR`; supplementary Excel workbooks default to `work/supplementary/` and can be redirected with `PACE_SUPPLEMENTARY_DIR`:
+```powershell
+$models = "LR", "SVM", "RF", "ET", "GB", "MLP"
+foreach ($model in $models) {
+  python code/original_PACE/02b_classify_one.py $model
+}
+python code/original_PACE/02c_ensemble.py
+```
 
-   ```bash
-   python code/original_PACE/07_fig1to3.py
-   python code/original_PACE/07a_fig1.py
-   python code/original_PACE/08_fig4to6.py
-   python code/original_PACE/09_fig7to8.py
-   python code/original_PACE/10_supplementary.py
-   ```
+### 5. Train pathogen-associated MIC and haemolysis models
+
+Linux/macOS shell:
+
+```bash
+for target in 0 1 2 3 4 5 hem; do
+  python code/original_PACE/03b_regress_one.py "$target"
+done
+```
+
+Windows PowerShell:
+
+```powershell
+$targets = "0", "1", "2", "3", "4", "5", "hem"
+foreach ($target in $targets) {
+  python code/original_PACE/03b_regress_one.py $target
+}
+```
+
+### 6. Run interpretation, candidate design and lead selection
+
+```bash
+python code/original_PACE/04_analysis.py
+python code/original_PACE/05_design_ga.py
+python code/original_PACE/06_leads.py
+```
+
+These stages depend on fitted model artefacts and intermediate files produced by the preceding stages. They are not standalone scripts for a clean checkout.
+
+### 7. Generate figures and supplementary workbooks
+
+```bash
+python code/original_PACE/07_fig1to3.py
+python code/original_PACE/07a_fig1.py
+python code/original_PACE/08_fig4to6.py
+python code/original_PACE/09_fig7to8.py
+python code/original_PACE/10_supplementary.py
+```
+
+Figures are written under `PACE_FIGURE_DIR`. Supplementary Excel workbooks default to `work/supplementary/`; set `PACE_SUPPLEMENTARY_DIR` to change that destination.
 
 ## Source repositories
 
@@ -104,24 +138,12 @@ Curation now removes exact sequences that occur in both AMP and non-AMP classes 
 - amPEPpy: https://github.com/tlawrence3/amPEPpy
 - GRAMPA / Antimicrobial-Peptides: https://github.com/zswitten/Antimicrobial-Peptides
 
-## Important scientific and execution caveats
+## Scientific and reproducibility caveats
 
 - The `E. faecium` endpoint includes records for `E. faecalis`; the `E. cloacae` endpoint includes historical `E. aerogenes` records. Interpret these as pooled ESKAPE-associated endpoints, not strictly species-specific datasets.
-- The current MIC aggregation uses the GRAMPA `value` field as `log10_MIC_uM`. Confirm its upstream unit and transformation for the exact source version before independently reproducing quantitative results.
-- Classifier evaluation uses the deposited random stratified split and five-fold CV; this is not a substitute for similarity-aware external validation.
-- Regression runners use shuffled random K-fold CV. Sequence-similarity-aware validation should be used when evaluating generalization to novel peptide families.
-- The haemolysis model and selectivity estimates require independent experimental validation.
-- The GA fitness values and lead scores are model-derived prioritization outputs, not antimicrobial or toxicity assay results.
-- Exact historical replay may require source versions, model artefacts, and environment details not fully captured in the repository. The presence of a run command does not establish successful end-to-end reproduction.
-
-## Integrity checks
-
-From the repository root:
-
-```bash
-python code/verify_checksums.py
-python code/verify_repository_manifest.py
-python code/reassemble_archives.py --verify-only
-```
-
-These commands verify deposited file/archive integrity. They do not validate model accuracy or prove that the full scientific workflow can be reproduced.
+- The MIC curation workflow uses the GRAMPA `value` field as `log10_MIC_uM`. Confirm its units and transformation against the exact upstream source version before independently reproducing quantitative results.
+- Classifier evaluation uses the deposited random stratified split and five-fold cross-validation; this is not a substitute for similarity-aware external validation.
+- Regression runners use shuffled random K-fold cross-validation. Sequence-similarity-aware validation should be considered when assessing generalization to novel peptide families.
+- Haemolysis predictions and selectivity estimates require independent experimental validation.
+- GA fitness values and lead scores are model-derived prioritization outputs, not antimicrobial or toxicity assay measurements.
+- Exact historical replay may require fitted model artefacts and upstream source versions that are not included in this repository. A clean checkout plus the raw input datasets is not, by itself, a guarantee that every downstream stage can be reproduced.
