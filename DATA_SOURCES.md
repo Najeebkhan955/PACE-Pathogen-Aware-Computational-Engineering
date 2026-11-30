@@ -1,6 +1,6 @@
 # PACE data sources and provenance
 
-PACE integrates publicly available peptide sequences, measured antimicrobial and hemolysis activity, and computational benchmark outputs. See [the source-provenance table](DATA_SOURCE_PROVENANCE.csv) for upstream datasets, study-specific inputs, and associated citations.
+PACE integrates publicly available peptide sequences, measured antimicrobial and hemolysis activity, and computational benchmark outputs. See [the source-provenance table](data/provenance/DATA_SOURCE_PROVENANCE.csv) for upstream datasets, study-specific inputs, and associated citations.
 
 ## Research sources
 
