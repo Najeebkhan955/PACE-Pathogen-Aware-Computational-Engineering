@@ -44,7 +44,7 @@ The matched external representation benchmark reported ROC–AUC **0.912** (90D 
 | [Dataset index](SUPPLEMENTARY_INDEX.csv) | Collection titles, counts, and workbook locations |
 | [Source data and provenance](DATA_SOURCES.md) | Dataset origins, biological endpoint definitions, and interpretation |
 | [PACE Python pipeline](code/original_PACE/) | Curation, model development, evolutionary search and figure scripts |
-| [Analysis and verification code](S12/DATA/) | Computational benchmarks, numerical analysis and research records |
+| [Canonical analysis scripts](code/analysis/) | Phase-specific benchmarks, numerical analysis and verification scripts; historical supplementary copies remain in [S12/DATA](S12/DATA/) |
 | [Reproducibility guide](docs/03_REPRODUCIBILITY.md) | Execution context, integrity verification and archive restoration |
 | [Citation guidance](CITATION.md) | Study identity, version-specific referencing and attribution |
 

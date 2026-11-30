@@ -1,30 +1,11 @@
-# PACE computational research code
+# PACE computational code
 
-The Python source files document the PACE sequence-curation, descriptor-generation, classification, quantitative modeling, evolutionary optimization, and lead-prioritization workflows. Complementary scientific analyses and numerical verification resources are organized in the supplementary collections.
+The executable research code is organized by role:
 
-| Resource | Purpose |
-|---|---|
-| [Source pipeline](original_PACE/) | Curation, 90-descriptor features, AMP recognition, MIC/HC₅₀ modeling, genetic search and lead selection |
-| [Execution guide](original_PACE/RUN_ORDER.md) | Declared source-script sequence and software requirements |
-| [Scientific analysis scripts](../S12/DATA/) | Model comparisons, uncertainty, objective evaluation and additional numerical records |
-| [verify_checksums.py](verify_checksums.py) | Verify scientific files against the research SHA-256 manifest |
-| [verify_repository_manifest.py](verify_repository_manifest.py) | Verify published documentation and supporting files |
-| [reassemble_archives.py](reassemble_archives.py) | Restore and verify complete S06/S10 numerical archives |
+- `original_PACE/` — primary sequence curation, descriptor generation, AMP classification, quantitative MIC/HC50 regression, genetic-algorithm design, lead selection and figure scripts. See `original_PACE/RUN_ORDER.md`.
+- `notebooks/` — interactive Colab/Jupyter experiments, benchmarking and model/generator audits.
+- `analysis/` — canonical copies of supplementary phase-specific analysis scripts retained in `S12/DATA/`.
+- `audit/` — standalone repository-output audit programs.
+- `verify_checksums.py`, `verify_repository_manifest.py`, `reassemble_archives.py` — repository-level integrity and archive utilities.
 
-## Verification commands
-
-From the repository root:
-
-```bash
-python code/verify_checksums.py
-python code/verify_repository_manifest.py
-python code/reassemble_archives.py --verify-only
-```
-
-Reconstruct the large numerical archives as needed:
-
-```bash
-python code/reassemble_archives.py
-```
-
-The repository retains computational configurations and available result records. Reproducing particular model training runs depends on compatible source data, fitted artifacts, runtime environments and declared random seeds. Reported MIC/HC₅₀ values for the 20 designed PACE peptides remain model-derived predictions.
+Run verification from the repository root. The presence of scripts and output files does not guarantee a turnkey rerun: fitted model artifacts, upstream datasets, external checkpoints and compatible runtimes may be required. Consult `../docs/03_REPRODUCIBILITY.md` and each script's provenance notes. Predicted peptide activity is not experimental validation.
