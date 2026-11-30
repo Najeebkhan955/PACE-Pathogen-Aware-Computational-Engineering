@@ -5,6 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Compile original PACE Python scripts
+        run: python3 -m compileall -q code/original_PACE
       - name: Check  scientific results and original code
         run: python3 code/verify_checksums.py
       - name: Check repository documentation and source files
