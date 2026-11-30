@@ -1,10 +1,24 @@
 # S04 — Six ESKAPE MIC regression models
 
-Six ESKAPE-associated quantitative MIC regressors and out-of-fold predictions.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, accession provenance, and checksums are preserved for traceability.
+S04 contains the quantitative antimicrobial-potency modeling results for the six ESKAPE-associated MIC endpoint groups used in PACE. It consolidates model predictions, out-of-fold evaluation records, quantitative performance summaries, and supporting analyses of MIC distributions and sequence-level prediction behavior.
 
-**Scientific interpretation:** The pooled *Enterococcus* and *Enterobacter* groupings have specified component species; assays and strains may vary.
+## Contents and analytical role
+
+- **Six endpoint-specific regressors:** quantitative prediction records for the named pathogen-associated MIC groups.
+- **Out-of-fold predictions:** peptide–endpoint predictions generated under the documented evaluation procedures.
+- **Nested and split-conformal records:** complementary evaluation tables for quantitative prediction and interval-oriented analyses.
+- **Error-domain tables:** prediction residuals and descriptor-linked records used to characterize model behavior.
+- **Pairwise statistics:** comparative summaries of endpoint-level activity patterns.
+- **Modification sensitivity:** supporting counts and comparisons for peptide records with specified sequence or chemical modifications.
+- **Model benchmark outputs:** quantitative predictions and metric summaries from the broader PACE benchmark collection.
+
+The workbook provides a concise summary of the six-endpoint modeling framework. Detailed CSV records support endpoint-level comparisons, reanalysis, plotting, and integration with candidate-selection outputs in S08.
+
+## Recommended use
+
+Consult endpoint definitions in the source-provenance documentation before combining MIC records. Retain original units and transformation labels when reporting quantitative values, and identify whether each value is an experimental observation or a model prediction.
 
 ## Complete files
 
