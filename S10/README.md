@@ -1,10 +1,24 @@
 # S10 — Controlled fixed-weight GA versus NSGA-II
 
-Matched-budget GA versus NSGA-II comparisons, paired statistics, and candidate outputs.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, source provenance, and SHA-256 checksums are preserved for traceability.
+S10 contains the controlled comparison of the PACE fixed-weight genetic algorithm and the NSGA-II multi-objective optimization approach. It assembles matched-run summaries, seed-level comparisons, algorithm consistency checks, candidate metrics, and numerical records used to evaluate the two search strategies.
 
-**Scientific interpretation:** Ten seeds per algorithm and 9,000 unique scored sequences per run are reported; the prespecified tests did not identify a BH-FDR-significant overall winner.
+## Contents and analytical role
+
+- **Ten-seed summaries:** aggregate optimization statistics for the evaluated algorithms.
+- **Paired comparisons:** run-matched statistical comparisons across defined objective and candidate measures.
+- **Archive checks:** validation records for packaged optimization outputs.
+- **Cross-algorithm consistency:** summaries describing agreement and differences across repeated runs.
+- **History checks:** generation-level integrity and consistency records.
+- **Lead metrics:** independently recalculated candidate metrics for selected output sets.
+- **Controlled results archive:** packaged source tables and supporting analysis outputs.
+
+The S10 workbook provides a readable summary of the algorithm comparison, while CSV tables and the ZIP archive retain detailed numerical evidence. The collection complements S09 by evaluating alternative optimization strategies under the documented matched-budget design.
+
+## Recommended use
+
+Use paired and seed-level records together when describing algorithm behavior. Report the number of runs, comparison metric, and statistical procedure alongside summary results.
 
 ## Complete files
 
