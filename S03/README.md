@@ -1,10 +1,23 @@
 # S03 — Measured potency and weak-activity negative controls
 
-Measured peptide–pathogen potency controls and composition–length comparisons.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, accession provenance, and checksums are preserved for traceability.
+S03 focuses on experimentally measured peptide–pathogen activity and the construction of quantitative activity-control cohorts. It provides a direct evidence layer for interpreting how sequence-based AMP recognition relates to measured antimicrobial potency, with complementary comparisons based on sequence composition and length.
 
-**Scientific interpretation:** Strong MIC activity (≤10 µM) and target-specific weak activity (≥64 µM) do not define universal peptide activity.
+## Contents and analytical role
+
+- **Measured activity-control cohort:** peptide–pathogen observations with defined MIC-based activity categories.
+- **Sequence-grouped predictions:** out-of-fold prediction records organized for sequence-aware evaluation.
+- **Grouped cross-validation metrics:** performance summaries for specified measured-activity classification tasks.
+- **Species-matched comparisons:** paired observations and summary metrics for controlled target comparisons.
+- **Threshold sensitivity:** tables documenting activity thresholds used in the control analyses.
+- **Classifier–MIC overlap:** cross-tabulations and metrics connecting AMP annotation outputs with measured MIC categories.
+
+The workbook organizes key comparisons into readable scientific tables. CSV files retain individual observations, grouped predictions, pairwise comparisons, and metric calculations for further inspection.
+
+## Recommended use
+
+Use S03 when interpreting classifier behavior against experimentally measured activity. Keep the pathogen endpoint and MIC threshold attached to each result, and use sequence-grouped records when examining performance at peptide level.
 
 ## Complete files
 
