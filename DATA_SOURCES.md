@@ -1,26 +1,45 @@
-# PACE data sources and provenance
+# PACE data sources, scientific datasets, and provenance
 
-PACE integrates publicly available peptide sequences, measured antimicrobial and hemolysis activity, and computational benchmark outputs. See [the source-provenance table](data/provenance/DATA_SOURCE_PROVENANCE.csv) for upstream datasets, study-specific inputs, and associated citations.
+The PACE research framework integrates public antimicrobial-peptide sequence resources, measured antimicrobial activity records, erythrocyte hemolysis observations, and computational benchmark outputs. These resources support peptide curation, AMP recognition, quantitative MIC and HC₅₀ modeling, comparative model evaluation, and evolutionary candidate design.
 
-## Research sources
+The structured [source-provenance table](data/provenance/DATA_SOURCE_PROVENANCE.csv) provides dataset-level source references and associated citations. Detailed research records are organized in the numbered [S01–S12 collections](SUPPLEMENTARY_INDEX.csv).
 
-| Dataset or method | Scientific role |
-|---|---|
-| AMPlify | AMP recognition model training and held-out evaluation |
-| amPEPpy M-model corpus | Independent external classification evaluation after sequence-overlap filtering |
-| GRAMPA | Experimentally measured MIC records for six ESKAPE-associated quantitative endpoints and activity controls |
-| Hemolytik-derived dataset | Source erythrocyte hemolysis observations for HC₅₀ regression |
-| AMPScanner v2, ESM-2, QMAP | Classification or quantitative prediction benchmarks using defined evaluation cohorts |
-| HydrAMP, AMPGAN v2 | Exploratory peptide library comparisons under a common scoring surrogate |
+## Principal research datasets and methods
 
-The *E. faecium*-associated MIC endpoint pools *E. faecium* and *E. faecalis*; the *E. cloacae*-associated endpoint includes records historically named *E. aerogenes* (now *Klebsiella aerogenes*). A pooled endpoint should not be described as a strain-specific susceptibility estimate.
+| Dataset or method | Research role | Main PACE use |
+|---|---|---|
+| AMPlify | AMP sequence classification resource | Classifier development, curated AMP records, and held-out evaluation |
+| amPEPpy M-model corpus | Independent peptide-classification resource | External classification assessment and model comparison |
+| GRAMPA / Antimicrobial-Peptides | Experimental antimicrobial activity compilation | Quantitative MIC modeling and measured activity-control analyses |
+| Hemolytik-derived dataset | Erythrocyte hemolysis source records | HC₅₀ regression and computational selectivity characterization |
+| AMPScanner v2 | Established AMP-recognition method | Comparative classification benchmark |
+| ESM-2 | Protein language model for sequence representation | Contextual sequence embeddings and representation benchmarking |
+| QMAP | Quantitative antimicrobial-peptide prediction framework | Comparative MIC and activity-prediction evaluation |
+| HydrAMP | Generative antimicrobial-peptide resource | Comparative generated-library analysis |
+| AMPGAN v2 | Generative antimicrobial-peptide resource | Reconstructed sequence-library analysis and comparative rescoring |
 
-## Interpretation and data coverage
+## Quantitative endpoint definitions
 
-- **Experimentally measured source records** and **predictions for 20 designed PACE leads** are distinct evidence types. The designed peptide MIC, HC₅₀, and selectivity values are model-derived.
-- Strongly active (≤10 µM) and target-specifically weak (≥64 µM) measured MIC labels do not define universal AMP or non-AMP behavior.
-- Exact-sequence deduplication and overlap filtering do not necessarily eliminate homologous sequences, assay heterogeneity, strain differences, or changes in peptide modifications.
-- The ESM-2, NSGA-II, and generative-library comparisons are computational evaluations; shared-surrogate scores are not experimentally verified antimicrobial hit rates.
-- S01–S12 retain the numerical records, file provenance, and data-integrity information needed for inspection of reported analyses.
+PACE uses six pathogen-associated MIC endpoint groups: Enterococcus faecium-associated, Staphylococcus aureus, Klebsiella pneumoniae, Acinetobacter baumannii, Pseudomonas aeruginosa, and Enterobacter cloacae-associated. The Enterococcus faecium-associated group includes source records for E. faecium and E. faecalis. The Enterobacter cloacae-associated group includes records historically labelled E. aerogenes, now Klebsiella aerogenes. These endpoint names preserve the definitions used in the assembled research tables.
 
-See the [supplementary index](SUPPLEMENTARY_INDEX.csv), [reproducibility guide](docs/03_REPRODUCIBILITY.md), and [source attribution guidance](docs/04_ATTRIBUTION_AND_LICENSES.md).
+The hemolysis collection provides source HC₅₀ observations for modeling erythrocyte response. Candidate-level computational selectivity integrates predicted HC₅₀ with the geometric mean of the six predicted MIC endpoints, as defined in the data dictionary.
+
+## Data organization across the repository
+
+- **S01:** source dataset provenance, peptide curation, measured MIC and hemolysis records.
+- **S02:** AMP recognition cohorts, predictions, and external classification benchmarks.
+- **S03:** measured peptide–pathogen activity controls and classifier/MIC comparisons.
+- **S04:** quantitative MIC predictions and six-endpoint regression results.
+- **S05:** HC₅₀ predictions, model metrics, and residual analyses.
+- **S06:** sequence representation and external quantitative-model benchmarks.
+- **S07:** multi-task modeling, endpoint comparisons, and measured pathogen-spectrum records.
+- **S08:** designed peptide sequences, predicted properties, and candidate characterization.
+- **S09–S10:** evolutionary objective analyses and optimization-method comparisons.
+- **S11:** comparative generated peptide libraries and common-surrogate rescoring.
+- **S12:** phase-specific analysis scripts, verification records, and computational documentation.
+
+## Evidence and reporting conventions
+
+Experimental MIC and hemolysis source observations, curated analytical labels, model predictions, and evolutionary optimization scores represent distinct record types. The 20 PACE-designed candidate sequences are computationally prioritized outputs; their predicted MIC, HC₅₀, and selectivity values should be identified as model-derived estimates.
+
+For variable definitions, consult [the data dictionary](docs/02_DATA_DICTIONARY.md). For upstream software and dataset attribution, see [the attribution and licensing guide](docs/04_ATTRIBUTION_AND_LICENSES.md). For a complete collection map, use [SUPPLEMENTARY_INDEX.csv](SUPPLEMENTARY_INDEX.csv).
