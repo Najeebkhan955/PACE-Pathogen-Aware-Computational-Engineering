@@ -11,10 +11,12 @@ import pandas as pd, numpy as np, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from features import clean
 from curation_utils import make_binary_frame
-from paths import D, W
+from source_manifest import write_source_manifest
+from paths import D, W, DATA_DIR, WORK_DIR
 
 OUT = W
 os.makedirs(OUT, exist_ok=True)
+write_source_manifest(DATA_DIR, WORK_DIR)
 MINLEN, MAXLEN = 5, 60
 log = {}
 
