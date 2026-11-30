@@ -19,6 +19,7 @@ Override defaults when needed:
 export PACE_DATA_DIR="/absolute/path/to/source-data"
 export PACE_WORK_DIR="/absolute/path/to/working-output"
 export PACE_FIGURE_DIR="/absolute/path/to/figures"
+export PACE_SUPPLEMENTARY_DIR="/absolute/path/to/supplementary-workbooks"
 ```
 
 The data root must contain these extracted source folders with the expected filenames:
@@ -49,7 +50,7 @@ Run each command from the repository root, with the environment activated:
    python code/original_PACE/01_curate.py
    ```
 
-2. Generate classifier feature matrices and labels. This is the explicit preprocessing stage required by the classifier runners:
+Curation now removes exact sequences that occur in both AMP and non-AMP classes and records the number of contradictory-label sequences excluded in `curation_log.json`. This avoids assigning a label based only on source concatenation order. Review these counts before model training.\n\n2. Generate classifier feature matrices and labels. This is the explicit preprocessing stage required by the classifier runners:
 
    ```bash
    python code/original_PACE/prepare_features.py
@@ -87,7 +88,7 @@ Run each command from the repository root, with the environment activated:
    python code/original_PACE/06_leads.py
    ```
 
-7. Generate figures and supplementary workbooks:
+7. Generate figures and supplementary workbooks. Figures are written under `PACE_FIGURE_DIR`; supplementary Excel workbooks default to `work/supplementary/` and can be redirected with `PACE_SUPPLEMENTARY_DIR`:
 
    ```bash
    python code/original_PACE/07_fig1to3.py
