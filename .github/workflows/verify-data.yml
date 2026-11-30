@@ -12,7 +12,7 @@ jobs:
       - name: Run feature-preparation smoke test
         run: python3 -m unittest discover -s tests -v
       - name: Print changed source SHA-256 values for manifest maintenance
-        run: sha256sum code/original_PACE/01_curate.py code/original_PACE/10_supplementary.py code/original_PACE/RUN_ORDER.md code/original_PACE/curation_utils.py
+        run: sha256sum code/original_PACE/01_curate.py code/original_PACE/10_supplementary.py code/original_PACE/RUN_ORDER.md code/original_PACE/curation_utils.py code/original_PACE/source_manifest.py code/original_PACE/check_source_data.py tests/test_curation_utils.py tests/test_source_manifest.py
       - name: Check  scientific results and original code
         run: python3 code/verify_checksums.py
       - name: Print master manifest digest for diagnostics
