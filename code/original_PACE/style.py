@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from matplotlib import rcParams
 import matplotlib.colors as mcolors
 
-FIG = '/home/claude/figures/'
+from paths import FIG
 import os
 os.makedirs(FIG, exist_ok=True)
 

@@ -8,7 +8,7 @@ from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import NearestNeighbors
 
-W = '/home/claude/work/'
+from paths import W
 TARGETS = ['E. faecium', 'S. aureus', 'K. pneumoniae', 'A. baumannii', 'P. aeruginosa', 'E. cloacae']
 GRAM = {'E. faecium': 'pos', 'S. aureus': 'pos', 'K. pneumoniae': 'neg',
         'A. baumannii': 'neg', 'P. aeruginosa': 'neg', 'E. cloacae': 'neg'}

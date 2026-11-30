@@ -10,9 +10,9 @@ Sources (all public, version-controlled):
 import pandas as pd, numpy as np, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from features import clean
+from paths import D, W
 
-D = '/home/claude/data/'
-OUT = '/home/claude/work/'
+OUT = W
 os.makedirs(OUT, exist_ok=True)
 MINLEN, MAXLEN = 5, 60
 log = {}

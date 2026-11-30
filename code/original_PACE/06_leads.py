@@ -5,7 +5,7 @@ warnings.filterwarnings('ignore')
 sys.path.insert(0, os.path.dirname(__file__))
 from features import featurize_many, FEATURE_NAMES
 
-W = '/home/claude/work/'
+from paths import W
 TARGETS = ['E. faecium', 'S. aureus', 'K. pneumoniae', 'A. baumannii', 'P. aeruginosa', 'E. cloacae']
 K = 3
 

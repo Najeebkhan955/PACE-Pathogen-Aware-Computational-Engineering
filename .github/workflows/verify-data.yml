@@ -5,8 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Compile original PACE Python scripts
+        run: python3 -m compileall -q code/original_PACE
+      - name: Install minimal feature-preparation test dependencies
+        run: python3 -m pip install numpy pandas biopython
+      - name: Run feature-preparation smoke test
+        run: python3 -m unittest discover -s tests -v
       - name: Check  scientific results and original code
         run: python3 code/verify_checksums.py
+      - name: Print master manifest digest for diagnostics
+        run: sha256sum MASTER_MANIFEST_SHA256.csv
       - name: Check repository documentation and source files
         run: python3 code/verify_repository_manifest.py
       - name: Verify split original result archives

@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from sklearn.metrics import confusion_matrix
 
-W = '/home/claude/work/'
+from paths import W
 TARGETS = ['E. faecium', 'S. aureus', 'K. pneumoniae', 'A. baumannii', 'P. aeruginosa', 'E. cloacae']
 GRAM = {'E. faecium': 'pos', 'S. aureus': 'pos', 'K. pneumoniae': 'neg',
         'A. baumannii': 'neg', 'P. aeruginosa': 'neg', 'E. cloacae': 'neg'}
