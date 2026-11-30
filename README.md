@@ -65,6 +65,45 @@ The matched external representation benchmark reported ROC–AUC **0.912** (90D 
 | [S11](S11/) | HydrAMP and AMPGAN v2 comparisons |
 | [S12](S12/) | Computational scripts and data-integrity resources |
 
+## Research workflow and data architecture
+
+PACE is organized as a connected computational research workflow. Source peptide resources and experimental activity records are curated into analysis-ready datasets, represented through sequence-derived descriptors, evaluated using classification and quantitative regression models, and integrated into an evolutionary candidate-search strategy.
+
+### Integrated research stages
+
+| Stage | Computational activity | Main research output |
+|---|---|---|
+| Source data and curation | Source tracking, sequence harmonization, peptide eligibility, and activity-record organization | Curated peptide datasets and source-provenance records |
+| AMP recognition | 90 sequence descriptors and ensemble classification | AMP-class probabilities and classification benchmarks |
+| Quantitative potency | Six pathogen-associated MIC regression models | Endpoint-level MIC predictions and performance summaries |
+| Hemolysis characterization | HC₅₀ regression and residual-based evaluation | Hemolysis predictions and model-based selectivity descriptors |
+| Representation benchmarking | ESM-2, hybrid, composition–length, and QMAP comparisons | Comparative representation and model-evaluation tables |
+| Multi-target analysis | Masked multi-task modeling and pooled/separate endpoint comparisons | Cross-target predictions and measured-spectrum summaries |
+| Evolutionary design | Weighted genetic-algorithm search and objective ablations | Seed-level optimization records and selected peptide sequences |
+| Candidate characterization | Sequence descriptors, similarity, applicability-domain, and ranking analyses | Twenty computationally prioritized candidate peptides |
+| Comparative generation | HydrAMP and AMPGAN v2 sequence-library analysis | Generated-library descriptors and common-surrogate rescoring |
+
+### Repository directory guide
+
+| Directory or file | Description |
+|---|---|
+| S01–S12/ | Twelve topic-specific research collections containing detailed data, results, figures, and phase materials. |
+| supplementary/ | Consolidated Excel workbooks and the supplementary collection index. |
+| data/provenance/ | Canonical source-provenance table and dataset references. |
+| data/archives/ | Preserved research archives and packaged source materials. |
+| code/original_PACE/ | Primary implementation of curation, feature generation, classification, regression, evolutionary design, and reporting. |
+| code/analysis/ | Phase-specific benchmark, rescoring, residual, verification, and figure-generation scripts. |
+| code/audit/ | Standalone research-output inspection utilities. |
+| code/notebooks/ | Interactive Jupyter and Colab research notebooks. |
+| results/ | Derived numerical outputs, optimization exports, model metrics, uncertainty analyses, figures, and reports. |
+| docs/ | Research navigation, data dictionary, reproducibility, attribution, and scientific interpretation guides. |
+
+### Principal computational outputs
+
+The PACE workflow brings together four connected evidence layers: AMP-recognition scores, quantitative MIC estimates across six pathogen-associated endpoint groups, HC₅₀-based hemolysis estimates, and sequence-level design descriptors. These outputs are integrated during evolutionary search to prioritize a focused set of candidate sequences. The resulting candidate library contains 20 peptides of 28–30 amino acids, accompanied by prediction tables, diversity measures, applicability-domain records, and ranking analyses.
+
+The supplementary collections extend the core workflow with measured activity controls, representation-learning benchmarks, multi-task comparisons, objective ablations, matched-budget optimization comparisons, and generated-library analyses. This organization enables readers to move from source data and modeling methods to individual candidate records and comparative research outputs.
+
 ## Reproducibility
 
 Use Python 3 from a local clone of this repository:
