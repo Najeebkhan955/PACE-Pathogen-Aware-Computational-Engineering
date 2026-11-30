@@ -1,10 +1,24 @@
 # S12 — Data availability and reproducible code
 
-PACE computational code, model settings, numerical analysis records, and data-integrity manifests.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, source provenance, and SHA-256 checksums are preserved for traceability.
+S12 is the computational methods, analysis-code, and research-record collection for PACE. It preserves phase-specific analysis scripts, independent verification utilities, numerical manifests, reproducibility logs, and supporting code packages that accompany the main PACE pipeline.
 
-**Scientific interpretation:** The deposited code and numerical outputs support the documented analyses; exact GA replay may require fitted-model artifacts not included in the repository.
+## Contents and analytical role
+
+- **Phase-specific analysis scripts:** programs for benchmark reconstruction, comparative rescoring, residual export, figure generation, and numerical summaries.
+- **Independent verification tools:** scripts and machine-readable records used to check selected analytical outputs.
+- **Model and feature references:** archived feature-generation code and model-related metadata.
+- **Reproducibility records:** run logs, output manifests, source fingerprints, and verification summaries.
+- **Colab and notebook resources:** interactive research materials for selected classification and optimization analyses.
+- **Packaged code archives:** compressed collections of computational resources associated with documented research phases.
+- **Supplementary workbook:** a navigable index of S12 computational materials.
+
+S12 complements code/original_PACE, which contains the primary PACE workflow, and code/analysis, which organizes canonical working copies of phase-specific scripts. The S12 folder retains the supplementary research record and its associated file-level provenance.
+
+## Recommended use
+
+Start with the S12 workbook and relevant phase report, then follow the listed script and data references. Use the primary pipeline guide for the ordered PACE workflow and repository integrity utilities to verify packaged files.
 
 ## Complete files
 
