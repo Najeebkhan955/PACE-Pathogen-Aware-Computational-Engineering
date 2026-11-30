@@ -1,10 +1,24 @@
 # S06 — Protein language models and QMAP transfer
 
-90-descriptor, composition–length, ESM-2, hybrid and QMAP comparisons.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, accession provenance, and checksums are preserved for traceability.
+S06 contains the representation-learning and external quantitative-model benchmarking program for PACE. It compares the core 90-descriptor sequence representation with composition–length features, ESM-2 protein-language-model representations, hybrid feature strategies, and QMAP-based quantitative prediction outputs.
 
-**Scientific interpretation:** The protein-language-model benchmarks are separate from the 90-descriptor models used in PACE sequence search.
+## Contents and analytical role
+
+- **Descriptor benchmark:** independently recalculated split metrics and group-level performance summaries for the PACE feature framework.
+- **ESM-2 evaluation:** prediction outputs and metrics from protein-language-model sequence representations.
+- **Hybrid representation analysis:** comparative records combining sequence-derived descriptors and pretrained representations.
+- **Composition–length benchmark:** reference results based on sequence composition and peptide length.
+- **QMAP quantitative benchmark:** peptide-level MIC prediction outputs, split-level metrics, and experimental activity-discrimination summaries.
+- **Paired comparisons:** split-wise differences and grouped summaries for model benchmarking.
+- **Archive manifest:** metadata identifying the associated result archive and its packaged contents.
+
+The workbook offers a compact comparison of the evaluated representation families. Detailed CSV files preserve split-level metrics and predictions, while archived results provide the broader numerical outputs associated with the benchmark.
+
+## Recommended use
+
+Use benchmark-specific cohort and metric definitions when comparing representation families. Keep the PACE 90-descriptor sequence-search model distinct from ESM-2, hybrid, and QMAP comparator evaluations.
 
 ## Complete files
 
