@@ -5,7 +5,7 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-W = '/home/claude/work/'
+from paths import W
 OUT = '/mnt/user-data/outputs/'
 os.makedirs(OUT, exist_ok=True)
 TARGETS = ['E. faecium', 'S. aureus', 'K. pneumoniae', 'A. baumannii', 'P. aeruginosa', 'E. cloacae']
