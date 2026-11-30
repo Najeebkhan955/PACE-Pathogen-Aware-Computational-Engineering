@@ -1,10 +1,25 @@
 # S08 — PACE candidate peptides and applicability domain
 
-Twenty designed PACE peptides, model predictions, seven-endpoint applicability-domain results, and ranking stability.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, source provenance, and SHA-256 checksums are preserved for traceability.
+S08 is the principal candidate-results collection for the PACE evolutionary design workflow. It documents the final set of 20 computationally prioritized peptide sequences, their predicted quantitative properties, sequence-level descriptors, diversity measures, applicability-domain assessments, and ranking analyses.
 
-**Scientific interpretation:** The lead library consists of 20 computational candidates; modeled selectivity and descriptor-domain placement do not establish experimental antimicrobial efficacy.
+## Contents and analytical role
+
+- **Designed peptide sequences:** FASTA records for the 20 selected PACE candidates.
+- **Candidate prediction tables:** six pathogen-associated MIC predictions and HC₅₀ estimates used in candidate characterization.
+- **Selectivity descriptors:** model-based selectivity measures integrating predicted hemolysis and antimicrobial potency.
+- **Sequence properties:** peptide length, charge, and other sequence-derived characteristics.
+- **Applicability-domain results:** descriptor-space assessments across the seven quantitative endpoints.
+- **Diversity and novelty records:** sequence-similarity and 3-mer Jaccard comparisons against the reference collection.
+- **Ranking and stress analyses:** candidate ordering, uncertainty-envelope records, and comparisons of original and reconstructed model predictions.
+- **Figures and workbook:** visual summaries and consolidated tables for candidate-level interpretation.
+
+S08 connects upstream classification and regression models with the final evolutionary-search output. Its workbook is the accessible entry point for candidate summaries; CSV and FASTA files provide sequence-level information for computational follow-up and experimental planning.
+
+## Recommended use
+
+Use the FASTA file as the canonical sequence list and link each candidate to its corresponding row in prediction and descriptor tables. Label MIC, HC₅₀, and selectivity values as model-derived estimates.
 
 ## Complete files
 
