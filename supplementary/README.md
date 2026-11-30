@@ -1,34 +1,51 @@
 # PACE supplementary research materials | S01–S12
 
-This collection provides the supporting peptide datasets, experimental source observations, model predictions, computational comparisons, sequence-design results and analysis code for the PACE study.
+The PACE supplementary collection provides a structured, twelve-part record of the datasets, analytical outputs, model evaluations, peptide-design results, and computational resources supporting the Pathogen-Aware Computational Engineering study. Each numbered collection focuses on a defined research theme and is accompanied by an Excel workbook that organizes its principal scientific tables for efficient navigation.
 
-**Contents:** Each S01–S12 collection has a scientific Excel workbook and a research folder containing its full supporting records. Workbooks are designed for navigation and interpretation; CSV, FASTA, figures, and scripts retain the detailed data required for analysis.
+## Collection design and contents
 
-## Scientific collections
+Each S-series folder contains its own README, a DATA directory with the associated detailed research records, and a supplementary workbook distributed through this directory. Depending on the research phase, the supporting files include CSV tables, FASTA sequence libraries, figures, scripts, JSON manifests, and compressed numerical archives.
 
-| Collection | Research topic | Workbook | Full data |
-|---|---|---|---|
-| S01 | Data provenance and peptide curation | [S01 tables](S01_Supplementary_Tables.xlsx) | [S01 data](../S01/DATA/) |
-| S02 | AMP recognition and external classification | [S02 tables](S02_Supplementary_Tables.xlsx) | [S02 data](../S02/DATA/) |
-| S03 | Measured target-specific activity controls | [S03 tables](S03_Supplementary_Tables.xlsx) | [S03 data](../S03/DATA/) |
-| S04 | Six ESKAPE-associated MIC regression models | [S04 tables](S04_Supplementary_Tables.xlsx) | [S04 data](../S04/DATA/) |
-| S05 | HC₅₀ prediction, residuals and uncertainty | [S05 tables](S05_Supplementary_Tables.xlsx) | [S05 data](../S05/DATA/) |
-| S06 | Sequence representations and QMAP benchmarking | [S06 tables](S06_Supplementary_Tables.xlsx) | [S06 data](../S06/DATA/) |
-| S07 | Multitask, species-aware and cross-pathogen MIC | [S07 tables](S07_Supplementary_Tables.xlsx) | [S07 data](../S07/DATA/) |
-| S08 | The 20 peptides, predicted properties and applicability domains | [S08 tables](S08_Supplementary_Tables.xlsx) | [S08 data](../S08/DATA/) |
-| S09 | GA fitness-function ablations | [S09 tables](S09_Supplementary_Tables.xlsx) | [S09 data](../S09/DATA/) |
-| S10 | Matched-budget GA versus NSGA-II | [S10 tables](S10_Supplementary_Tables.xlsx) | [S10 data](../S10/DATA/) |
-| S11 | HydrAMP and AMPGAN v2 peptide library comparisons | [S11 tables](S11_Supplementary_Tables.xlsx) | [S11 data](../S11/DATA/) |
-| S12 | Research code, numerical analyses and reproducibility | [S12 tables](S12_Supplementary_Tables.xlsx) | [S12 data](../S12/DATA/) |
+| Collection | Research focus | Principal contents |
+|---|---|---|
+| S01 | Source provenance and peptide curation | Dataset provenance, curated sequence records, measured MIC and hemolysis data, cross-reference tables |
+| S02 | AMP recognition and external classification | Classification predictions, evaluation metrics, independent external benchmarks, comparator analyses |
+| S03 | Measured activity controls | Peptide–pathogen MIC controls, grouped predictions, sequence-matched comparisons, activity-threshold analyses |
+| S04 | Quantitative antimicrobial potency | Six MIC endpoint models, out-of-fold predictions, regression metrics, endpoint comparisons |
+| S05 | Hemolysis and selectivity modeling | HC₅₀ source records, prediction outputs, model metrics, residual and uncertainty analyses |
+| S06 | Sequence representations and quantitative benchmarks | 90-descriptor, composition–length, ESM-2, hybrid, and QMAP evaluation records |
+| S07 | Multi-task and cross-pathogen analyses | Masked multi-task predictions, pooled/separate endpoint comparisons, measured activity-spectrum summaries |
+| S08 | PACE-designed candidate peptides | Twenty candidate sequences, predicted properties, diversity measures, applicability-domain tables, candidate figures |
+| S09 | Evolutionary objective analysis | Genetic-algorithm fitness components, seed-level histories, ablation configurations, candidate summaries |
+| S10 | Optimization algorithm comparison | Matched-budget GA and NSGA-II runs, paired comparisons, consistency records, lead metrics |
+| S11 | Generative-library comparisons | HydrAMP and AMPGAN v2 sequence libraries, common-surrogate rescoring, sequence properties, novelty and diversity |
+| S12 | Computational methods and reproducibility | Phase-specific scripts, independent verification, analysis reports, run logs, file manifests, code archives |
 
-For a machine-readable index, use the [supplementary index](../SUPPLEMENTARY_INDEX.csv), which matches the [repository index](../SUPPLEMENTARY_INDEX.csv).
+## Workbook directory
 
-## Research interpretation
+The Excel workbooks are intended as the reader-friendly entry point to each collection. They consolidate key tables, organize results by research topic, and provide a practical route to the underlying numerical records.
 
-The deposited experimental MIC/hemolysis source measurements support model development and benchmarking. **The 20 computationally designed PACE peptides have predicted properties only**, so their model-derived MIC, HC₅₀ and selectivity values are distinct from measured source records.
+- S01_Supplementary_Tables.xlsx
+- S02_Supplementary_Tables.xlsx
+- S03_Supplementary_Tables.xlsx
+- S04_Supplementary_Tables.xlsx
+- S05_Supplementary_Tables.xlsx
+- S06_Supplementary_Tables.xlsx
+- S07_Supplementary_Tables.xlsx
+- S08_Supplementary_Tables.xlsx
+- S09_Supplementary_Tables.xlsx
+- S10_Supplementary_Tables.xlsx
+- S11_Supplementary_Tables.xlsx
+- S12_Supplementary_Tables.xlsx
 
-The quantitative comparisons retain their defined cohorts and error assumptions. Source-species pooling, peptide modification, assay heterogeneity and model-dependent scoring are documented with the corresponding data.
+## How the collections connect
 
-## Integrity and reuse
+The S01 source and curation records establish the input data context. S02 and S03 document AMP recognition and measured activity controls. S04 and S05 describe the quantitative potency and hemolysis models. S06 and S07 extend the analysis through representation benchmarking and multi-target modeling. S08 presents the selected PACE peptide candidates. S09 and S10 document the evolutionary objective and optimization-method comparisons, while S11 provides comparative generated-library analyses. S12 consolidates the computational scripts, verification records, and phase-specific research resources.
 
-See [reproducibility instructions](../docs/03_REPRODUCIBILITY.md) for full-archive verification and reconstruction, [data provenance](../DATA_SOURCES.md) for upstream sources, and [licensing guidance](../docs/04_ATTRIBUTION_AND_LICENSES.md) for reuse conditions.
+## Navigation and data access
+
+Use the [SUPPLEMENTARY_INDEX.csv](../SUPPLEMENTARY_INDEX.csv) for a machine-readable overview of collection titles and workbook locations. Each collection README lists its detailed files and provides a topic-specific description. The corresponding DATA directories contain the numerical records and supporting materials for research reuse.
+
+For dataset origin and source context, consult [DATA_SOURCES.md](../DATA_SOURCES.md) and [the provenance table](../data/provenance/DATA_SOURCE_PROVENANCE.csv). For file verification and archive restoration, follow the [reproducibility guide](../docs/03_REPRODUCIBILITY.md). For source attribution and reuse, see [the attribution guide](../docs/04_ATTRIBUTION_AND_LICENSES.md).
+
+**Evidence convention:** experimental source measurements and model-derived properties of the 20 computationally designed PACE peptides are identified as separate evidence types throughout the collection.
