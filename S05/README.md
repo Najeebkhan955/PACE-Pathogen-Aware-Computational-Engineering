@@ -1,10 +1,24 @@
 # S05 — Hemolysis prediction and uncertainty
 
-Hemolysis records, HC₅₀ prediction, model residuals and uncertainty.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, accession provenance, and checksums are preserved for traceability.
+S05 presents the PACE erythrocyte-hemolysis modeling collection. It brings together curated source hemolysis records, HC₅₀ prediction outputs, model-performance summaries, out-of-fold residuals, and uncertainty-oriented analyses used to characterize the hemolysis component of computational peptide prioritization.
 
-**Scientific interpretation:** Source hemolysis measurements and PACE candidate-level predicted HC₅₀ values are distinct evidence types.
+## Contents and analytical role
+
+- **Curated hemolysis records:** peptide-level source observations used for HC₅₀ modeling.
+- **Out-of-fold predictions:** model-generated HC₅₀ estimates retained for evaluation and comparison.
+- **Similarity-cluster evaluation:** prediction records grouped by sequence-similarity structure.
+- **Split-conformal outputs:** interval-oriented prediction tables from the documented evaluation workflow.
+- **Model metrics:** comparative performance summaries for evaluated hemolysis models.
+- **Residual quantiles and aligned residuals:** numerical records for uncertainty characterization.
+- **Candidate integration:** data used alongside MIC predictions to calculate model-based selectivity measures.
+
+The workbook summarizes the principal hemolysis analyses, while CSV files preserve peptide-level predictions, source records, and residual information. S05 provides the hemolysis evidence component integrated with the six MIC endpoints in the PACE candidate-ranking framework.
+
+## Recommended use
+
+Keep measured HC₅₀ observations separate from predicted candidate HC₅₀ values. When presenting selectivity, state the calculation used and identify model-derived values appropriately.
 
 ## Complete files
 
