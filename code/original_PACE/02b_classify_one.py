@@ -14,7 +14,7 @@ from sklearn.metrics import (roc_auc_score, average_precision_score, matthews_co
                              accuracy_score, f1_score, confusion_matrix, roc_curve,
                              precision_recall_curve)
 
-W = '/home/claude/work/'
+from paths import W
 SEED = 2024
 NFOLD = 5
 
