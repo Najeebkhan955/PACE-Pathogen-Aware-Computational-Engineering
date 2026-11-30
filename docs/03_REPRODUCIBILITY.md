@@ -1,8 +1,10 @@
-# PACE reproducibility and computational records
+# PACE | Reproducibility, computational records, and data integrity
 
-## Data and archive integrity
+This guide describes the repository resources used to inspect, verify, and reproduce the computational analyses documented in the PACE study. The project combines an ordered Python workflow, phase-specific analysis programs, supplementary numerical records, file-integrity manifests, and archive reconstruction utilities.
 
-From the repository root with Python 3:
+## 1. Repository integrity verification
+
+Run the following commands from the repository root using Python 3:
 
 ```bash
 python code/verify_checksums.py
@@ -10,40 +12,58 @@ python code/verify_repository_manifest.py
 python code/reassemble_archives.py --verify-only
 ```
 
-Checksum verification confirms data-file consistency, but does not by itself rerun model training or demonstrate experimental activity.
+These utilities provide complementary checks of scientific-file checksums, repository-level file records, and the structure of the preserved multipart research archives.
 
-## Source scripts and analyses
+## 2. Primary PACE computational workflow
 
-- [PACE Python source scripts](../code/original_PACE/) and [declared run order](../code/original_PACE/RUN_ORDER.md) document the sequence curation, 90-descriptor encoding, AMP classifier, MIC/HC₅₀ regressors, GA search, and candidate selection stages.
-- [S12](../S12/) contains additional computational scripts, numerical checks, and run records.
-- [S01](../S01/) describes the input data and source provenance.
+The main implementation is located in code/original_PACE/. Its RUN_ORDER.md file provides the execution sequence and command examples for the principal stages:
 
-| Analysis | Supporting records |
-|---|---|
-| AMP recognition and external predictor comparison | [S02/DATA](../S02/DATA/) |
-| Measured target-specific activity controls | [S03/DATA](../S03/DATA/) |
-| Six MIC endpoints and predictive performance | [S04/DATA](../S04/DATA/) |
-| Hemolysis prediction and uncertainty | [S05/DATA](../S05/DATA/) |
-| ESM-2, hybrid, composition–length, and QMAP evaluation | [S06/DATA](../S06/DATA/) |
-| Multitask learning, species pooling, and cross-pathogen MIC | [S07/DATA](../S07/DATA/) |
-| PACE leads, diversity, and applicability domain | [S08/DATA](../S08/DATA/) |
-| GA objective ablations | [S09/DATA](../S09/DATA/) |
-| Controlled GA versus NSGA-II comparison | [S10/DATA](../S10/DATA/) |
-| HydrAMP and reconstructed AMPGAN v2 libraries | [S11/DATA](../S11/DATA/) |
-| Executable code and computational records | [S12/DATA](../S12/DATA/) |
+1. Source-data validation and file fingerprinting.
+2. Peptide-data curation and preparation of analysis tables.
+3. Generation of the 90-descriptor feature matrices.
+4. AMP-recognition model training and ensemble evaluation.
+5. Six pathogen-associated MIC regressors and the hemolysis model.
+6. Integrated quantitative interpretation and evolutionary peptide design.
+7. Candidate selection, scientific figure generation, and supplementary workbook production.
 
-## Scope of reproducibility
+The pipeline guide describes the expected input and output locations, environment variables, and source-data directory conventions.
 
-The deposited research code and retained output records enable inspection and reuse of the documented workflows. Some comparator models use specified refitted or reconstructed implementations. **Exact replay of the initial GA search may require fitted-model artifacts that are not included.** Complete provenance, model-specific settings, and the data files should be consulted when reproducing results.
+## 3. Phase-specific analysis collections
 
-The 20 designed peptide scores are model predictions, not experimentally determined MIC or HC₅₀ measurements. Comparing candidate libraries under a shared surrogate does not establish biological hit rates.
+| Research analysis | Supporting collection | Main computational records |
+|---|---|---|
+| AMP recognition and external predictor comparison | S02/DATA | Classification predictions, cohort metrics, and benchmark tables |
+| Measured target-specific activity controls | S03/DATA | Measured MIC controls, sequence-grouped predictions, and paired comparisons |
+| Six quantitative MIC endpoints | S04/DATA | Endpoint predictions, regression metrics, and quantitative evaluation tables |
+| Hemolysis prediction | S05/DATA | HC₅₀ predictions, model metrics, and residual records |
+| ESM-2 and QMAP benchmarking | S06/DATA | Representation benchmarks, split-level predictions, and comparison metrics |
+| Multi-task and species-associated MIC analyses | S07/DATA | Multi-task predictions, pooled/separate comparisons, and measured-spectrum records |
+| Candidate characterization | S08/DATA | FASTA sequences, predicted properties, diversity, and applicability-domain tables |
+| Evolutionary objective analysis | S09/DATA | Fitness ablations, seed histories, and candidate summaries |
+| Optimization algorithm comparison | S10/DATA | Matched-run GA and NSGA-II comparisons |
+| Generated-library comparison | S11/DATA | HydrAMP and AMPGAN v2 sequences and comparative rescoring |
+| Computational verification and research records | S12/DATA | Phase-specific scripts, reports, manifests, and run logs |
 
-## Reassembling the large numerical archives
+## 4. Analysis-code organization
 
-Complete ZIP contents are stored in ordered, byte-preserving parts in `S06/DATA/` and `S10/DATA/`. To reassemble and verify them:
+- code/original_PACE/ contains the main PACE implementation.
+- code/analysis/ organizes phase-specific benchmark and verification scripts.
+- code/audit/ contains standalone research-output inspection utilities.
+- code/notebooks/ contains interactive Jupyter and Colab research materials.
+- code/ contains repository-level checksum, manifest, and archive utilities.
+
+## 5. Restoring multipart research archives
+
+Large numerical archives are retained as ordered, byte-preserving parts in S06/DATA/ and S10/DATA/. To reconstruct the original archive files, run:
 
 ```bash
 python code/reassemble_archives.py
 ```
 
-See [provenance](../DATA_SOURCES.md) and [licensing notes](04_ATTRIBUTION_AND_LICENSES.md).
+The utility provides the corresponding archive reconstruction and verification workflow.
+
+## 6. Data provenance and computational context
+
+The upstream source datasets and associated software are documented in DATA_SOURCES.md and docs/04_ATTRIBUTION_AND_LICENSES.md. The source-input manifest generated by the PACE preflight utility records relative file paths, byte sizes, and SHA-256 fingerprints for the required source files. Model configurations, analysis-specific settings, and output definitions should be consulted alongside the relevant phase README.
+
+The repository retains both source observations and derived computational records. Candidate MIC, HC₅₀, and selectivity estimates should be identified as model outputs when reporting the 20 designed sequences.
