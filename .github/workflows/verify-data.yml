@@ -9,6 +9,8 @@ jobs:
         run: python3 -m compileall -q code/original_PACE
       - name: Check  scientific results and original code
         run: python3 code/verify_checksums.py
+      - name: Print master manifest digest for diagnostics
+        run: sha256sum MASTER_MANIFEST_SHA256.csv
       - name: Check repository documentation and source files
         run: python3 code/verify_repository_manifest.py
       - name: Verify split original result archives
