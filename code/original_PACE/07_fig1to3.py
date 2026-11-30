@@ -5,7 +5,7 @@ from features import FEATURE_NAMES, featurize_many
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-W = '/home/claude/work/'
+from paths import W
 TARGETS = ['E. faecium', 'S. aureus', 'K. pneumoniae', 'A. baumannii', 'P. aeruginosa', 'E. cloacae']
 GRAM = {'E. faecium': 'pos', 'S. aureus': 'pos', 'K. pneumoniae': 'neg',
         'A. baumannii': 'neg', 'P. aeruginosa': 'neg', 'E. cloacae': 'neg'}
