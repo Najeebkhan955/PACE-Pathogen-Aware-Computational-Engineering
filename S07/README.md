@@ -1,10 +1,25 @@
 # S07 — Multi-task species pooling and cross-pathogen evidence
 
-Masked multitask learning, pooled-species modeling, and measured cross-pathogen MIC contrasts.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, source provenance, and SHA-256 checksums are preserved for traceability.
+S07 brings together multi-task MIC modeling, species-associated endpoint analysis, and measured cross-pathogen activity evidence. The collection shows how peptide-level activity records are organized across multiple bacterial targets and how pooled and separate endpoint strategies are evaluated within the PACE framework.
 
-**Scientific interpretation:** Cross-target contrasts describe experimentally measured source-peptide observations, not laboratory validation of PACE candidate peptides.
+## Contents and analytical role
+
+- **Masked multi-task predictions:** peptide-level predictions generated from the multi-endpoint learning framework.
+- **Robust multi-task outputs:** complementary prediction records from the specified robust modeling configuration.
+- **Species-associated MIC tables:** curated endpoint-level observations and model scorecards.
+- **Pooled-versus-separate comparisons:** out-of-fold records and metrics comparing alternative endpoint structures.
+- **Sequence-held-out folds:** peptide-level fold assignments supporting grouped evaluation.
+- **Paired MIC observations:** matched records enabling direct cross-pathogen comparisons.
+- **Measured spectrum summaries:** sequence-level summaries of measured pathogen-coverage patterns.
+- **Pairwise effects:** numerical comparisons of measured activity across target groups.
+
+The workbook provides an integrated view of multi-task modeling and measured activity coverage. CSV files retain sequence-level records, model predictions, paired measurements, and summary statistics for deeper analysis.
+
+## Recommended use
+
+Use S07 for questions about cross-target activity patterns and multi-task model behavior. Identify the exact endpoint grouping for every comparison and distinguish measured source-peptide observations from predictions for newly designed candidates.
 
 ## Complete files
 
