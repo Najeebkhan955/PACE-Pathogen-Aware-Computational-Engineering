@@ -21,7 +21,7 @@ This collection provides the supporting peptide datasets, experimental source ob
 | S11 | HydrAMP and AMPGAN v2 peptide library comparisons | [S11 tables](S11_Supplementary_Tables.xlsx) | [S11 data](../S11/DATA/) |
 | S12 | Research code, numerical analyses and reproducibility | [S12 tables](S12_Supplementary_Tables.xlsx) | [S12 data](../S12/DATA/) |
 
-For a machine-readable index, use the [supplementary index](SUPPLEMENTARY_INDEX.csv), which matches the [repository index](../SUPPLEMENTARY_INDEX.csv).
+For a machine-readable index, use the [supplementary index](../SUPPLEMENTARY_INDEX.csv), which matches the [repository index](../SUPPLEMENTARY_INDEX.csv).
 
 ## Research interpretation
 
