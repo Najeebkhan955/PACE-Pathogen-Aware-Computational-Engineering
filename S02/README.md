@@ -1,10 +1,23 @@
 # S02 — AMP classification and independent external predictor
 
-AMP classifier development, held-out evaluation, and external predictor benchmarks.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, accession provenance, and checksums are preserved for traceability.
+S02 documents the PACE antimicrobial-peptide recognition framework and its classification benchmarks. The collection brings together model-level evaluation metrics, sequence-level predictions, held-out assessment records, independent external evaluation, and comparative results from established peptide-classification approaches.
 
-**Scientific interpretation:** Classifier performance is evaluated on the specified training, held-out, and independent external cohorts.
+## Contents and analytical role
+
+- **Classification predictions:** peptide-level predicted class labels and probability scores for evaluated cohorts.
+- **Performance summaries:** ROC–AUC, precision–recall, threshold-based classification metrics, and cohort-specific model comparisons.
+- **External evaluation:** independently sourced peptide sequences evaluated after the defined sequence-overlap filtering procedure.
+- **Comparator assessment:** matched predictions and metrics for AMPScanner v2 and other benchmark representations.
+- **Composition-matched diagnostics:** supporting analyses describing classifier behavior across defined sequence-composition groups.
+- **Resampling records:** paired bootstrap and independently recalculated evaluation tables.
+
+The workbook provides the principal summary view, while CSV files preserve detailed predictions and evaluation statistics. These materials trace reported classification performance from cohort-level summaries to individual peptide predictions.
+
+## Recommended use
+
+Use cohort definitions and prediction files together when comparing models. Report the evaluation cohort, metric, and threshold alongside each performance value, and distinguish AMP-class recognition from pathogen-specific MIC prediction.
 
 ## Complete files
 
