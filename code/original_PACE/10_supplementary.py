@@ -5,9 +5,11 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-from paths import W
-OUT = '/mnt/user-data/outputs/'
+from paths import W, WORK_DIR
+OUT = os.environ.get('PACE_SUPPLEMENTARY_DIR', str(WORK_DIR / 'supplementary'))
 os.makedirs(OUT, exist_ok=True)
+if not OUT.endswith(os.sep):
+    OUT += os.sep
 TARGETS = ['E. faecium', 'S. aureus', 'K. pneumoniae', 'A. baumannii', 'P. aeruginosa', 'E. cloacae']
 
 HDR_FILL = PatternFill('solid', fgColor='1A3350')
