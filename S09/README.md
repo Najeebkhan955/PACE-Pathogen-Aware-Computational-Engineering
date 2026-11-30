@@ -1,10 +1,23 @@
 # S09 — Evolutionary design and objective ablation
 
-Genetic algorithm objective components, search behavior, and fitness-ablation experiments.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, source provenance, and SHA-256 checksums are preserved for traceability.
+S09 documents the genetic-algorithm optimization strategy and the contribution of individual fitness-function components. The collection brings together objective-sensitivity summaries, search trajectories, multi-seed ablation outputs, selected candidate records, and model-provenance information.
 
-**Scientific interpretation:** The objective ablations compare defined weighted-fitness configurations and specified predictive model conditions.
+## Contents and analytical role
+
+- **Objective sensitivity:** comparative contributions of the defined optimization terms.
+- **Search trajectories:** generation-level records describing candidate-population evolution and objective values.
+- **Multi-seed ablations:** run histories and summary tables for the full objective and alternative component configurations.
+- **Candidate-level outputs:** peptide records retained from evaluated optimization runs.
+- **Configuration summaries:** machine-readable definitions and metadata describing evaluated objective settings.
+- **Model provenance:** records connecting optimization outputs with prediction models used to calculate fitness.
+
+The workbook presents central objective-ablation comparisons, while CSV and JSON records provide seed-level, generation-level, and candidate-level detail. S09 is the main reference for understanding how PACE combines AMP recognition, predicted potency, modeled selectivity, sequence novelty, and charge-related criteria during evolutionary search.
+
+## Recommended use
+
+Interpret each ablation together with its named configuration and seed. Use run summaries for aggregate comparisons and history files for detailed examination of optimization behavior.
 
 ## Complete files
 
