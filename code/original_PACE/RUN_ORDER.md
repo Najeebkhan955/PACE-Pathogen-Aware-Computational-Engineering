@@ -1,63 +1,121 @@
-# PACE pipeline — execution status and reproduction order
+# PACE pipeline — execution order and reproducibility
 
-## Important execution limitation
+## Scope and data availability
 
-The original pipeline scripts are preserved as deposited research code, but they are **not currently turnkey on a standard local clone**. In particular, the scripts contain fixed environment paths such as `/home/claude/data/` and `/home/claude/work/`. These paths are not automatically mapped to this repository's `data/` directory.
+The original PACE scripts are preserved in this directory. Their paths have been made portable through `paths.py`; the pipeline now uses repository-relative defaults and supports environment overrides.
 
-There is also a documented pipeline dependency gap: `02b_classify_one.py` loads `Xtr.npy`, `Xte.npy`, `Xex.npy` and their label arrays, while `01_curate.py` writes curated CSV files and does not generate those feature/split arrays. The feature-generation and split-export stage must therefore be located or reconstructed and validated before the full model workflow can be run.
+The upstream training datasets are **not bundled** in this repository. Obtain the source datasets from the repositories listed below, record their commit/version and comply with their licences/terms before running curation.
 
-Do not interpret the sequence below as a verified one-command reproduction until these issues are resolved.
+## Configure paths
 
-## Recorded software environment
+Defaults:
+- Input data root: `<repository>/data/raw/`
+- Intermediate and model outputs: `<repository>/work/`
+- Figures: `<repository>/results/figures/`
 
-The original run notes specify Python 3.12 and the following packages:
+Override defaults when needed:
 
-- numpy
-- pandas
-- scikit-learn
-- scipy
-- biopython
-- shap
-- matplotlib
-- openpyxl
-- Pillow
+```bash
+export PACE_DATA_DIR="/absolute/path/to/source-data"
+export PACE_WORK_DIR="/absolute/path/to/working-output"
+export PACE_FIGURE_DIR="/absolute/path/to/figures"
+```
 
-Exact package versions and platform lockfiles are not included in this run note.
+The data root must contain these extracted source folders with the expected filenames:
+- `AMPlify-master/`
+- `amPEPpy-master/`
+- `Antimicrobial-Peptides-master/`
 
-## Upstream input datasets
+## Environment setup
 
-The original run notes identify these upstream sources:
+From the repository root:
+
+```bash
+python -m venv .venv
+# Linux/macOS
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r code/original_PACE/requirements.txt
+```
+
+## Ordered workflow
+
+Run each command from the repository root, with the environment activated:
+
+1. Curate the source datasets:
+
+   ```bash
+   python code/original_PACE/01_curate.py
+   ```
+
+2. Generate classifier feature matrices and labels. This is the explicit preprocessing stage required by the classifier runners:
+
+   ```bash
+   python code/original_PACE/prepare_features.py
+   ```
+
+   It reads `cls_train.csv`, `cls_test.csv`, and `cls_external.csv`, then writes `Xtr.npy/ytr.npy`, `Xte.npy/yte.npy`, and `Xex.npy/yex.npy`, plus `feature_matrix_manifest.json`.
+
+3. Train/evaluate each classifier:
+
+   ```bash
+   for model in LR SVM RF ET GB MLP; do
+     python code/original_PACE/02b_classify_one.py "$model"
+   done
+   python code/original_PACE/02c_ensemble.py
+   ```
+
+4. Train each pathogen-associated MIC regression model and the haemolysis model:
+
+   ```bash
+   for target in 0 1 2 3 4 5 hem; do
+     python code/original_PACE/03b_regress_one.py "$target"
+   done
+   ```
+
+5. Run interpretation and robustness analyses:
+
+   ```bash
+   python code/original_PACE/04_analysis.py
+   ```
+
+6. Run candidate design and lead selection:
+
+   ```bash
+   python code/original_PACE/05_design_ga.py
+   python code/original_PACE/06_leads.py
+   ```
+
+7. Generate figures and supplementary workbooks:
+
+   ```bash
+   python code/original_PACE/07_fig1to3.py
+   python code/original_PACE/07a_fig1.py
+   python code/original_PACE/08_fig4to6.py
+   python code/original_PACE/09_fig7to8.py
+   python code/original_PACE/10_supplementary.py
+   ```
+
+## Source repositories
 
 - AMPlify: https://github.com/bcgsc/AMPlify
 - amPEPpy: https://github.com/tlawrence3/amPEPpy
 - GRAMPA / Antimicrobial-Peptides: https://github.com/zswitten/Antimicrobial-Peptides
 
-The historical scripts expect these extracted folder names under the configured data root:
+## Important scientific and execution caveats
 
-- `AMPlify-master/`
-- `amPEPpy-master/`
-- `Antimicrobial-Peptides-master/`
+- The `E. faecium` endpoint includes records for `E. faecalis`; the `E. cloacae` endpoint includes historical `E. aerogenes` records. Interpret these as pooled ESKAPE-associated endpoints, not strictly species-specific datasets.
+- The current MIC aggregation uses the GRAMPA `value` field as `log10_MIC_uM`. Confirm its upstream unit and transformation for the exact source version before independently reproducing quantitative results.
+- Classifier evaluation uses the deposited random stratified split and five-fold CV; this is not a substitute for similarity-aware external validation.
+- Regression runners use shuffled random K-fold CV. Sequence-similarity-aware validation should be used when evaluating generalization to novel peptide families.
+- The haemolysis model and selectivity estimates require independent experimental validation.
+- The GA fitness values and lead scores are model-derived prioritization outputs, not antimicrobial or toxicity assay results.
+- Exact historical replay may require source versions, model artefacts, and environment details not fully captured in the repository. The presence of a run command does not establish successful end-to-end reproduction.
 
-The upstream repositories, versions/commits, and data-use conditions should be recorded before a new execution.
+## Integrity checks
 
-## Original stage order (historical)
-
-The deposited workflow records the following logical sequence:
-
-1. `01_curate.py` — source curation and audit log.
-2. `02b_classify_one.py` — run one classifier per algorithm key: LR, SVM, RF, ET, GB, MLP.
-3. `02c_ensemble.py` — soft-voting ensemble and production refit.
-4. `03b_regress_one.py` — run target keys 0–5 and the `hem` hemolysis model.
-5. `04_analysis.py` — model interpretation and diagnostic analyses.
-6. `05_design_ga.py` — genetic-algorithm search.
-7. `06_leads.py` — diversity-constrained lead selection.
-8. Figure scripts and `10_supplementary.py` — figure and workbook generation.
-
-Run from the repository root only after a path-configuration refactor and the missing feature/split-generation stage have been implemented and tested. The source files are under `code/original_PACE/`.
-
-## Reproducibility status
-
-Repository integrity checks are separately executable from the repository root:
+From the repository root:
 
 ```bash
 python code/verify_checksums.py
@@ -65,12 +123,4 @@ python code/verify_repository_manifest.py
 python code/reassemble_archives.py --verify-only
 ```
 
-Passing these checks verifies deposited file integrity; it does **not** prove that model training, candidate generation, or the complete original pipeline can be replayed. See [the reproducibility guide](../../docs/03_REPRODUCIBILITY.md) and [the code overview](../README.md).
-
-## What must be completed for a turnkey release
-
-- Replace hard-coded absolute paths with a configurable project/data/output root.
-- Identify or implement the missing feature-matrix and train/test/external split export.
-- Add pinned dependencies and a supported Python environment.
-- Add a small end-to-end smoke test using a documented subset of the source data.
-- Verify outputs against retained reference metrics before claiming full reproduction.
+These commands verify deposited file/archive integrity. They do not validate model accuracy or prove that the full scientific workflow can be reproduced.
