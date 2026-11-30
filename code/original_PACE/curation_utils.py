@@ -20,8 +20,8 @@ def make_binary_frame(positive_sequences, negative_sequences, split_name, audit)
     frame = pd.DataFrame(rows, columns=["sequence", "label"])
     if not pos_only or not neg_only:
         raise ValueError(
-            f\"{split_name} must retain both classes after removing contradictory labels; \"
-            f\"positive={len(pos_only)}, negative={len(neg_only)}, conflicts={len(conflicts)}.\"
+            f"{split_name} must retain both classes after removing contradictory labels; "
+            f"positive={len(pos_only)}, negative={len(neg_only)}, conflicts={len(conflicts)}."
         )
     frame = frame.sample(frac=1, random_state=2024).reset_index(drop=True)
     audit[f"{split_name}_positive_unique"] = len(pos)
