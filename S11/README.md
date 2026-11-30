@@ -1,10 +1,25 @@
 # S11 — External generated libraries and comparative rescoring
 
-HydrAMP and reconstructed AMPGAN v2 peptide libraries, common-surrogate scoring, and length-sensitive comparisons.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, source provenance, and SHA-256 checksums are preserved for traceability.
+S11 presents comparative peptide-library analyses involving HydrAMP and AMPGAN v2 alongside PACE-generated sequences. It brings together generated sequence libraries, common-surrogate rescoring outputs, sequence-property summaries, novelty and diversity descriptors, and length-stratified comparative tables.
 
-**Scientific interpretation:** Comparative surrogate scores are model-derived, not experimental measurements of antimicrobial hit rates.
+## Contents and analytical role
+
+- **HydrAMP library:** FASTA sequences and comparative records for the selected released library.
+- **AMPGAN v2 library:** reconstructed AMP-positive-conditioned sequences and associated generation metadata.
+- **Per-sequence rescoring:** common PACE-model predictions for evaluated peptide libraries.
+- **Sequence properties:** peptide length, net charge, and other sequence-derived descriptors.
+- **Novelty and diversity:** reference-sequence similarity and within-library sequence comparisons.
+- **Library summaries:** aggregate statistics for each generated or selected sequence collection.
+- **Length-band sensitivity:** comparisons within the defined common peptide-length interval.
+- **Generator records:** source inventories, run metadata, FASTA/CSV alignment information, and analysis outputs.
+
+The S11 workbook offers an overview of the comparative library analysis. FASTA, CSV, and JSON files preserve individual sequences, prediction values, generation metadata, and descriptor calculations for independent inspection.
+
+## Recommended use
+
+Use per-sequence tables to connect each library member with its descriptor and model-score records. Identify the generation source and scoring model when reporting cross-library comparisons, and describe surrogate scores as computational estimates.
 
 ## Complete files
 
