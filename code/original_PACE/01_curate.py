@@ -10,10 +10,13 @@ Sources (all public, version-controlled):
 import pandas as pd, numpy as np, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from features import clean
-from paths import D, W
+from curation_utils import make_binary_frame
+from source_manifest import write_source_manifest
+from paths import D, W, DATA_DIR, WORK_DIR
 
 OUT = W
 os.makedirs(OUT, exist_ok=True)
+write_source_manifest(DATA_DIR, WORK_DIR)
 MINLEN, MAXLEN = 5, 60
 log = {}
 
@@ -52,12 +55,10 @@ cl = {k: prep(v) for k, v in raw.items()}
 log['amplify_after_filter'] = {k: len(v) for k, v in cl.items()}
 
 # de-duplicate within class, then drop any train sequence also present in test
-tr = pd.DataFrame({'sequence': cl['amp_tr'] + cl['non_tr'],
-                   'label': [1] * len(cl['amp_tr']) + [0] * len(cl['non_tr'])}).drop_duplicates('sequence')
-te = pd.DataFrame({'sequence': cl['amp_te'] + cl['non_te'],
-                   'label': [1] * len(cl['amp_te']) + [0] * len(cl['non_te'])}).drop_duplicates('sequence')
+tr = make_binary_frame(cl['amp_tr'], cl['non_tr'], 'classifier_train', log)
+te = make_binary_frame(cl['amp_te'], cl['non_te'], 'classifier_test', log)
 overlap = set(tr.sequence) & set(te.sequence)
-te = te[~te.sequence.isin(overlap)]
+te = te[~te.sequence.isin(overlap)].reset_index(drop=True)
 log['train_test_exact_overlap_removed'] = len(overlap)
 tr.to_csv(OUT + 'cls_train.csv', index=False)
 te.to_csv(OUT + 'cls_test.csv', index=False)
@@ -66,17 +67,14 @@ log['cls_test'] = dict(n=len(te), pos=int(te.label.sum()))
 
 # ---------------------------------------------------------------- external set
 P = D + 'amPEPpy-master/training_data/'
-ext = pd.DataFrame({
-    'sequence': prep(readfa(P + 'M_model_train_AMP_sequence.numbered.fasta')) +
-                prep(readfa(P + 'M_model_train_nonAMP_sequence.numbered.proplen.subsample.fasta')),
-    'label': None})
-n_amp_ext = len(prep(readfa(P + 'M_model_train_AMP_sequence.numbered.fasta')))
-ext['label'] = [1] * n_amp_ext + [0] * (len(ext) - n_amp_ext)
-ext = ext.drop_duplicates('sequence')
+ext_amp = prep(readfa(P + 'M_model_train_AMP_sequence.numbered.fasta'))
+ext_non = prep(readfa(P + 'M_model_train_nonAMP_sequence.numbered.proplen.subsample.fasta'))
+ext = make_binary_frame(ext_amp, ext_non, 'external', log)
 seen = set(tr.sequence) | set(te.sequence)
 before = len(ext)
-ext = ext[~ext.sequence.isin(seen)]
-log['external'] = dict(before_leakage_filter=before, n=len(ext), pos=int(ext.label.sum()))
+ext = ext[~ext.sequence.isin(seen)].reset_index(drop=True)
+log['external'] = dict(before_leakage_filter=before, n=len(ext), pos=int(ext.label.sum()),
+                       removed_for_train_test_exact_overlap=before - len(ext))
 ext.to_csv(OUT + 'cls_external.csv', index=False)
 
 # ---------------------------------------------------------------- ESKAPE MIC
