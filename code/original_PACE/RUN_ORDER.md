@@ -44,13 +44,13 @@ python -m pip install -r code/original_PACE/requirements.txt
 
 Run each command from the repository root, with the environment activated:
 
-1. Curate the source datasets:
+1. Validate all expected source inputs and record their exact SHA-256 fingerprints:\n\n   ```bash\n   python code/original_PACE/check_source_data.py\n   ```\n\n   This writes `work/source_input_manifest.csv`. It records file paths, byte sizes and hashes; it does not download data or infer upstream release versions.\n\n2. Curate the source datasets:
 
    ```bash
    python code/original_PACE/01_curate.py
    ```
 
-Curation now removes exact sequences that occur in both AMP and non-AMP classes and records the number of contradictory-label sequences excluded in `curation_log.json`. This avoids assigning a label based only on source concatenation order. Review these counts before model training.\n\n2. Generate classifier feature matrices and labels. This is the explicit preprocessing stage required by the classifier runners:
+Curation now removes exact sequences that occur in both AMP and non-AMP classes and records the number of contradictory-label sequences excluded in `curation_log.json`. This avoids assigning a label based only on source concatenation order. Review these counts before model training.\n\n3. Generate classifier feature matrices and labels. This is the explicit preprocessing stage required by the classifier runners:
 
    ```bash
    python code/original_PACE/prepare_features.py
