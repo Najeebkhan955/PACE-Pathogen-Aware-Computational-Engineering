@@ -9,7 +9,7 @@ warnings.filterwarnings('ignore')
 sys.path.insert(0, os.path.dirname(__file__))
 from features import featurize_many, net_charge
 
-W = '/home/claude/work/'
+from paths import W
 rng = np.random.default_rng(7)
 
 # Cys (disulfide ambiguity) and Met (oxidation liability) excluded by design
