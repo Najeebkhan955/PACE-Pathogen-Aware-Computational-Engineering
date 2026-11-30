@@ -6,7 +6,7 @@ from features import FEATURE_NAMES
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import roc_auc_score, matthews_corrcoef
 
-W = '/home/claude/work/'
+from paths import W
 rng = np.random.default_rng(2024)
 
 Xtr, ytr = np.load(W + 'Xtr.npy'), np.load(W + 'ytr.npy')
