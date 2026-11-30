@@ -1,10 +1,23 @@
 # S01 — Source provenance and curation
 
-Source data provenance, peptide eligibility, and curated sequence records.
+## Research overview
 
-**Data organization:** The supplementary workbook provides scientific summary and index tables; deposited row-level numerical data, figure files, and scripts are in `DATA/` where applicable. File names, accession provenance, and checksums are preserved for traceability.
+S01 establishes the data foundation for the PACE study. It documents public source collections, peptide-sequence records, activity annotations, quantitative MIC observations, erythrocyte hemolysis records, and provenance information connecting source datasets with derived analytical tables. This collection is the principal entry point for understanding the origin and representation of research data.
 
-**Scientific interpretation:** Source datasets retain their experimental context, accession details, and reuse conditions.
+## Contents and analytical role
+
+- **Source provenance:** dataset identities, upstream repositories, source-file references, and citations.
+- **Peptide curation:** canonical sequence records and curated inputs for AMP recognition.
+- **Quantitative activity records:** peptide–pathogen MIC observations assembled for the six PACE target-endpoint groups.
+- **Hemolysis records:** source HC₅₀ observations prepared for quantitative hemolysis analysis.
+- **Cross-reference tables:** sequence-level and source-matched summaries connecting annotation classes with measured activity.
+- **Integrity records:** SHA-256 fingerprints supporting file identification and traceable reuse.
+
+The workbook presents navigable scientific summary tables. CSV files provide row-level records for computational analysis, while the provenance table links datasets to their source context. Together, these materials support classification, potency regression, and candidate design.
+
+## Recommended use
+
+Begin with the provenance table and workbook index, then inspect the relevant CSV according to the research question. Preserve source identifiers and measurement context when selecting records for downstream analyses.
 
 ## Complete files
 
