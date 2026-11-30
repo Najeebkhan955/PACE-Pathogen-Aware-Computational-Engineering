@@ -1,0 +1,13 @@
+library,length,n
+AMPGANv2_reconstructed_positive1000,22,18
+AMPGANv2_reconstructed_positive1000,23,31
+AMPGANv2_reconstructed_positive1000,24,32
+AMPGANv2_reconstructed_positive1000,25,40
+HydrAMP_released100,22,15
+HydrAMP_released100,23,1
+HydrAMP_released100,24,5
+HydrAMP_released100,25,19
+PACE_posthoc12to25_10seed200,22,5
+PACE_posthoc12to25_10seed200,23,21
+PACE_posthoc12to25_10seed200,24,41
+PACE_posthoc12to25_10seed200,25,133

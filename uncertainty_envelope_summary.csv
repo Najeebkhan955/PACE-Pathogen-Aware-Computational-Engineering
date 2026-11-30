@@ -1,0 +1,2 @@
+n,worst_MIC_upper_stress_min,worst_MIC_upper_stress_max,SI_lower_stress_min,SI_lower_stress_max,n_upper_stress_at_most_32,n_lower_stress_at_least_10
+20,32.52363385648517,50.34238011938079,0.4038088485526164,0.6944141592410501,0,0

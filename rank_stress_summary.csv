@@ -1,0 +1,7 @@
+metric,min,mean,max
+winner_frequency_independent,0.0374166666666666,0.049999999999999975,0.08575
+top5_frequency_independent,0.2144166666666666,0.24999999999999994,0.3394166666666666
+hard_filter_pass_frequency_independent,0.6579166666666667,0.6862833333333334,0.721
+winner_frequency_shared_systematic,0.0,0.05,1.0
+top5_frequency_shared_systematic,0.0,0.24999999999999994,1.0
+hard_filter_pass_frequency_shared_systematic,0.6569166666666667,0.6854916666666667,0.7223333333333334
