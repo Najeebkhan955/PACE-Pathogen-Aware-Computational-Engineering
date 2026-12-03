@@ -25,18 +25,18 @@ Each S-series folder contains its own README, a DATA directory with the associat
 
 The Excel workbooks are intended as the reader-friendly entry point to each collection. They consolidate key tables, organize results by research topic, and provide a practical route to the underlying numerical records.
 
-- S01_Supplementary_Tables.xlsx
-- S02_Supplementary_Tables.xlsx
-- S03_Supplementary_Tables.xlsx
-- S04_Supplementary_Tables.xlsx
-- S05_Supplementary_Tables.xlsx
-- S06_Supplementary_Tables.xlsx
-- S07_Supplementary_Tables.xlsx
-- S08_Supplementary_Tables.xlsx
-- S09_Supplementary_Tables.xlsx
-- S10_Supplementary_Tables.xlsx
-- S11_Supplementary_Tables.xlsx
-- S12_Supplementary_Tables.xlsx
+- [S01_Supplementary_Tables.xlsx](S01_Supplementary_Tables.xlsx)
+- [S02_Supplementary_Tables.xlsx](S02_Supplementary_Tables.xlsx)
+- [S03_Supplementary_Tables.xlsx](S03_Supplementary_Tables.xlsx)
+- [S04_Supplementary_Tables.xlsx](S04_Supplementary_Tables.xlsx)
+- [S05_Supplementary_Tables.xlsx](S05_Supplementary_Tables.xlsx)
+- [S06_Supplementary_Tables.xlsx](S06_Supplementary_Tables.xlsx)
+- [S07_Supplementary_Tables.xlsx](S07_Supplementary_Tables.xlsx)
+- [S08_Supplementary_Tables.xlsx](S08_Supplementary_Tables.xlsx)
+- [S09_Supplementary_Tables.xlsx](S09_Supplementary_Tables.xlsx)
+- [S10_Supplementary_Tables.xlsx](S10_Supplementary_Tables.xlsx)
+- [S11_Supplementary_Tables.xlsx](S11_Supplementary_Tables.xlsx)
+- [S12_Supplementary_Tables.xlsx](S12_Supplementary_Tables.xlsx)
 
 ## How the collections connect
 
