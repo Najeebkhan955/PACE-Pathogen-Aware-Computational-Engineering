@@ -1,6 +1,6 @@
 # PACE | Pathogen-Aware Computational Engineering Evolutionary Framework
 
-> **Repository guide:** Start with [docs/01_START_HERE.md](docs/01_START_HERE.md) for a guided map of the research collections, code, data, results, and supplementary workbooks.
+> **Repository guide:** Start with [docs/01_START_HERE.md](docs/01_START_HERE.md) for a guided map of the research collections, code, data, results, and supplementary workbooks. The [documentation hub](docs/README.md) provides a direct index of all technical guides.
 
 ### Computational discovery and *de novo* design of antimicrobial peptides against ESKAPE-associated pathogens
 
