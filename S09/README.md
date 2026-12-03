@@ -19,6 +19,12 @@ The workbook presents central objective-ablation comparisons, while CSV and JSON
 
 Interpret each ablation together with its named configuration and seed. Use run summaries for aggregate comparisons and history files for detailed examination of optimization behavior.
 
+## Interpretation notes
+
+The archived Phase 9 ablation contains five objective configurations evaluated with seeds 7 and 29. In the supplied sensitivity table, both the novelty-hinge and charge-hinge terms have zero non-zero contributions. Consistent with this, the full-objective and no-novelty runs retain identical selected-lead sequences for both seeds, and their generation-level records agree apart from the arm label. These results indicate that the novelty hinge was inactive under the tested settings; they do not demonstrate an independent benefit from that term. The current ablation set also does not include a separate no-charge arm, so the charge contribution has not been isolated by a dedicated ablation.
+
+When reporting these results, identify the two-seed scope and describe the measured contributions rather than implying that every configured fitness term was active.
+
 ## Complete files
 
 | File | Rows (where applicable) | Source archive | SHA256 |
