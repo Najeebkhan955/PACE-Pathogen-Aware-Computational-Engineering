@@ -1,0 +1,25 @@
+# PACE documentation hub
+
+This directory contains the core documentation for navigating, interpreting, and reproducing the PACE computational research repository. Use this page as the entry point when you need a specific technical guide.
+
+## Documentation map
+
+| Guide | Purpose | Recommended use |
+|---|---|---|
+| [01 — Start here](01_START_HERE.md) | Repository architecture and research-navigation map | Begin here to locate collections, code, data, and results |
+| [02 — Data dictionary](02_DATA_DICTIONARY.md) | Variable definitions, metrics, and evidence conventions | Interpret tables, model outputs, and candidate properties consistently |
+| [03 — Reproducibility](03_REPRODUCIBILITY.md) | Verification commands, workflow order, archive restoration, and computational records | Check repository integrity and identify the resources needed for reproducibility |
+| [04 — Attribution and licenses](04_ATTRIBUTION_AND_LICENSES.md) | Upstream datasets, software references, and reuse guidance | Cite source resources and review applicable redistribution conditions |
+
+## Related research resources
+
+- [Root research overview](../README.md) — study scope, principal computational results, repository architecture, and citation guidance.
+- [Source dataset guide](../DATA_SOURCES.md) — dataset origins, endpoint definitions, and source context.
+- [Supplementary index](../SUPPLEMENTARY_INDEX.csv) — machine-readable navigation across S01–S12.
+- [Supplementary collection guide](../supplementary/README.md) — overview of the twelve scientific collections and their workbooks.
+- [Primary PACE implementation](../code/original_PACE/) — core pipeline scripts and execution order.
+- [Code directory guide](../code/README.md) — recommended route through the computational codebase.
+
+## Evidence and reporting convention
+
+PACE combines experimental source observations with curated labels, model evaluations, and computationally designed peptide candidates. When reporting MIC, HC₅₀, selectivity, or candidate-ranking values, preserve the evidence type indicated by the relevant dataset and collection documentation. Predictions for the designed candidates should be described as computational estimates unless supported by prospective experimental measurements.
