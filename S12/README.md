@@ -16,9 +16,17 @@ S12 is the computational methods, analysis-code, and research-record collection 
 
 S12 complements code/original_PACE, which contains the primary PACE workflow, and code/analysis, which organizes canonical working copies of phase-specific scripts. The S12 folder retains the supplementary research record and its associated file-level provenance.
 
+## Feature-engine provenance and dimensionality
+
+The archived feature-engine implementation in `DATA/pace_original_features.py` contains **90 descriptors**: 28 global sequence descriptors, 20 amino-acid-composition features, and 42 composition/transition descriptors across seven CTD attributes (28 + 20 + 42 = 90). Its inherited module docstring says “PACE-70 feature set”; that header is inconsistent with the implemented feature list and the 90-dimensional arrays used by the Phase 14C workflow. The source file is preserved unchanged for provenance. The accompanying `original_PACE_90D_features_readonly_copy.py` is byte-identical to this archived feature-engine file, so the two paths are provenance copies rather than separate implementations.
+
+## Verification scope
+
+The Phase 14C independent-verification record reports arithmetic and exported-table checks for 20 original leads across seven endpoints (140 prediction comparisons), recalculation of mean and worst-target MIC summaries, pairwise sequence-similarity checks, applicability-domain threshold checks, and matching hashes for seven original input files. These checks support consistency of the archived numerical outputs; they do not establish prospective prediction coverage, experimental antimicrobial activity, or clinical efficacy. The accompanying stress-test frequencies are scenario-based sensitivity summaries, not calibrated probabilities for future outcomes.
+
 ## Recommended use
 
-Start with the S12 workbook and relevant phase report, then follow the listed script and data references. Use the primary pipeline guide for the ordered PACE workflow and repository integrity utilities to verify packaged files.
+Start with the S12 workbook and relevant phase report, then follow the listed script and data references. Use the primary pipeline guide for the ordered PACE workflow and repository integrity utilities to verify packaged files. Preserve archived source copies when updating canonical working scripts, and record any new execution environment, inputs, and output hashes.
 
 ## Complete files
 
@@ -35,7 +43,7 @@ Start with the S12 workbook and relevant phase report, then follow the listed sc
 | Phase14C_reproducibility_run_log.txt |  | pace_phase14c_analysis/Phase14C_reproducibility_run_log.txt | `a5a42f97fe79977bc064fdf16dfc6feff13da0466ebdd8c55919f0de1a8c544d` |
 | PACE_reproducibility_code.zip |  | PACE_reproducibility_code.zip | `8a72718087b551b968ed0c85652ae40dda029ae61a5dc7c7cbff87184eceace7` |
 | PACE_Phase14B_AMPScanner_Independent_Colab.ipynb |  | PACE_Phase14B_AMPScanner_Independent_Colab.ipynb | `32a695afeea58b0a0dae75746212ded39b9738ffe075790d1e106c5f9d63df90` |
-| PACE_Phase10B_Controlled_Colab_and_Audit.zip |  | PACE_Phase10B_Controlled_Colab_and_Audit.zip | `e81ce77dd59001ef747561f8236243bdf6fb9a4b962551f27ffefc479bb1fcb6` |
+| PACE_Phase10B_Controlled_Colab_and_Audit.zip |  | PACE_Phase10B_Controlled_Colab_and_Audit.zip | `e81ce77dd59001ef747561f8236243bdf6fb9a4b962551f27ffecf479bb1fcb6` |
 | pace_original_features.py |  | PACE_Phase8_ESM2_results.zip::pace_original_features.py | `bbab620e5593d98e0bfc66c2e54129ca0e040a67321d08e7d679dc19bcd38200` |
 | manifest.json |  | PACE_Phase8_ESM2_results.zip::manifest.json | `5b19ced319511979f2642cacdc171d8afa8babaef41a8696ef97a7e27adec681` |
 | phase11_descriptive_benchmark.py |  | PACE_Phase11_Analysis_Only_Package.zip::phase11_descriptive_benchmark.py | `a435a8a2cb8f7a393e19e5ac9a26076681342bf0f0e2d4ce183913fb90335d95` |
