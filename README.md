@@ -1,5 +1,7 @@
 # PACE | Pathogen-Aware Computational Engineering Evolutionary Framework
 
+> **Repository guide:** Start with [docs/01_START_HERE.md](docs/01_START_HERE.md) for a guided map of the research collections, code, data, results, and supplementary workbooks. The [documentation hub](docs/README.md) provides a direct index of all technical guides.
+
 ### Computational discovery and *de novo* design of antimicrobial peptides against ESKAPE-associated pathogens
 
 PACE combines machine-learning prediction with evolutionary sequence design to prioritize antimicrobial peptide (AMP) candidates across multiple bacterial targets. The study integrates AMP recognition, quantitative minimum inhibitory concentration (MIC) modeling, erythrocyte hemolysis prediction, and sequence optimization within a reproducible, data-driven research workflow.
@@ -45,6 +47,7 @@ The matched external representation benchmark reported ROC–AUC **0.912** (90D 
 | [Source data and provenance](DATA_SOURCES.md) | Dataset origins, biological endpoint definitions, and interpretation |
 | [PACE Python pipeline](code/original_PACE/) | Curation, model development, evolutionary search and figure scripts |
 | [Canonical analysis scripts](code/analysis/) | Phase-specific benchmarks, numerical analysis and verification scripts; historical supplementary copies remain in [S12/DATA](S12/DATA/) |
+| [Repository navigation](docs/01_START_HERE.md) | Guided entry point and directory map |
 | [Reproducibility guide](docs/03_REPRODUCIBILITY.md) | Execution context, integrity verification and archive restoration |
 | [Citation guidance](CITATION.md) | Study identity, version-specific referencing and attribution |
 
@@ -114,7 +117,7 @@ python code/verify_repository_manifest.py
 python code/reassemble_archives.py --verify-only
 ```
 
-Large numerical archives in S06 and S10 are preserved as verifiable multipart files. To reconstruct them, run `python code/reassemble_archives.py`. The repository documents model configurations, retained results, and scripts; an exact replay of the initial evolutionary search may additionally require fitted-model artifacts unavailable in the deposit.
+Large numerical archives in S06 and S10 are preserved as verifiable multipart files. To reconstruct them, run `python code/reassemble_archives.py`. The repository provides documented model configurations, retained results, and analysis scripts. Some historical workflow stages depend on fitted-model artifacts and upstream source versions that are not included in the deposit; consult the reproducibility guide before attempting a full replay.
 
 ## Citation and data use
 
