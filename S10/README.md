@@ -20,6 +20,14 @@ The S10 workbook provides a readable summary of the algorithm comparison, while 
 
 Use paired and seed-level records together when describing algorithm behavior. Report the number of runs, comparison metric, and statistical procedure alongside summary results.
 
+## Interpretation and statistical reporting notes
+
+The controlled comparison includes ten matched seeds and 9,000 distinct archived sequences per algorithm and seed. Recalculation of the archived three-dimensional hypervolume values reproduces the reported values to floating-point precision, and the cross-algorithm consistency table reports zero prediction disagreement for the shared sequences.
+
+The paired-comparison table reports exact two-sided sign-flip tests and Benjamini–Hochberg adjustment across 14 comparisons. No comparison has an adjusted q-value below 0.05. Some unadjusted p-values are below 0.05; these should be described as nominal, exploratory differences rather than statistically significant findings after multiplicity correction. Interpret performance by metric and selection policy, not as universal superiority of either optimizer.
+
+The history audit also reports different counts for NSGA-II's final-generation unique count and its final archive unique count (8,881–8,947 versus 9,000 across seeds). Keep these fields distinct; their counting scopes should be defined from the underlying workflow before treating them as interchangeable.
+
 ## Complete files
 
 | File | Rows (where applicable) | Source archive | SHA256 |
