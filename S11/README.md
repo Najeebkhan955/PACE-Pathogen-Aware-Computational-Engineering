@@ -17,9 +17,15 @@ S11 presents comparative peptide-library analyses involving HydrAMP and AMPGAN v
 
 The S11 workbook offers an overview of the comparative library analysis. FASTA, CSV, and JSON files preserve individual sequences, prediction values, generation metadata, and descriptor calculations for independent inspection.
 
+## Interpretation and provenance
+
+The AMPGAN v2 collection contains 1,000 unique, canonical AMP-positive-conditioned sequences reconstructed using the reported v2.0 architecture and restored checkpoint weights. The archived reconstruction checks support sequence and tensor-shape consistency; however, exact forward-pass equivalence with the historical native TensorFlow implementation has not been established. These records should therefore be described as **AMPGAN v2 reconstructed candidates**, not confirmed native-generation outputs or experimentally validated antimicrobial peptides. The additional 1,024 non-AMP-conditioned generated records are not part of the AMP-positive comparison.
+
+All MIC, HC50, and selectivity values in the cross-library rescoring tables are **predictions from the common PACE quantitative-model family**, not experimental measurements. Because PACE candidates were optimized using related reward models, this evaluator is not an independent or unbiased test of comparative efficacy and may favor PACE-selected sequences. The common 22–25 aa analysis is a length-band sensitivity analysis, not a fully matched experimental comparison; it does not remove differences in generation objectives, selection procedures, or candidate sampling. HydrAMP represents the released starter-kit top-100 collection, rather than a verified reproduction of every peptide tested in the original publication. No biological superiority or wet-lab activity should be inferred from these computational comparisons alone.
+
 ## Recommended use
 
-Use per-sequence tables to connect each library member with its descriptor and model-score records. Identify the generation source and scoring model when reporting cross-library comparisons, and describe surrogate scores as computational estimates.
+Use per-sequence tables to connect each library member with its descriptor and model-score records. Identify the generation source and scoring model when reporting cross-library comparisons, and describe surrogate scores as computational estimates. Keep reconstruction status, model-evaluator provenance, and library-selection differences explicit in manuscripts and presentations.
 
 ## Complete files
 

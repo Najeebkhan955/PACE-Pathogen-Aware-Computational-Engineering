@@ -16,9 +16,17 @@ S12 is the computational methods, analysis-code, and research-record collection 
 
 S12 complements code/original_PACE, which contains the primary PACE workflow, and code/analysis, which organizes canonical working copies of phase-specific scripts. The S12 folder retains the supplementary research record and its associated file-level provenance.
 
+## Feature-engine provenance and dimensionality
+
+The archived feature-engine implementation in `DATA/pace_original_features.py` contains **90 descriptors**: 28 global sequence descriptors, 20 amino-acid-composition features, and 42 composition/transition descriptors across seven CTD attributes (28 + 20 + 42 = 90). Its inherited module docstring says “PACE-70 feature set”; that header is inconsistent with the implemented feature list and the 90-dimensional arrays used by the Phase 14C workflow. The source file is preserved unchanged for provenance. The accompanying `original_PACE_90D_features_readonly_copy.py` is byte-identical to this archived feature-engine file, so the two paths are provenance copies rather than separate implementations.
+
+## Verification scope
+
+The Phase 14C independent-verification record reports arithmetic and exported-table checks for 20 original leads across seven endpoints (140 prediction comparisons), recalculation of mean and worst-target MIC summaries, pairwise sequence-similarity checks, applicability-domain threshold checks, and matching hashes for seven original input files. These checks support consistency of the archived numerical outputs; they do not establish prospective prediction coverage, experimental antimicrobial activity, or clinical efficacy. The accompanying stress-test frequencies are scenario-based sensitivity summaries, not calibrated probabilities for future outcomes.
+
 ## Recommended use
 
-Start with the S12 workbook and relevant phase report, then follow the listed script and data references. Use the primary pipeline guide for the ordered PACE workflow and repository integrity utilities to verify packaged files.
+Start with the S12 workbook and relevant phase report, then follow the listed script and data references. Use the primary pipeline guide for the ordered PACE workflow and repository integrity utilities to verify packaged files. Preserve archived source copies when updating canonical working scripts, and record any new execution environment, inputs, and output hashes.
 
 ## Complete files
 
