@@ -1,10 +1,12 @@
 # PACE | Research repository guide and navigation
 
-The PACE repository is organized as a complete research resource for the computational identification, quantitative characterization, and evolutionary design of antimicrobial peptides targeting ESKAPE-associated bacterial pathogens. It brings together source-data provenance, curated peptide records, predictive-model evaluations, candidate sequences, supplementary workbooks, executable analysis scripts, figures, and supporting computational reports.
+The PACE repository is organized as a structured research resource for the computational identification, quantitative characterization, and evolutionary design of antimicrobial peptides targeting ESKAPE-associated bacterial pathogens. It brings together source-data provenance, curated peptide records, predictive-model evaluations, candidate sequences, supplementary workbooks, executable analysis scripts, figures, and supporting computational reports.
 
 This guide introduces the repository architecture and provides direct routes to the principal research materials. The numbered S01–S12 collections organize the scientific evidence by analytical topic, while the code, data, results, and documentation directories provide role-based access to the computational resources.
 
 ## Recommended entry points
+
+For the fastest route, read the root [README](../README.md) for the study overview, then use this guide to locate the detailed records. The S01–S12 folders are the topic-based scientific collections; `code/`, `data/`, `results/`, `docs/`, and `supplementary/` are the role-based repository areas. These two views are complementary and should be retained.
 
 1. **Research overview:** read the repository README for the PACE framework, principal datasets, modeling strategy, and candidate-design results.
 2. **Supplementary workbooks:** browse the supplementary directory for consolidated, reader-friendly tables covering all twelve research collections.
@@ -12,7 +14,7 @@ This guide introduces the repository architecture and provides direct routes to 
 4. **Primary computational implementation:** explore code/original_PACE/ and its RUN_ORDER.md guide for the ordered PACE modeling and design workflow.
 5. **Supporting analyses:** browse code/analysis/, code/audit/, and code/notebooks/ for phase-specific numerical analyses, verification utilities, and interactive research notebooks.
 6. **Derived outputs:** use results/ to locate optimization exports, model metrics, uncertainty analyses, generated-library comparisons, reports, and figures.
-7. **Data and reproducibility documentation:** consult the data dictionary, source-provenance table, attribution guidance, and archive-verification instructions.
+7. **Data and reproducibility documentation:** consult [DATA_SOURCES.md](../DATA_SOURCES.md), the [data dictionary](02_DATA_DICTIONARY.md), [source-provenance table](../data/provenance/DATA_SOURCE_PROVENANCE.csv), [attribution guidance](04_ATTRIBUTION_AND_LICENSES.md), and [reproducibility instructions](03_REPRODUCIBILITY.md).
 
 ## Navigate by research question
 
@@ -40,4 +42,4 @@ This guide introduces the repository architecture and provides direct routes to 
 - **results/** — derived numerical outputs, optimization records, model metrics, figures, and reports.
 - **docs/** — data dictionary, reproducibility guidance, attribution information, and scientific interpretation.
 
-Each collection README describes its scientific scope, constituent files, and recommended use. For consistent interpretation, retain the distinction between measured source observations and model-predicted characteristics of newly designed peptides.
+Each collection README describes its scientific scope, constituent files, and recommended use. Use the S-series folders when following a research question, and use the role-based directories when locating software, source archives, generated results, or documentation. Avoid moving files out of their collection-specific `DATA/` folders unless a replacement path and all dependent links are updated together. For consistent interpretation, retain the distinction between measured source observations and model-predicted characteristics of newly designed peptides.
