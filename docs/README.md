@@ -10,12 +10,14 @@ This directory contains the core documentation for navigating, interpreting, and
 | [02 — Data dictionary](02_DATA_DICTIONARY.md) | Variable definitions, metrics, and evidence conventions | Interpret tables, model outputs, and candidate properties consistently |
 | [03 — Reproducibility](03_REPRODUCIBILITY.md) | Verification commands, workflow order, archive restoration, and computational records | Check repository integrity and identify the resources needed for reproducibility |
 | [04 — Attribution and licenses](04_ATTRIBUTION_AND_LICENSES.md) | Upstream datasets, software references, and reuse guidance | Cite source resources and review applicable redistribution conditions |
+| [05 — Figure inventory](05_FIGURE_INDEX.md) | Figure files, supporting data, and interpretation notes | Locate candidate-characterization figures and their source tables |
 
 ## Related research resources
 
 - [Root research overview](../README.md) — study scope, principal computational results, repository architecture, and citation guidance.
 - [Source dataset guide](../DATA_SOURCES.md) — dataset origins, endpoint definitions, and source context.
 - [Supplementary index](../SUPPLEMENTARY_INDEX.csv) — machine-readable navigation across S01–S12.
+- [Figure inventory](05_FIGURE_INDEX.md) — current figure assets and their supporting numerical records.
 - [Supplementary collection guide](../supplementary/README.md) — overview of the twelve scientific collections and their workbooks.
 - [Primary PACE implementation](../code/original_PACE/) — core pipeline scripts and execution order.
 - [Code directory guide](../code/README.md) — recommended route through the computational codebase.

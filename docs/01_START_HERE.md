@@ -10,11 +10,12 @@ For the fastest route, read the root [README](../README.md) for the study overvi
 
 1. **Research overview:** read the repository README for the PACE framework, principal datasets, modeling strategy, and candidate-design results.
 2. **Supplementary workbooks:** browse the supplementary directory for consolidated, reader-friendly tables covering all twelve research collections.
-3. **Detailed research data:** use the numbered S01–S12 folders for the associated CSV files, FASTA sequences, figures, manifests, and phase-specific materials.
-4. **Primary computational implementation:** explore code/original_PACE/ and its RUN_ORDER.md guide for the ordered PACE modeling and design workflow.
-5. **Supporting analyses:** browse code/analysis/, code/audit/, and code/notebooks/ for phase-specific numerical analyses, verification utilities, and interactive research notebooks.
-6. **Derived outputs:** use results/ to locate optimization exports, model metrics, uncertainty analyses, generated-library comparisons, reports, and figures.
-7. **Data and reproducibility documentation:** consult [DATA_SOURCES.md](../DATA_SOURCES.md), the [data dictionary](02_DATA_DICTIONARY.md), [source-provenance table](../data/provenance/DATA_SOURCE_PROVENANCE.csv), [attribution guidance](04_ATTRIBUTION_AND_LICENSES.md), and [reproducibility instructions](03_REPRODUCIBILITY.md).
+3. **Research figures:** use the [figure inventory](05_FIGURE_INDEX.md) to locate the current S08 candidate-characterization figures and their supporting CSV records.
+4. **Detailed research data:** use the numbered S01–S12 folders for the associated CSV files, FASTA sequences, figures, manifests, and phase-specific materials.
+5. **Primary computational implementation:** explore code/original_PACE/ and its RUN_ORDER.md guide for the ordered PACE modeling and design workflow.
+6. **Supporting analyses:** browse code/analysis/, code/audit/, and code/notebooks/ for phase-specific numerical analyses, verification utilities, and interactive research notebooks.
+7. **Derived outputs:** use results/ to locate optimization exports, model metrics, uncertainty analyses, generated-library comparisons, reports, and figures.
+8. **Data and reproducibility documentation:** consult [DATA_SOURCES.md](../DATA_SOURCES.md), the [data dictionary](02_DATA_DICTIONARY.md), [source-provenance table](../data/provenance/DATA_SOURCE_PROVENANCE.csv), [attribution guidance](04_ATTRIBUTION_AND_LICENSES.md), and [reproducibility instructions](03_REPRODUCIBILITY.md).
 
 ## Navigate by research question
 
