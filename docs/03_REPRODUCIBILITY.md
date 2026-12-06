@@ -9,6 +9,7 @@ Run the following commands from the repository root using Python 3:
 ```bash
 python code/verify_checksums.py
 python code/verify_repository_manifest.py
+python code/validate_manifest_coverage.py
 python code/reassemble_archives.py --verify-only
 ```
 
@@ -44,7 +45,13 @@ The pipeline guide describes the expected input and output locations, environmen
 | Generated-library comparison | S11/DATA | HydrAMP and AMPGAN v2 sequences and comparative rescoring |
 | Computational verification and research records | S12/DATA | Phase-specific scripts, reports, manifests, and run logs |
 
-## 4. Source-level specifications and statistical provenance\n\n- [90-descriptor feature-engine specification](10_FEATURE_ENGINE_SPECIFICATION.md) documents the exact 28 + 20 + 42 feature-family layout and compatibility-sensitive field definitions.\n- [GA implementation specification](11_GA_IMPLEMENTATION_SPECIFICATION.md) records the fixed-weight scalar objective and separates the primary 80-run archive from S09 and S10.\n- [Data and statistical provenance](12_DATA_AND_STATISTICAL_PROVENANCE.md) documents the GRAMPA label scale and the distinct provenance status of the MIC sign-flip and HC50 cluster-bootstrap tables.\n\n## 5. Analysis-code organization
+## 4. Source-level specifications and statistical provenance
+
+- [90-descriptor feature-engine specification](10_FEATURE_ENGINE_SPECIFICATION.md) documents the exact 28 + 20 + 42 feature-family layout and compatibility-sensitive field definitions.
+- [GA implementation specification](11_GA_IMPLEMENTATION_SPECIFICATION.md) records the fixed-weight scalar objective and separates the primary 80-run archive from S09 and S10.
+- [Data and statistical provenance](12_DATA_AND_STATISTICAL_PROVENANCE.md) documents the GRAMPA label scale and the distinct provenance status of the MIC sign-flip and HC50 cluster-bootstrap tables.
+
+## 5. Analysis-code organization
 
 - code/original_PACE/ contains the main PACE implementation.
 - code/analysis/ organizes phase-specific benchmark and verification scripts.
