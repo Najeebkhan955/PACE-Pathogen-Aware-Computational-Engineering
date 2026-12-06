@@ -6,12 +6,15 @@ Important: residual stress tests are NOT calibrated prediction probabilities for
 """
 import os, io, csv, json, hashlib, zipfile, importlib.util
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from portable_paths import resolve_data_root
 from collections import Counter
 import numpy as np
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
 from artifact_tool import Blob, SpreadsheetFile
-ROOT=Path('/mnt/data'); OUT=ROOT/'pace_phase14c_analysis'; OUT.mkdir(exist_ok=True)
+ROOT=resolve_data_root(__file__); OUT=ROOT/'pace_phase14c_analysis'; OUT.mkdir(exist_ok=True)
 TARGETS=['E. faecium','S. aureus','K. pneumoniae','A. baumannii','P. aeruginosa','E. cloacae']
 KEYS=['E._faecium','S._aureus','K._pneumoniae','A._baumannii','P._aeruginosa','E._cloacae']
 N_DRAW=12000
