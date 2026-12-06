@@ -65,6 +65,8 @@ The separate manuscript-level 20-candidate PACE library is not interchangeable w
 | S09 | Five configurations × two seeds = 10 runs | Separate focused objective-sensitivity analysis |
 | S10 | Ten matched seeds | Separate fixed-weight GA versus NSGA-II comparison |
 
+The primary study record also reports **480 screening assessments** and **42 paired statistical comparisons** for the 8 × 10 design. These are preserved study summaries; exact regeneration of each paired comparison requires its corresponding paired observations and documented test settings.
+
 The canonical 10-seed primary experiment execution workflow is embedded in `code/notebooks/PACE_PhaseB_GA_10Seed_Ablation_Colab.ipynb`. It uses shared model-fitting context and checkpointing. A separately maintained standalone runner is not deposited. The 80 compressed seed exports preserve run-level candidate-pool records, but they should not be assumed to include full generation histories or candidate-level prediction caches unless those fields are actually present in the corresponding files.
 
 ## Reproducibility boundary
