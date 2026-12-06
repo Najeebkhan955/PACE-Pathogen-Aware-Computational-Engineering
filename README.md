@@ -33,7 +33,7 @@ These results describe specified predictive evaluations; activity and selectivit
 
 ### Computational evaluation
 
-The research evaluates pretrained ESM-2 representations, AMPScanner v2, composition–length baselines, measured target-specific activity controls, multitask and pooled-species MIC models, GA objective ablations, matched-budget NSGA-II comparisons, generative peptide libraries (HydrAMP and AMPGAN v2), descriptor applicability domains, and prediction uncertainty.
+The research evaluates pretrained ESM-2 representations, AMPScanner v2, composition–length baselines, measured target-specific activity controls, multitask, pooled-species, and species-aware MIC sensitivity analyses, GA objective ablations, matched-budget NSGA-II comparisons, generative peptide libraries (HydrAMP and AMPGAN v2), descriptor applicability domains, and prediction uncertainty.
 
 The matched external representation benchmark reported ROC–AUC **0.912** (90D Extra-Trees), **0.932** (ESM-2), **0.932** (hybrid), and **0.803** (pretrained AMPScanner). These results use a different eligibility-filtered cohort from the full external soft-voting ensemble.
 
