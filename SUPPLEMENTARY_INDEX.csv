@@ -12,3 +12,4 @@ S10,Matched-budget GA versus NSGA-II,"Ten-seed equal-budget comparisons and pair
 S11,Generative peptide library comparisons,"HydrAMP, reconstructed AMPGAN v2, and length-sensitive surrogate scoring.",15,7185,supplementary/S11_Supplementary_Tables.xlsx
 S12,Computational source code and reproducibility,"Source programs, calculation scripts, archived data and checksums.",20,0,supplementary/S12_Supplementary_Tables.xlsx
 GA80,Primary eight-configuration GA archive,"80 compressed run exports across eight configurations and ten shared seeds; see the archive README for scope and interpretation.",80,,,results/ga_optimization/seed_runs/README.md
+PHASE14C,Phase14C package manifest audit,"Preserved output manifest: 15 of 19 entries verified; four unavailable package files documented without reconstruction.",19,0,,docs/15_PHASE14C_PACKAGE_MANIFEST_AUDIT.md
