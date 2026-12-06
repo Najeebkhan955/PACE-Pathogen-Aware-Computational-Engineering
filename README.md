@@ -50,6 +50,7 @@ The matched external representation benchmark reported ROC–AUC **0.912** (90D 
 | [90-descriptor feature specification](docs/10_FEATURE_ENGINE_SPECIFICATION.md) | Descriptor counts, ordering, pH 7.4 charge implementation, and custom Boman-difference descriptor |
 | [Data and statistical provenance](docs/12_DATA_AND_STATISTICAL_PROVENANCE.md) | GRAMPA label scale, MIC sign-flip provenance, and distinct HC50 cluster-bootstrap records |
 | [Environment and execution guide](docs/13_ENVIRONMENT_AND_EXECUTION.md) | Declared dependency ranges, notebook-specific versions, execution sequence, and validation commands |
+| [Repository quality change report](docs/14_REPOSITORY_QUALITY_CHANGE_REPORT.md) | Implemented corrections, preserved research materials, validation boundaries, and unresolved provenance items |
 | [Source data and provenance](DATA_SOURCES.md) | Dataset origins, biological endpoint definitions, and interpretation |
 | [PACE Python pipeline](code/original_PACE/) | Curation, model development, evolutionary search and figure scripts |
 | [Canonical analysis scripts](code/analysis/) | Phase-specific benchmarks, numerical analysis and verification scripts; historical supplementary copies remain in [S12/DATA](S12/DATA/) |
