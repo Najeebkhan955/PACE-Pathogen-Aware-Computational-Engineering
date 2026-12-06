@@ -102,7 +102,7 @@ python code/reassemble_archives.py --verify-only
 2. Independently compare archived feature matrices with regenerated matrices using the exact archived input order and matching Biopython environment; source-level feature counts alone are not a matrix reproduction.
 3. Recover the exact upstream GRAMPA and other source-dataset revisions used in the original execution if byte-identical end-to-end replay is required.
 4. Inspect the content of each compressed 80-run GA export if manuscript claims require complete per-candidate prediction caches or generation histories.
-5. Identify the original MIC sign-flip generating script, random seed, and Monte Carlo replicate count; exact regeneration is not claimed without these details.
+5. The preserved Phase14C package manifest contains four resources not found in the current tracked repository. A companion audit documents the 15 exact hash matches and four missing names in `docs/15_PHASE14C_PACKAGE_MANIFEST_AUDIT.md`; original S12 material was not overwritten. The GitHub connector did not expose tag/release enumeration, so an exhaustive release search remains unverified.
 6. Review the existing `PACE_Repository_Overview.xlsx` separately if a workbook-level update is required; this branch does not rewrite that binary workbook.
 
 ## Scientific integrity statement
