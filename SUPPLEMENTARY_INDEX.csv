@@ -11,5 +11,4 @@ S09,GA fitness objective ablations,"GA fitness-component configurations and obje
 S10,Matched-budget GA versus NSGA-II,"Ten-seed equal-budget comparisons and paired statistical results.",8,108,supplementary/S10_Supplementary_Tables.xlsx
 S11,Generative peptide library comparisons,"HydrAMP, reconstructed AMPGAN v2, and length-sensitive surrogate scoring.",15,7185,supplementary/S11_Supplementary_Tables.xlsx
 S12,Computational source code and reproducibility,"Source programs, calculation scripts, archived data and checksums.",20,0,supplementary/S12_Supplementary_Tables.xlsx
-
 GA80,Primary eight-configuration GA archive,"80 compressed run exports across eight configurations and ten shared seeds; see the archive README for scope and interpretation.",80,,,results/ga_optimization/seed_runs/README.md
