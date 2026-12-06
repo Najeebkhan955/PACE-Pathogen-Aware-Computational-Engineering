@@ -43,7 +43,7 @@ The script uses fixed coefficients. They are not dynamically optimized and are n
 | Sequence length | 12–30 residues |
 | Allowed alphabet | `ADEFGHIKLNPQRSTVWY` |
 
-Mutation chooses among substitution, insertion, and deletion branches. The substitution branch applies one to three residue substitutions; insertion and deletion preserve the declared sequence-length bounds. Crossover joins a prefix from one parent and a suffix from another, then clips or extends the child to the allowed length range. The script has a fixed generation count and no fitness-based early-stopping condition.
+For sequences strictly between the length bounds, mutation selects substitution, insertion, and deletion branches with probabilities 0.70, 0.15, and 0.15, respectively. Substitution changes one to three randomly selected residues. At the minimum length, substitutions are forced; at the maximum length, insertion is unavailable and the remaining branch outcomes delete a residue. Crossover joins a non-empty prefix from one parent to a non-empty suffix from another, then truncates or extends the child to the allowed length range. The script has a fixed generation count and no fitness-based early-stopping condition.
 
 ## Candidate filtering in the original script
 
