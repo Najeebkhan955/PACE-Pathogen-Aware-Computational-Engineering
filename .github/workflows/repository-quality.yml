@@ -29,7 +29,6 @@ jobs:
           python -m pip install "numpy>=1.24" "pandas>=2.0" "biopython>=1.81"
 
       - name: Regenerate complete public manifest from tracked files
-        if: github.event_name == 'push'
         run: python code/refresh_public_manifest.py --write
 
       - name: Commit refreshed public manifest on the quality branch
