@@ -2,7 +2,7 @@
 
 ## GRAMPA activity labels
 
-PACE obtains the GRAMPA source table from `Antimicrobial-Peptides/data/grampa.csv` (Witten & Witten's public compilation of antimicrobial-peptide activity records). The source CSV includes `bacterium`, `sequence`, `unit`, `value`, `has_unusual_modification`, and source/provenance fields. The source repository README describes `value` as MIC and the `unit` field as µM.
+PACE obtains the GRAMPA source table from [`Antimicrobial-Peptides/data/grampa.csv`](https://github.com/zswitten/Antimicrobial-Peptides/blob/master/data/grampa.csv) (Witten & Witten's public compilation of antimicrobial-peptide activity records; see the [upstream README](https://github.com/zswitten/Antimicrobial-Peptides/blob/master/README.md)). The source CSV includes `bacterium`, `sequence`, `unit`, `value`, `has_unusual_modification`, and source/provenance fields. The source repository README describes `value` as MIC and the `unit` field as µM.
 
 Inspection of the actual source CSV shows that `value` is already stored on a base-10 logarithmic scale for MIC in µM. For example, values include `0.3010299957` (log10 of 2 µM), `0.0` (log10 of 1 µM), and `-0.3979400087` (log10 of 0.4 µM). Thus `value` is not a raw concentration despite the README's short description of the field. The source's `unit=uM` identifies the underlying concentration unit; it does not mean that the numeric `value` field is untransformed.
 
