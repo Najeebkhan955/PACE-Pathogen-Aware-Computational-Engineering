@@ -1,7 +1,10 @@
 """Exports exact phase5/7 random/group OOF residuals as a self-contained audit table."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from portable_paths import resolve_data_root
 import csv
-D=Path('/mnt/data/pace_phase14c_analysis');R=D.parent
+ROOT=resolve_data_root(__file__);D=ROOT/'pace_phase14c_analysis';R=ROOT
 T=['E. faecium','S. aureus','K. pneumoniae','A. baumannii','P. aeruginosa','E. cloacae']
 K=['E._faecium','S._aureus','K._pneumoniae','A._baumannii','P._aeruginosa','E._cloacae']
 def records(path):
