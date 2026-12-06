@@ -1,0 +1,3 @@
+metric,ordinary_150tree,similarity_group_oof,absolute_difference,relative_increase_pct,cluster_bootstrap_95_lo_difference,cluster_bootstrap_95_hi_difference,cluster_bootstrap_95_lo_relative_pct,cluster_bootstrap_95_hi_relative_pct,n_peptide_rows,n_sequence_clusters,bootstrap_iterations,seed,resampling_unit
+RMSE,0.596484741554,0.708891368898,0.112406627343,18.84484539,0.069584686857,0.154107250826,11.23113285,26.59324552,1271,544,2000,20261206,"distinct_sequence_cluster; all rows retained within sampled cluster"
+MAE,0.455650010443,0.574428502662,0.118778492220,26.06792264,0.083038220105,0.150730359698,17.39918190,34.22619445,1271,544,2000,20261206,"distinct_sequence_cluster; all rows retained within sampled cluster"
