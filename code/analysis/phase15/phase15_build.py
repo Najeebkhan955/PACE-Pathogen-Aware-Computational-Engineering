@@ -7,8 +7,10 @@ from __future__ import annotations
 import os, csv, re, io, sys, hashlib, zipfile, json, shutil, collections, textwrap, time
 from datetime import datetime, timezone
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from portable_paths import resolve_data_root
 from artifact_tool import Workbook, SpreadsheetFile
-R=Path('/mnt/data'); O=R/'PACE_Phase15_New_Supplementary_Materials'
+R=resolve_data_root(__file__); O=R/'PACE_Phase15_New_Supplementary_Materials'
 # Idempotent rebuild of Phase15 generated outputs only; never touch author inputs.
 if O.exists(): shutil.rmtree(O)
 O.mkdir(exist_ok=True)
