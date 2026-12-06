@@ -152,7 +152,7 @@ These values are common-surrogate model predictions. They are not measured antim
 
 ### Status
 
-**Status: underlying reliability and generative summary tables are available; an integrated, manuscript-ready audit summary was not previously consolidated.** This section provides the consolidated interpretation and links the canonical numerical records. It does not re-fit models or regenerate the deposited tables.
+**Status: underlying reliability and generative summary tables are available, and their integrated interpretation is now consolidated here.** This section links the canonical numerical records. It does not re-fit models or regenerate the deposited tables.
 
 ## 5. Artifact status at a glance
 
@@ -161,7 +161,7 @@ These values are common-surrogate model predictions. They are not measured antim
 | 90D feature-family ablation | Available | `code/notebooks/PACE_90D_Feature_Family_Ablation_Colab_FIXED.ipynb`; `results/reports/PACE_90D_Ablation_Results_Reviewed_v2.xlsx` |
 | GA 80-run results | Available | `results/ga_optimization/GA_run_summary.csv`; `results/ga_optimization/seed_runs/` |
 | GA 10-seed notebook and runner | Notebook runner available; separate script not deposited | `code/notebooks/PACE_PhaseB_GA_10Seed_Ablation_Colab.ipynb` |
-| Cluster-level paired sensitivity | Source records available; consolidated paired cluster analysis not deposited | S03 bootstrap and S05 cluster-OOF files listed above |
+| Cluster-level paired sensitivity | Available; paired cluster-bootstrap results deposited (1,271 rows; 544 clusters; 2,000 replicates) | `code/analysis/cluster_paired_sensitivity_bootstrap.py`; `results/uncertainty/cluster_paired_sensitivity_bootstrap.csv` |
 | Species-pooling verification | Available | `S07/DATA/Phase14A_species_pooled_vs_separate_OOF.csv`; `S07/DATA/Phase14A_species_models_scorecard.csv` |
 | Phase 8 reproducibility audit | Provenance and verification route available; no fresh end-to-end rerun claimed | `S06/DATA/manifest.json`; Phase 8 notebook and nine archive parts |
 | Reliability/generative audit | Source summaries available; consolidated interpretation documented here | `results/uncertainty/`; `results/generative_benchmarks/` |
