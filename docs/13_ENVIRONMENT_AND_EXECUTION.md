@@ -66,6 +66,7 @@ python code/validate_supplementary_index.py
 python code/validate_notebooks.py
 python -m compileall -q code tests
 python -m unittest discover -s tests -v
+python -m pytest -q tests
 python code/reassemble_archives.py --verify-only
 ```
 
