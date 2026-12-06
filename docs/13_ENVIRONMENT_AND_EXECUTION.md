@@ -66,7 +66,7 @@ Many downstream stages consume intermediate arrays, fitted models, and working f
 
 ## Repository validation commands
 
-Run from the repository root:
+The test suite uses `pytest` in addition to the standard-library `unittest` runner. Install the test runner once with `python -m pip install 'pytest>=7'`. Run the following commands from the repository root:
 
 ```bash
 python code/original_PACE/features.py
