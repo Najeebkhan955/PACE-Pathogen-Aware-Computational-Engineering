@@ -1,0 +1,91 @@
+# PACE repository quality and reproducibility change report
+
+## Scope
+
+This report records documentation, provenance, test-scaffold, and repository-integrity improvements on the `repository-quality-fixes-2026-12` branch. The branch is based on `main` at commit `f69cf66a60db32103ec66a387b8ea2116f273e99`.
+
+Original S01–S12 supplementary collections, experimental source observations, archived numerical outputs, candidate sequences, fitted-model files, and original notebooks are preserved. No model training, optimization, prediction, or statistical analysis was executed as part of these repository-documentation changes. No scientific numerical output was regenerated or overwritten.
+
+## Implemented changes
+
+### Feature engine
+
+- Corrected the `features.py` module header to describe the 90-descriptor representation.
+- Added a specification for the 28 global, 20 AAC, and 42 CTD descriptors and their order.
+- Documented that the legacy `net_charge_pH7` identifier is retained while the calculation uses pH 7.4.
+- Defined `instability_like` as the mean absolute adjacent-residue Boman-score difference, not the Guruprasad instability index.
+- Added contract tests for descriptor counts, ordering, charge compatibility, and the custom instability-like calculation.
+
+### Genetic algorithm
+
+- Corrected the original implementation's module description to identify a fixed-weight scalar-fitness GA.
+- Documented the scalar objective, fixed weights, search operators, population/generation settings, and candidate filters.
+- Distinguished the primary eight-configuration × ten-seed archive from S09's five-configuration × two-seed analysis and S10's ten-seed GA-versus-NSGA-II comparison.
+- Added the primary GA archive as a direct resource entry in `SUPPLEMENTARY_INDEX.csv`.
+- Documented that the 80 compressed exports should not be assumed to contain all generation histories or candidate-level prediction caches unless present in the actual files.
+
+### Data and statistical provenance
+
+- Verified from the upstream GRAMPA CSV that the numeric `value` field is already log10(MIC in µM); the PACE curation script takes its median and does not apply a second logarithm.
+- Clarified the difference between the upstream README's short description of `value` and the actual stored numeric scale.
+- Documented that the MIC paired sign-flip table contains 28 comparisons and nine BH q-values below 0.05, while its original generating script, seed, and Monte Carlo replicate count are not identified in the deposited CSV or indexed code-search results.
+- Kept the MIC sign-flip record separate from the 1,271-row, 544-cluster, 2,000-replicate HC₅₀ cluster-bootstrap analysis.
+
+### Environment and repository integrity
+
+- Documented the original pipeline's declared dependency lower bounds and the separate notebook-specific pinned versions.
+- Documented the Phase 8 environment record without generalizing it to every historical pipeline stage.
+- Added validators for tracked-file manifest coverage, supplementary-index targets, and tracked notebook JSON.
+- Updated the public and master SHA-256 manifests for the changed files and new documentation/validation scripts.
+- Updated the root README, documentation hub, reproducibility guide, source guide, code guide, and execution instructions.
+
+## Files changed or added
+
+The branch changes the following categories of files:
+
+- Source documentation only: `code/original_PACE/features.py`, `code/original_PACE/05_design_ga.py`, and `code/original_PACE/RUN_ORDER.md`.
+- Repository guides: root `README.md`, `DATA_SOURCES.md`, `code/README.md`, `docs/03_REPRODUCIBILITY.md`, `docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md`, `docs/09_REPRODUCIBILITY_AND_AUDIT_ARTIFACT_STATUS.md`, and `docs/README.md`.
+- New technical guides: `docs/10_FEATURE_ENGINE_SPECIFICATION.md`, `docs/11_GA_IMPLEMENTATION_SPECIFICATION.md`, `docs/12_DATA_AND_STATISTICAL_PROVENANCE.md`, `docs/13_ENVIRONMENT_AND_EXECUTION.md`, and this report.
+- Index and integrity files: `SUPPLEMENTARY_INDEX.csv`, `MASTER_MANIFEST_SHA256.csv`, and `PUBLIC_REPOSITORY_FILE_SHA256.csv`.
+- New validation/test utilities: `code/validate_manifest_coverage.py`, `code/validate_supplementary_index.py`, `code/validate_notebooks.py`, and `tests/test_feature_engine_contract.py`.
+
+## Verification performed during repository inspection
+
+- Confirmed repository write access, default branch `main`, and the exact starting commit SHA.
+- Confirmed the new branch was created from that starting commit; `main` was not changed by these edits.
+- Inspected the feature-engine source and GA source directly.
+- Inspected 23 Python source/utility files listed in the public manifest for the specified `/mnt/data`, `/home/claude`, and Windows-user-path patterns. No matches were found in those inspected files. The core workflow scripts use the shared `paths.py` abstraction.
+- Confirmed `Canidate Pool` is a one-byte file containing only a newline. It has been preserved pending an explicit owner decision.
+- Confirmed no root-level `LICENSE` file was found in the inspected repository paths. No licence was selected or added.
+- Confirmed the canonical 10-seed GA notebook exists and documents its own Colab environment and execution route.
+
+## Checks not executed in this environment
+
+The GitHub connector provides file and branch operations but not a local checkout/runtime for executing the repository's Python tests or enumerating the complete recursive Git tree. A direct `git clone` attempt from the available execution container failed because outbound DNS/network access was unavailable. Consequently, the following are provided as validation commands but are not claimed to have passed in this session:
+
+```bash
+python -m compileall -q code tests
+python -m unittest discover -s tests -v
+python code/validate_notebooks.py
+python code/validate_supplementary_index.py
+python code/verify_checksums.py
+python code/verify_repository_manifest.py
+python code/validate_manifest_coverage.py
+python code/reassemble_archives.py --verify-only
+```
+
+The tracked-file coverage validator is designed to report both missing manifest entries and obsolete entries. Its result still needs to be run in a full checkout. The GitHub code-search index status is not confirmed, and the available connector did not expose tag/release enumeration; therefore, the MIC sign-flip source search cannot be described as exhaustive across every tag and release.
+
+## Outstanding reproducibility items
+
+1. Identify the exact source script, random seed, and Monte Carlo replicate count for `MIC_exploratory_sign_flip_sensitivity.csv`; until then, exact regeneration is not claimed.
+2. Run the new manifest-coverage validator in a full local clone and add any unlisted tracked files to the appropriate manifest.
+3. Run the unit tests, syntax compilation, notebook JSON validation, supplementary-index validation, checksum checks, and archive verification in a full checkout.
+4. Independently compare archived feature matrices with regenerated matrices using the exact archived input order and matching Biopython environment; source-level feature counts alone are not a matrix reproduction.
+5. Recover the exact upstream GRAMPA and other source-dataset revisions used in the original execution if byte-identical end-to-end replay is required.
+6. Inspect the content of each compressed 80-run GA export if manuscript claims require complete per-candidate prediction caches or generation histories.
+7. Review the existing `PACE_Repository_Overview.xlsx` separately if a workbook-level update is required; this branch does not rewrite that binary workbook.
+
+## Scientific integrity statement
+
+No original experimental data, S01–S12 supplementary materials, candidate sequences, model predictions, statistical result tables, or archived scientific output files were intentionally modified. Changes to the feature and GA Python modules are limited to module-level documentation strings. The branch is intended for pull-request review and is not merged into `main`.
