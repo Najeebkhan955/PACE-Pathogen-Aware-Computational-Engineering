@@ -11,6 +11,7 @@ This directory contains the core documentation for navigating, interpreting, and
 | [03 — Reproducibility](03_REPRODUCIBILITY.md) | Verification commands, workflow order, archive restoration, and computational records | Check repository integrity and identify the resources needed for reproducibility |
 | [04 — Attribution and licenses](04_ATTRIBUTION_AND_LICENSES.md) | Upstream datasets, software references, and reuse guidance | Cite source resources and review applicable redistribution conditions |
 | [05 — Figure inventory](05_FIGURE_INDEX.md) | Figure files, supporting data, and interpretation notes | Locate candidate-characterization figures and their source tables |
+| [08 — GA run archive and manuscript alignment](08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md) | Eight configurations × ten seeds, archive inventory, and scope distinctions | Verify the 80-run manuscript description and distinguish S09/S10 analyses |
 
 ## Related research resources
 
