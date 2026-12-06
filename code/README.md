@@ -10,7 +10,7 @@ The code directory is the central location for executable computational resource
 | analysis/ | Phase-organized analytical scripts supporting benchmarking, comparative rescoring, residual analysis, independent verification, and figure generation. | Reproduce or extend supplementary analyses. |
 | audit/ | Standalone programs for checking numerical outputs, data structure, and consistency of deposited research records. | Run focused analytical and repository audits. |
 | notebooks/ | Jupyter and Colab notebooks for exploratory analyses, model comparisons, generative-library work, and interactive research. | Review the documented computational experiments. |
-| Repository utilities | Checksum verification, repository-manifest verification, and multipart archive reconstruction programs. | Verify deposited files and restore packaged numerical archives. |
+| Repository utilities | Checksum verification, repository-manifest verification, tracked-file manifest coverage, supplementary-index target checks, notebook JSON validation, and multipart archive reconstruction. | Verify deposited files, index links, notebook structure, and packaged numerical archives. |
 
 ## Recommended navigation order
 
