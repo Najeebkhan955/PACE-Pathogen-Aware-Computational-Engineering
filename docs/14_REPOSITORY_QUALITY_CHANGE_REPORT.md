@@ -36,8 +36,9 @@ Original S01–S12 supplementary collections, experimental source observations, 
 - Documented the original pipeline's declared dependency lower bounds and the separate notebook-specific pinned versions.
 - Documented the Phase 8 environment record without generalizing it to every historical pipeline stage.
 - Added validators for tracked-file manifest coverage, supplementary-index targets, and tracked notebook JSON.
-- Added `.github/workflows/repository-quality.yml` so compilation, unit tests, both existing checksum verifiers, complete manifest coverage, supplementary-index validation, notebook JSON validation, and read-only split-archive verification run automatically for this pull request.
-- Updated the public and master SHA-256 manifests for the changed files and new documentation/validation scripts.
+- Added `code/refresh_public_manifest.py` to regenerate or verify the public SHA-256 manifest from every Git-tracked file (excluding only the manifest itself).
+- Added `.github/workflows/repository-quality.yml` to regenerate and commit the complete public manifest on the quality branch, then run compilation, unit tests, both checksum verifiers, complete manifest coverage, supplementary-index validation, notebook JSON validation, and read-only split-archive verification.
+- Regenerated the public manifest from the full Git index. It now contains 362 entries; the master scientific manifest remains at 175 entries.
 - Updated the root README, documentation hub, reproducibility guide, source guide, code guide, and execution instructions.
 
 ## Files changed or added
@@ -48,7 +49,7 @@ The branch changes the following categories of files:
 - Repository guides: root `README.md`, `DATA_SOURCES.md`, `code/README.md`, `docs/03_REPRODUCIBILITY.md`, `docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md`, `docs/09_REPRODUCIBILITY_AND_AUDIT_ARTIFACT_STATUS.md`, and `docs/README.md`.
 - New technical guides: `docs/10_FEATURE_ENGINE_SPECIFICATION.md`, `docs/11_GA_IMPLEMENTATION_SPECIFICATION.md`, `docs/12_DATA_AND_STATISTICAL_PROVENANCE.md`, `docs/13_ENVIRONMENT_AND_EXECUTION.md`, and this report.
 - Index and integrity files: `SUPPLEMENTARY_INDEX.csv`, `MASTER_MANIFEST_SHA256.csv`, and `PUBLIC_REPOSITORY_FILE_SHA256.csv`.
-- New validation/test utilities: `code/validate_manifest_coverage.py`, `code/validate_supplementary_index.py`, `code/validate_notebooks.py`, and `tests/test_feature_engine_contract.py`.
+- New validation/test utilities: `code/refresh_public_manifest.py`, `code/validate_manifest_coverage.py`, `code/validate_supplementary_index.py`, `code/validate_notebooks.py`, and `tests/test_feature_engine_contract.py`.
 
 ## Verification performed during repository inspection
 
@@ -59,14 +60,29 @@ The branch changes the following categories of files:
 - Confirmed `Canidate Pool` is a one-byte file containing only a newline. It has been preserved pending an explicit owner decision.
 - Confirmed no root-level `LICENSE` file was found in the inspected repository paths. No licence was selected or added.
 - Confirmed the canonical 10-seed GA notebook exists and documents its own Colab environment and execution route.
+- Confirmed the public manifest now covers all 362 Git-tracked files other than itself; the master manifest retains 175 entries.
+- GitHub Actions quality run `47709753749` completed successfully: Python compilation, all discovered unit/feature-contract tests, original scientific-file checksums, public-file checksums, exact manifest regeneration check, complete tracked-file coverage, supplementary-index targets, notebook JSON, and read-only archive-part verification all passed.
+- The workflow regenerated and committed the public manifest on the quality branch. No scientific data or result file was changed by that operation.
 
-## Checks not executed in this environment
+## Validation executed in GitHub Actions
 
-The GitHub connector provides file and branch operations but not a local checkout/runtime for executing the repository's Python tests or enumerating the complete recursive Git tree. A direct `git clone` attempt from the available execution container failed because outbound DNS/network access was unavailable. Consequently, the following are provided as validation commands but are not claimed to have passed in this session:
+The quality workflow ran on the isolated branch with a full Git checkout. The completed run reported success for all configured steps:
+
+- Python compilation: passed.
+- Unit tests and feature-engine contract tests: passed.
+- Original scientific-file checksum verification: passed.
+- Public repository-file checksum verification: passed.
+- Public manifest exactness and full tracked-file coverage: passed (362 entries).
+- Supplementary-index target validation: passed.
+- Tracked notebook JSON validation: passed.
+- Split archive-part verification in read-only mode: passed.
+
+The workflow did not run model training, GA optimization, prediction, or statistical analyses. It therefore validates repository integrity and code/test contracts, not a complete end-to-end reproduction of the scientific study.
 
 ```bash
 python -m compileall -q code tests
 python -m unittest discover -s tests -v
+python code/refresh_public_manifest.py --check
 python code/validate_notebooks.py
 python code/validate_supplementary_index.py
 python code/verify_checksums.py
@@ -75,17 +91,16 @@ python code/validate_manifest_coverage.py
 python code/reassemble_archives.py --verify-only
 ```
 
-The tracked-file coverage validator is designed to report both missing manifest entries and obsolete entries. Its result still needs to be run in a full checkout. The GitHub code-search index status is not confirmed, and the available connector did not expose tag/release enumeration; therefore, the MIC sign-flip source search cannot be described as exhaustive across every tag and release.
+`main` remains unchanged. The pull request remains open and unmerged.
 
 ## Outstanding reproducibility items
 
 1. Identify the exact source script, random seed, and Monte Carlo replicate count for `MIC_exploratory_sign_flip_sensitivity.csv`; until then, exact regeneration is not claimed.
-2. Run the new manifest-coverage validator in a full local clone and add any unlisted tracked files to the appropriate manifest.
-3. Run the unit tests, syntax compilation, notebook JSON validation, supplementary-index validation, checksum checks, and archive verification in a full checkout.
-4. Independently compare archived feature matrices with regenerated matrices using the exact archived input order and matching Biopython environment; source-level feature counts alone are not a matrix reproduction.
-5. Recover the exact upstream GRAMPA and other source-dataset revisions used in the original execution if byte-identical end-to-end replay is required.
-6. Inspect the content of each compressed 80-run GA export if manuscript claims require complete per-candidate prediction caches or generation histories.
-7. Review the existing `PACE_Repository_Overview.xlsx` separately if a workbook-level update is required; this branch does not rewrite that binary workbook.
+2. Independently compare archived feature matrices with regenerated matrices using the exact archived input order and matching Biopython environment; source-level feature counts alone are not a matrix reproduction.
+3. Recover the exact upstream GRAMPA and other source-dataset revisions used in the original execution if byte-identical end-to-end replay is required.
+4. Inspect the content of each compressed 80-run GA export if manuscript claims require complete per-candidate prediction caches or generation histories.
+5. Identify the original MIC sign-flip generating script, random seed, and Monte Carlo replicate count; exact regeneration is not claimed without these details.
+6. Review the existing `PACE_Repository_Overview.xlsx` separately if a workbook-level update is required; this branch does not rewrite that binary workbook.
 
 ## Scientific integrity statement
 
