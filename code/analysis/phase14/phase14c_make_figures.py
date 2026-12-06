@@ -1,10 +1,13 @@
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from portable_paths import resolve_data_root
 import csv
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
-D=Path('/mnt/data/pace_phase14c_analysis')
+D=resolve_data_root(__file__)/'pace_phase14c_analysis'
 def read(name):
  with open(D/name,encoding='utf-8',newline='') as f:return list(csv.DictReader(f))
 A=read('Phase14C_all7_endpoint_applicability_domain.csv');T=['E. faecium','S. aureus','K. pneumoniae','A. baumannii','P. aeruginosa','E. cloacae','HC50'];leadids=[f'PACE-{i:02}' for i in range(1,21)]
