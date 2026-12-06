@@ -1,7 +1,11 @@
 """Contract tests for the PACE 90-descriptor representation."""
+import sys
+from pathlib import Path
+
 import numpy as np
 
-from code.original_PACE import features
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code" / "original_PACE"))
+import features
 
 
 def test_feature_family_counts_and_order_are_90d():
