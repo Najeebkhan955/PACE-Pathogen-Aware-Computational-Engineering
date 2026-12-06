@@ -90,7 +90,7 @@ PACE is organized as a connected computational research workflow. Source peptide
 
 ### Genetic-algorithm run archive
 
-The repository retains **80 seed-level GA result exports**, representing **eight optimization configurations evaluated across the same ten random seeds** (7, 29, 41, 73, 101, 131, 173, 211, 257, and 307 ). The complete inventory and interpretation are documented in the [GA run archive and manuscript alignment guide](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md); the original compressed files are preserved under [`results/ga_optimization/seed_runs/`](results/ga_optimization/seed_runs/).
+The repository retains **80 seed-level GA result exports**, representing **eight optimization configurations evaluated across the same ten random seeds** (7, 29, 41, 73, 101, 131, 173, 211, 257, and 307). The complete inventory and interpretation are documented in the [GA run archive and manuscript alignment guide](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md); the original compressed files are preserved under [`results/ga_optimization/seed_runs/`](results/ga_optimization/seed_runs/).
 
 ### Repository directory guide
 
