@@ -45,6 +45,7 @@ The matched external representation benchmark reported ROC–AUC **0.912** (90D 
 | [Full supplementary datasets](S01/) | Numbered research folders, each with its supporting `DATA/` content |
 | [Dataset index](SUPPLEMENTARY_INDEX.csv) | Collection titles, counts, and workbook locations |
 | [Figure inventory](docs/05_FIGURE_INDEX.md) | Figure assets, supporting numerical records, and interpretation notes |
+| [GA run archive and manuscript alignment](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md) | Verified eight-configuration, ten-seed archive and distinction from S09/S10 analyses |
 | [Source data and provenance](DATA_SOURCES.md) | Dataset origins, biological endpoint definitions, and interpretation |
 | [PACE Python pipeline](code/original_PACE/) | Curation, model development, evolutionary search and figure scripts |
 | [Canonical analysis scripts](code/analysis/) | Phase-specific benchmarks, numerical analysis and verification scripts; historical supplementary copies remain in [S12/DATA](S12/DATA/) |
@@ -86,6 +87,10 @@ PACE is organized as a connected computational research workflow. Source peptide
 | Evolutionary design | Weighted genetic-algorithm search and objective ablations | Seed-level optimization records and selected peptide sequences |
 | Candidate characterization | Sequence descriptors, similarity, applicability-domain, and ranking analyses | Twenty computationally prioritized candidate peptides |
 | Comparative generation | HydrAMP and AMPGAN v2 sequence-library analysis | Generated-library descriptors and common-surrogate rescoring |
+
+### Genetic-algorithm run archive
+
+The repository retains **80 seed-level GA result exports**, representing **eight optimization configurations evaluated across the same ten random seeds** (7, 29, 41, 73, 101, 131, 173, 211, 257, and 307 ). The complete inventory and interpretation are documented in the [GA run archive and manuscript alignment guide](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md); the original compressed files are preserved under [`results/ga_optimization/seed_runs/`](results/ga_optimization/seed_runs/).
 
 ### Repository directory guide
 
