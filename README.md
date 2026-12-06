@@ -45,7 +45,7 @@ The matched external representation benchmark reported ROC–AUC **0.912** (90D 
 | [Full supplementary datasets](S01/) | Numbered research folders, each with its supporting `DATA/` content |
 | [Dataset index](SUPPLEMENTARY_INDEX.csv) | Collection titles, counts, and workbook locations |
 | [Figure inventory](docs/05_FIGURE_INDEX.md) | Figure assets, supporting numerical records, and interpretation notes |
-| [GA run archive and manuscript alignment](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md) | Verified eight-configuration, ten-seed archive and distinction from S09/S10 analyses |\n| [GA implementation specification](docs/11_GA_IMPLEMENTATION_SPECIFICATION.md) | Fixed-weight scalar-fitness objective, operators, constraints, and execution settings |\n| [90-descriptor feature specification](docs/10_FEATURE_ENGINE_SPECIFICATION.md) | Descriptor counts, ordering, pH 7.4 charge implementation, and custom Boman-difference descriptor |\n| [Data and statistical provenance](docs/12_DATA_AND_STATISTICAL_PROVENANCE.md) | GRAMPA label scale, MIC sign-flip provenance, and distinct HC50 cluster-bootstrap records |
+| [GA run archive and manuscript alignment](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md) | Verified eight-configuration, ten-seed archive and distinction from S09/S10 analyses |\n| [GA implementation specification](docs/11_GA_IMPLEMENTATION_SPECIFICATION.md) | Fixed-weight scalar-fitness objective, operators, constraints, and execution settings |\n| [90-descriptor feature specification](docs/10_FEATURE_ENGINE_SPECIFICATION.md) | Descriptor counts, ordering, pH 7.4 charge implementation, and custom Boman-difference descriptor |\n| [Data and statistical provenance](docs/12_DATA_AND_STATISTICAL_PROVENANCE.md) | GRAMPA label scale, MIC sign-flip provenance, and distinct HC50 cluster-bootstrap records |\n| [Environment and execution guide](docs/13_ENVIRONMENT_AND_EXECUTION.md) | Declared dependency ranges, notebook-specific versions, execution sequence, and validation commands |
 | [Source data and provenance](DATA_SOURCES.md) | Dataset origins, biological endpoint definitions, and interpretation |
 | [PACE Python pipeline](code/original_PACE/) | Curation, model development, evolutionary search and figure scripts |
 | [Canonical analysis scripts](code/analysis/) | Phase-specific benchmarks, numerical analysis and verification scripts; historical supplementary copies remain in [S12/DATA](S12/DATA/) |
@@ -120,6 +120,7 @@ Use Python 3 from a local clone of this repository:
 ```bash
 python code/verify_checksums.py
 python code/verify_repository_manifest.py
+python code/validate_manifest_coverage.py
 python code/reassemble_archives.py --verify-only
 ```
 
