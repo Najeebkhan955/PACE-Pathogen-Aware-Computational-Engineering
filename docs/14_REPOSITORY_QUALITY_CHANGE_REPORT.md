@@ -61,7 +61,7 @@ The branch changes the following categories of files:
 - Confirmed no root-level `LICENSE` file was found in the inspected repository paths. No licence was selected or added.
 - Confirmed the canonical 10-seed GA notebook exists and documents its own Colab environment and execution route.
 - Confirmed the public manifest now covers all 362 Git-tracked files other than itself; the master manifest retains 175 entries.
-- GitHub Actions quality run `47709908646` completed successfully: Python compilation passed; all five discovered unit/feature-contract tests passed; original scientific-file checksums and public-file checksums passed; exact manifest regeneration and complete tracked-file coverage passed with 362 entries and zero errors; supplementary-index targets and notebook JSON passed; and both research archives passed read-only integrity verification.
+- The latest completed GitHub Actions quality run before this documentation-only report update, `47710261919`, completed successfully: Python compilation passed; `unittest` discovery passed all 5 tests; `pytest` passed all 8 collected tests, including the three feature-engine contract tests; original scientific-file checksums and public-file checksums passed; exact manifest regeneration and complete tracked-file coverage passed with 362 entries and zero errors; supplementary-index targets and notebook JSON passed; and both research archives passed read-only integrity verification.
 - The workflow regenerated and committed the public manifest on the quality branch. No scientific data or result file was changed by that operation.
 
 ## Validation executed in GitHub Actions
