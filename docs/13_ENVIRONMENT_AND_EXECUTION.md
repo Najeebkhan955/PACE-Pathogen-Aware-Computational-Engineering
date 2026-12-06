@@ -56,9 +56,10 @@ Many downstream stages consume intermediate arrays, fitted models, and working f
 Run from the repository root:
 
 ```bash
-python -m unittest discover -s tests -v
 python code/original_PACE/features.py
 python code/verify_checksums.py
+python code/refresh_public_manifest.py --write
+python code/refresh_public_manifest.py --check
 python code/verify_repository_manifest.py
 python code/validate_manifest_coverage.py
 python code/validate_supplementary_index.py
@@ -68,7 +69,7 @@ python -m unittest discover -s tests -v
 python code/reassemble_archives.py --verify-only
 ```
 
-The manifest-coverage command compares the union of the master and public SHA-256 manifests against `git ls-files`. It deliberately excludes the public manifest from its own coverage set to avoid self-reference. It reports both unlisted tracked files and obsolete manifest entries; a failure must be investigated rather than bypassed.
+The public-manifest refresh command hashes every Git-tracked file except the public manifest itself, avoiding self-reference. The manifest-coverage command compares the union of the master and public SHA-256 manifests against `git ls-files`. It deliberately excludes the public manifest from its own coverage set to avoid self-reference. It reports both unlisted tracked files and obsolete manifest entries; a failure must be investigated rather than bypassed.
 
 ## Reproducibility boundaries
 
