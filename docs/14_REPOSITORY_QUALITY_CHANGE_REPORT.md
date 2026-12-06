@@ -36,6 +36,7 @@ Original S01–S12 supplementary collections, experimental source observations, 
 - Documented the original pipeline's declared dependency lower bounds and the separate notebook-specific pinned versions.
 - Documented the Phase 8 environment record without generalizing it to every historical pipeline stage.
 - Added validators for tracked-file manifest coverage, supplementary-index targets, and tracked notebook JSON.
+- Added `.github/workflows/repository-quality.yml` so compilation, unit tests, both existing checksum verifiers, complete manifest coverage, supplementary-index validation, notebook JSON validation, and read-only split-archive verification run automatically for this pull request.
 - Updated the public and master SHA-256 manifests for the changed files and new documentation/validation scripts.
 - Updated the root README, documentation hub, reproducibility guide, source guide, code guide, and execution instructions.
 
