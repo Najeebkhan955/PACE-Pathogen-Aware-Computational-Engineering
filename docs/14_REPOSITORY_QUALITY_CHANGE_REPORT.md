@@ -37,6 +37,8 @@ Original S01–S12 supplementary collections, experimental source observations, 
 - Documented the Phase 8 environment record without generalizing it to every historical pipeline stage.
 - Added validators for tracked-file manifest coverage, supplementary-index targets, and tracked notebook JSON.
 - Added `code/refresh_public_manifest.py` to regenerate or verify the public SHA-256 manifest from every Git-tracked file (excluding only the manifest itself).
+- Added `code/analysis/portable_paths.py` and converted the nine canonical Phase 11, Phase 14, Phase 14B, and Phase 15 analysis utilities from hard-coded `/mnt/data` roots to repository-root discovery or the `PACE_DATA_ROOT` override. Existing output-directory names are preserved.
+- Added `tests/test_portable_paths.py` to verify environment overrides, repository-root discovery, and actionable errors for invalid data roots.
 - Added `.github/workflows/repository-quality.yml` to regenerate and commit the complete public manifest on the quality branch, then run compilation, unit tests, both checksum verifiers, complete manifest coverage, supplementary-index validation, notebook JSON validation, and read-only split-archive verification.
 - Regenerated the public manifest from the full Git index. It now contains 362 entries; the master scientific manifest remains at 175 entries.
 - Updated the root README, documentation hub, reproducibility guide, source guide, code guide, and execution instructions.
@@ -49,7 +51,7 @@ The branch changes the following categories of files:
 - Repository guides: root `README.md`, `DATA_SOURCES.md`, `code/README.md`, `docs/03_REPRODUCIBILITY.md`, `docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md`, `docs/09_REPRODUCIBILITY_AND_AUDIT_ARTIFACT_STATUS.md`, and `docs/README.md`.
 - New technical guides: `docs/10_FEATURE_ENGINE_SPECIFICATION.md`, `docs/11_GA_IMPLEMENTATION_SPECIFICATION.md`, `docs/12_DATA_AND_STATISTICAL_PROVENANCE.md`, `docs/13_ENVIRONMENT_AND_EXECUTION.md`, and this report.
 - Index and integrity files: `SUPPLEMENTARY_INDEX.csv`, `MASTER_MANIFEST_SHA256.csv`, and `PUBLIC_REPOSITORY_FILE_SHA256.csv`.
-- New validation/test utilities: `code/refresh_public_manifest.py`, `code/validate_manifest_coverage.py`, `code/validate_supplementary_index.py`, `code/validate_notebooks.py`, and `tests/test_feature_engine_contract.py`.
+- New validation/test utilities: `code/refresh_public_manifest.py`, `code/analysis/portable_paths.py`, `code/validate_manifest_coverage.py`, `code/validate_supplementary_index.py`, `code/validate_notebooks.py`, `tests/test_feature_engine_contract.py`, and `tests/test_portable_paths.py`.
 
 ## Verification performed during repository inspection
 
@@ -58,6 +60,7 @@ The branch changes the following categories of files:
 - Inspected the feature-engine source and GA source directly.
 - Inspected 23 Python source/utility files listed in the public manifest for the specified `/mnt/data`, `/home/claude`, and Windows-user-path patterns. No matches were found in those inspected files. The core workflow scripts use the shared `paths.py` abstraction.
 - Confirmed `Canidate Pool` is a one-byte file containing only a newline. It has been preserved pending an explicit owner decision.
+- Scanned all 73 tracked Python scripts and notebooks for `/mnt/data`, `/home/claude`, Windows-user paths, and Colab `/content` paths. The nine canonical `code/analysis/` scripts with `/mnt/data` assumptions were made portable. The corresponding S12 archival copies were preserved unchanged; Colab `/content` paths were retained as notebook-runtime paths. No `/home/claude` or Windows-user-path matches were found in the scanned code artifacts.
 - Confirmed no root-level `LICENSE` file was found in the inspected repository paths. No licence was selected or added.
 - Confirmed the canonical 10-seed GA notebook exists and documents its own Colab environment and execution route.
 - Confirmed the public manifest now covers all 362 Git-tracked files other than itself; the master manifest retains 175 entries.
