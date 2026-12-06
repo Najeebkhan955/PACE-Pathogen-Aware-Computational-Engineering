@@ -1,12 +1,15 @@
 """Analysis only: compare two published candidate sequence libraries under one descriptor/novelty protocol."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from portable_paths import resolve_data_root
 from collections import defaultdict
 from itertools import combinations
 import zipfile, io, hashlib, json, csv, statistics
 import numpy as np
 import importlib.util
 
-ROOT=Path('/mnt/data'); OUT=ROOT/'pace_phase11_analysis'; OUT.mkdir(exist_ok=True)
+ROOT=resolve_data_root(__file__); OUT=ROOT/'pace_phase11_analysis'; OUT.mkdir(exist_ok=True)
 SOURCES={
     'HydrAMP_top100': OUT/'HydrAMP_official_style_1.fasta',
     'PACE_original20': ROOT/'Supplementary_Data_S2_designed_peptides(1).fasta',
