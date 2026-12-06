@@ -27,9 +27,26 @@ The interval for the 90D-minus-21D contrast includes zero; therefore, this table
 
 The S05 file is a prediction-level record suitable for a separately specified cluster-aware paired analysis. It is not itself a cluster-level paired sensitivity summary. The existing uncertainty tables compare random-OOF and similarity-group-OOF residual performance, but they do not replace a pre-specified paired cluster bootstrap of within-cluster prediction differences.
 
-### Status and next analytical step
+### Cluster-bootstrap paired comparison now derived
 
-**Status: source records available; consolidated cluster-level paired sensitivity result not yet deposited.** A defensible new analysis should define the paired unit (sequence or cluster), the exact paired metric, cluster resampling scheme, number of bootstrap replicates, and confidence-interval method before calculating the result. Avoid treating individual peptide rows within the same sequence cluster as independent observations.
+The archived S05 table contains 1,271 paired rows across 544 distinct sequence clusters. For each row, the observed HC₅₀ value is compared against both the similarity-group out-of-fold prediction and the archived ordinary 150-tree prediction. The comparison resamples the 544 clusters with replacement (2,000 replicates; fixed xorshift32 seed 20261206), retaining all rows belonging to each sampled cluster. Confidence intervals are percentile intervals over the bootstrap distribution of paired metric differences.
+
+| Metric | Ordinary 150-tree | Similarity-group OOF | Relative increase | 95% cluster-bootstrap interval for relative increase |
+|---|---:|---:|---:|---:|
+| RMSE (log₁₀ units) | 0.5965 | 0.7089 | 18.84% | 11.23%–26.59% |
+| MAE (log₁₀ units) | 0.4557 | 0.5744 | 26.07% | 17.40%–34.23% |
+
+Both paired cluster-bootstrap intervals are above zero, indicating higher error under the similarity-group OOF predictions than under the ordinary 150-tree comparator for this archived HC₅₀ dataset. The point estimates are calculated on the same peptide rows, and the bootstrap resampling unit is the distinct sequence cluster rather than the individual peptide row.
+
+This is a comparison of the two archived prediction columns, not a controlled experiment isolating the effect of data splitting alone: model training and prediction-generation procedures may differ. It is an internal, cluster-aware sensitivity analysis on the deposited dataset, not external validation or a calibrated uncertainty guarantee.
+
+Reproduce from the repository root with:
+
+```bash
+python code/analysis/cluster_paired_sensitivity_bootstrap.py
+```
+
+The script writes `results/uncertainty/cluster_paired_sensitivity_bootstrap.csv`. The checked-in CSV records the computed point estimates, bootstrap intervals, sample counts, iteration count, and seed.
 
 ## 2. GA 80-run experiment and execution entry point
 
