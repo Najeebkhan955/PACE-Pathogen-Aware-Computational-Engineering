@@ -40,7 +40,7 @@ Original S01–S12 supplementary collections, experimental source observations, 
 - Added `code/analysis/portable_paths.py` and converted the nine canonical Phase 11, Phase 14, Phase 14B, and Phase 15 analysis utilities from hard-coded `/mnt/data` roots to repository-root discovery or the `PACE_DATA_ROOT` override. Existing output-directory names are preserved.
 - Added `tests/test_portable_paths.py` to verify environment overrides, repository-root discovery, and actionable errors for invalid data roots.
 - Added `.github/workflows/repository-quality.yml` to regenerate and commit the complete public manifest on the quality branch, then run compilation, unit tests, both checksum verifiers, complete manifest coverage, supplementary-index validation, notebook JSON validation, and read-only split-archive verification.
-- Regenerated the public manifest from the full Git index. It now contains 362 entries; the master scientific manifest remains at 175 entries.
+- Regenerated the public manifest from the full Git index. It now contains 364 entries; the master scientific manifest remains at 175 entries.
 - Updated the root README, documentation hub, reproducibility guide, source guide, code guide, and execution instructions.
 
 ## Files changed or added
@@ -63,8 +63,8 @@ The branch changes the following categories of files:
 - Scanned all 73 tracked Python scripts and notebooks for `/mnt/data`, `/home/claude`, Windows-user paths, and Colab `/content` paths. The nine canonical `code/analysis/` scripts with `/mnt/data` assumptions were made portable. The corresponding S12 archival copies were preserved unchanged; Colab `/content` paths were retained as notebook-runtime paths. No `/home/claude` or Windows-user-path matches were found in the scanned code artifacts.
 - Confirmed no root-level `LICENSE` file was found in the inspected repository paths. No licence was selected or added.
 - Confirmed the canonical 10-seed GA notebook exists and documents its own Colab environment and execution route.
-- Confirmed the public manifest now covers all 362 Git-tracked files other than itself; the master manifest retains 175 entries.
-- The completed GitHub Actions validations included push quality run `47710394472` and pull-request quality run `47710398373`; both passed Python compilation, all 5 `unittest` tests, all 8 `pytest` tests (including the three feature-engine contract tests), original scientific-file checksums, public-file checksums, exact manifest regeneration, full tracked-file coverage (362 entries; zero errors), supplementary-index validation, notebook JSON validation, and read-only verification of both research archives. The separate original data-integrity workflow `47710394494` also passed its feature-preparation smoke test, scientific checksums, repository manifest verification, and archive verification.
+- Confirmed the public manifest now covers all 364 Git-tracked files other than itself; the master manifest retains 175 entries.
+- The completed GitHub Actions validation after the portability changes included quality run `47711186974` and original data-integrity run `47711186993`; both passed. Quality validation passed Python compilation, all 8 `unittest` tests, all 11 `pytest` tests (including the three feature-engine contract tests and three portable-path tests), original scientific-file checksums, public-file checksums, exact manifest regeneration, full tracked-file coverage (364 entries; zero errors), supplementary-index validation, notebook JSON validation, and read-only verification of both research archives. The original data-integrity workflow also passed its feature-preparation smoke test, scientific checksums, repository manifest verification, and archive verification.
 - The workflow regenerated and committed the public manifest on the quality branch. No scientific data or result file was changed by that operation.
 
 ## Validation executed in GitHub Actions
@@ -75,7 +75,7 @@ The quality workflow ran on the isolated branch with a full Git checkout. The co
 - Unit tests and feature-engine contract tests: passed.
 - Original scientific-file checksum verification: passed.
 - Public repository-file checksum verification: passed.
-- Public manifest exactness and full tracked-file coverage: passed (362 entries).
+- Public manifest exactness and full tracked-file coverage: passed (364 entries).
 - Supplementary-index target validation: passed.
 - Tracked notebook JSON validation: passed.
 - Split archive-part verification in read-only mode: passed.
