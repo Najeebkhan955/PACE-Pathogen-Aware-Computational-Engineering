@@ -4,11 +4,14 @@ unbiased efficacy test because PACE leads were optimized with related reward mod
 """
 import zipfile, io, csv, importlib.util, time, json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from portable_paths import resolve_data_root
 from collections import defaultdict
 import numpy as np
 from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.metrics import r2_score
-ROOT=Path('/mnt/data');OUT=ROOT/'pace_phase11_analysis'
+ROOT=resolve_data_root(__file__);OUT=ROOT/'pace_phase11_analysis'
 z=zipfile.ZipFile(ROOT/'PACE_Phase8_ESM2_results.zip')
 db=np.load(io.BytesIO(z.read('all_embeddings_and_features.npz')))
 seqs=db['sequences'].tolist();XX=db['X90'].astype(np.float32)
