@@ -141,7 +141,7 @@ Figures are written under `PACE_FIGURE_DIR`. Supplementary Excel workbooks defau
 ## Scientific and reproducibility caveats
 
 - The `E. faecium` endpoint includes records for `E. faecalis`; the `E. cloacae` endpoint includes historical `E. aerogenes` records. Interpret these as pooled ESKAPE-associated endpoints, not strictly species-specific datasets.
-- The MIC curation workflow uses the GRAMPA `value` field as `log10_MIC_uM`. Confirm its units and transformation against the exact upstream source version before independently reproducing quantitative results.
+- The GRAMPA source CSV stores `value` on the log10(MIC in µM) scale, although its README's short field description says MIC and the `unit` column is `uM`. PACE takes the median of the stored `value` field by peptide and target; it does not apply a second logarithm. See `docs/12_DATA_AND_STATISTICAL_PROVENANCE.md`. The exact upstream commit used for the original run is not recorded in this repository, so a byte-identical source replay requires recovering that version.
 - Classifier evaluation uses the deposited random stratified split and five-fold cross-validation; this is not a substitute for similarity-aware external validation.
 - Regression runners use shuffled random K-fold cross-validation. Sequence-similarity-aware validation should be considered when assessing generalization to novel peptide families.
 - Haemolysis predictions and selectivity estimates require independent experimental validation.
