@@ -1,7 +1,9 @@
-"""Peptide descriptor engine (PACE-70 feature set).
+"""PACE peptide descriptor engine (90-descriptor representation).
 
-All scales are literature-standard and hard-coded here so the pipeline is fully
-reproducible offline. No values are invented: sources are named in each block.
+The ordered representation comprises 28 global descriptors, 20 amino-acid
+composition (AAC) descriptors, and 42 composition/transition (CTD) descriptors.
+The legacy feature identifier net_charge_pH7 is retained for serialized matrix
+and model compatibility; its calculation uses pH 7.4 (see net_charge).
 """
 import numpy as np
 
