@@ -10,6 +10,10 @@ Run the following commands from the repository root using Python 3:
 python code/verify_checksums.py
 python code/verify_repository_manifest.py
 python code/validate_manifest_coverage.py
+python code/validate_supplementary_index.py
+python code/validate_notebooks.py
+python -m compileall -q code tests
+python -m unittest discover -s tests -v
 python code/reassemble_archives.py --verify-only
 ```
 
