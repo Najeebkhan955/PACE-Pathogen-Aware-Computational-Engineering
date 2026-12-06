@@ -45,6 +45,19 @@ Upstream training datasets are not bundled in the repository. Obtain the AMPlify
 
 `code/original_PACE/paths.py` derives the repository root from its own file location and defines repository-relative defaults for raw data, working outputs, and figures. The supported overrides are `PACE_DATA_DIR`, `PACE_WORK_DIR`, and `PACE_FIGURE_DIR`; `PACE_SUPPLEMENTARY_DIR` is used by the supplementary workbook workflow. These path settings allow commands to be launched from outside the repository root when the repository itself is available.
 
+## Analysis utility data root
+
+The canonical Phase 11, Phase 14, Phase 14B, and Phase 15 utilities under `code/analysis/` use `code/analysis/portable_paths.py`. Set `PACE_DATA_ROOT` to the directory containing the original input archives and phase output folders when those files are stored outside the repository root. If it is unset, the helper locates the repository root from the script location; it does not depend on the current working directory. The established output folder names remain unchanged (`pace_phase11_analysis`, `pace_phase14c_analysis`, `pace_phase14b_verified`, and `PACE_Phase15_New_Supplementary_Materials`).
+
+Example (Linux/macOS):
+
+```bash
+export PACE_DATA_ROOT=/path/to/pace-inputs-and-phase-outputs
+python code/analysis/phase11/phase11_descriptive_benchmark.py
+```
+
+The matching script copies inside `S12/DATA/` are retained as original supplementary/archive material and are not rewritten. Use the canonical `code/analysis/` utilities for the portable path configuration.
+
 ## Main pipeline
 
 Follow the complete ordered workflow in [`code/original_PACE/RUN_ORDER.md`](../code/original_PACE/RUN_ORDER.md). The core stages are source-data preflight, curation, feature preparation, AMP classification, six pathogen-associated MIC regressors plus HC₅₀ regression, interpretation, GA design, lead selection, figure generation, and supplementary workbook generation.
