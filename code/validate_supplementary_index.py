@@ -17,7 +17,9 @@ def main() -> int:
         if not required.issubset(reader.fieldnames or []):
             raise SystemExit(f"Invalid supplementary index header: {reader.fieldnames}")
         for row in reader:
-            group = row["group"].strip()
+            if not any((value or "").strip() for value in row.values()):
+                continue
+            group = (row["group"] or "").strip()
             if group in seen:
                 missing.append(f"DUPLICATE GROUP: {group}")
             seen.add(group)
