@@ -17,7 +17,6 @@ This directory contains the core documentation for navigating, interpreting, and
 | [11 — GA implementation specification](11_GA_IMPLEMENTATION_SPECIFICATION.md) | Fixed-weight scalar objective, genetic operators, and experiment distinctions | Interpret the original GA source and archived run records |
 | [12 — Data and statistical provenance](12_DATA_AND_STATISTICAL_PROVENANCE.md) | GRAMPA log-MIC scale and MIC/HC50 sensitivity provenance | Trace labels and distinguish statistical analyses |
 | [13 — Environment and execution](13_ENVIRONMENT_AND_EXECUTION.md) | Declared dependencies, notebook environments, workflow commands, and validation boundaries | Prepare a reproducible execution environment |
-| [09 — Reproducibility and audit-artifact status](09_REPRODUCIBILITY_AND_AUDIT_ARTIFACT_STATUS.md) | Cluster-aware sensitivity, GA execution, Phase 8 provenance, uncertainty, and generative-library evidence | Locate canonical records and report the evidence with the correct scope |
 
 ## Related research resources
 
