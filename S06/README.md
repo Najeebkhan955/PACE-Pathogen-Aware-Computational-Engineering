@@ -20,7 +20,7 @@ The workbook offers a compact comparison of the evaluated representation familie
 
 The split Phase 8 archive has been reconstructed and its SHA-256 verified. Its all_embeddings_and_features.npz contains 12,979 ordered sequences, a 12,979 × 90 float32 PACE matrix (X90), and a 12,979 × 320 float32 ESM-2 matrix. The embedded pace_original_features.py SHA-256 matches the S06 manifest. The archived and current PACE feature-engine bodies and feature-name ordering are identical.
 
-A full regeneration from the 12,979 archived sequences reproduced all 1,168,110 X90 cells exactly after casting regenerated values to the archive's float32 storage dtype. The raw float64-versus-float32 comparison has a maximum relative difference of 5.9139 × 10⁻⁸, consistent with storage precision. The ESM-2 embeddings were inventoried but not independently regenerated in this audit. See [the full feature-matrix audit](../../docs/17_FEATURE_MATRIX_ARCHIVE_REPRODUCIBILITY_AUDIT.md).
+A full regeneration from the 12,979 archived sequences reproduced all 1,168,110 X90 cells exactly after casting regenerated values to the archive's float32 storage dtype. The raw float64-versus-float32 comparison has a maximum relative difference of 5.9139 × 10⁻⁸, consistent with storage precision. The ESM-2 embeddings were inventoried but not independently regenerated in this audit. See [the full feature-matrix audit](../docs/17_FEATURE_MATRIX_ARCHIVE_REPRODUCIBILITY_AUDIT.md).
 
 ## Recommended use
 
