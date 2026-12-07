@@ -170,15 +170,19 @@ def main() -> int:
                             "archive": name,
                             "sequence_array": seq_key,
                             "matrix_array": matrix_key,
+                            "archive_matrix_dtype": str(matrix.dtype),
                             "n_rows": int(matrix.shape[0]),
                             "n_features": int(matrix.shape[1]),
                             "archived_engine_exact_match": bool(np.array_equal(matrix, regenerated_archived)),
-                            "current_engine_exact_match": bool(np.array_equal(matrix, regenerated_current)),
+                            "current_engine_exact_match_before_storage_cast": bool(np.array_equal(matrix, regenerated_current)),
+                            "exact_match_after_cast_to_archive_dtype": bool(np.array_equal(matrix, regenerated_current.astype(matrix.dtype))),
+                            "allclose_float32_tolerance": bool(np.allclose(matrix, regenerated_current, rtol=1e-6, atol=1e-7)),
                             "archived_engine_max_abs_difference": float(np.max(np.abs(delta))),
+                            "max_relative_difference": float(np.max(np.abs(delta) / np.maximum(np.abs(regenerated_current.astype(np.float64)), 1e-12))),
                             "current_engine_max_abs_difference": float(np.max(np.abs(delta))),
                             "n_cells_abs_diff_gt_1e-6": int(np.sum(np.abs(delta) > 1e-6)),
                             "n_rows_with_any_abs_diff_gt_1e-6": int(np.sum(np.any(np.abs(delta) > 1e-6, axis=1))),
-                            "feature_differences": sorted(feature_differences, key=lambda item: item["max_abs_difference"], reverse=True),
+                            "feature_differences": sorted(feature_differences, key=lambda item: item["max_abs_difference"], reverse=True)[:15],
                             "invalid_or_noncanonical_sequence_count": len(invalid_sequences),
                             "invalid_or_noncanonical_sequence_examples": invalid_sequences[:10],
                             "sequence_length_min": min(map(len, sequences)),
@@ -252,8 +256,8 @@ def main() -> int:
         "interpretation": (
             "The archived and current feature-engine implementations are functionally identical "
             "after the module import/docstring header, and the deterministic smoke panel matches "
-            "exactly. See npz_array_inventory and npz_matrix_comparisons to determine whether "
-            "the archive contains a matrix with a recoverable exact sequence row order."
+            "exactly. Matrix comparisons report both raw float64-versus-stored comparisons and "
+            "exact equality after casting regenerated values to the archive matrix dtype."
         ),
     }
 
