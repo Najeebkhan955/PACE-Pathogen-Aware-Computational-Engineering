@@ -117,14 +117,19 @@ def main() -> int:
                 metadata = []
                 sequence_arrays = {}
                 matrix_arrays = {}
-                for key, array in arrays.items():
+                for key in bundle.files:
+                    try:
+                        array = bundle[key]
+                    except ValueError:
+                        metadata.append({"key": key, "dtype": "object (not loaded; allow_pickle=False)"})
+                        continue
                     metadata.append({
                         "key": key,
                         "shape": list(array.shape),
                         "dtype": str(array.dtype),
                     })
                     if array.ndim == 1 and array.dtype.kind in "US":
-                        values = [str(x) for x in array.tolist()]
+                        values = [x.decode("ascii") if isinstance(x, bytes) else str(x) for x in array.tolist()]
                         if values and all(
                             value and all(ch in "ACDEFGHIKLMNPQRSTVWY" for ch in value.upper())
                             and len(value) <= 150 for value in values
