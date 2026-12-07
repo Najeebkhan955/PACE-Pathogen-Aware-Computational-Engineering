@@ -33,7 +33,7 @@ These results describe specified predictive evaluations; activity and selectivit
 
 ### Computational evaluation
 
-The research evaluates pretrained ESM-2 representations, AMPScanner v2, composition–length baselines, measured target-specific activity controls, multitask and pooled-species MIC models, GA objective ablations, matched-budget NSGA-II comparisons, generative peptide libraries (HydrAMP and AMPGAN v2), descriptor applicability domains, and prediction uncertainty.
+The research evaluates pretrained ESM-2 representations, AMPScanner v2, composition–length baselines, measured target-specific activity controls, multitask, pooled-species, and species-aware MIC sensitivity analyses, GA objective ablations, matched-budget NSGA-II comparisons, generative peptide libraries (HydrAMP and AMPGAN v2), descriptor applicability domains, and prediction uncertainty. Feature-family comparisons evaluate the 28 global, 20 amino-acid-composition, and 42 composition–transition descriptor groups alongside the complete 90-descriptor representation. The original genetic algorithm uses fixed-weight scalar fitness; NSGA-II is retained as a separate multi-objective comparator.
 
 The matched external representation benchmark reported ROC–AUC **0.912** (90D Extra-Trees), **0.932** (ESM-2), **0.932** (hybrid), and **0.803** (pretrained AMPScanner). These results use a different eligibility-filtered cohort from the full external soft-voting ensemble.
 
@@ -46,6 +46,11 @@ The matched external representation benchmark reported ROC–AUC **0.912** (90D 
 | [Dataset index](SUPPLEMENTARY_INDEX.csv) | Collection titles, counts, and workbook locations |
 | [Figure inventory](docs/05_FIGURE_INDEX.md) | Figure assets, supporting numerical records, and interpretation notes |
 | [GA run archive and manuscript alignment](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md) | Verified eight-configuration, ten-seed archive and distinction from S09/S10 analyses |
+| [GA implementation specification](docs/11_GA_IMPLEMENTATION_SPECIFICATION.md) | Fixed-weight scalar-fitness objective, operators, constraints, and execution settings |
+| [90-descriptor feature specification](docs/10_FEATURE_ENGINE_SPECIFICATION.md) | Descriptor counts, ordering, pH 7.4 charge implementation, and custom Boman-difference descriptor |
+| [Data and statistical provenance](docs/12_DATA_AND_STATISTICAL_PROVENANCE.md) | GRAMPA label scale, MIC sign-flip provenance, and distinct HC50 cluster-bootstrap records |
+| [Environment and execution guide](docs/13_ENVIRONMENT_AND_EXECUTION.md) | Declared dependency ranges, notebook-specific versions, execution sequence, and validation commands |
+| [Repository quality change report](docs/14_REPOSITORY_QUALITY_CHANGE_REPORT.md) | Implemented corrections, preserved research materials, validation boundaries, and unresolved provenance items |
 | [Source data and provenance](DATA_SOURCES.md) | Dataset origins, biological endpoint definitions, and interpretation |
 | [PACE Python pipeline](code/original_PACE/) | Curation, model development, evolutionary search and figure scripts |
 | [Canonical analysis scripts](code/analysis/) | Phase-specific benchmarks, numerical analysis and verification scripts; historical supplementary copies remain in [S12/DATA](S12/DATA/) |
@@ -90,7 +95,7 @@ PACE is organized as a connected computational research workflow. Source peptide
 
 ### Genetic-algorithm run archive
 
-The repository retains **80 seed-level GA result exports**, representing **eight optimization configurations evaluated across the same ten random seeds** (7, 29, 41, 73, 101, 131, 173, 211, 257, and 307). The complete inventory and interpretation are documented in the [GA run archive and manuscript alignment guide](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md); the original compressed files are preserved under [`results/ga_optimization/seed_runs/`](results/ga_optimization/seed_runs/).
+The repository retains **80 seed-level GA result exports**, representing **eight optimization configurations evaluated across the same ten random seeds** (7, 29, 41, 73, 101, 131, 173, 211, 257, and 307). The primary design also records **480 screening assessments** and **42 paired statistical comparisons**. These records belong to the primary 8 × 10 experiment and must not be conflated with S09's five-configuration/two-seed sensitivity analysis or S10's ten-seed GA-versus-NSGA-II comparison. The complete inventory and interpretation are documented in the [GA run archive and manuscript alignment guide](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md); the original compressed files are preserved under [`results/ga_optimization/seed_runs/`](results/ga_optimization/seed_runs/).
 
 ### Repository directory guide
 
@@ -120,6 +125,11 @@ Use Python 3 from a local clone of this repository:
 ```bash
 python code/verify_checksums.py
 python code/verify_repository_manifest.py
+python code/validate_manifest_coverage.py
+python code/validate_supplementary_index.py
+python code/validate_notebooks.py
+python -m compileall -q code tests
+python -m unittest discover -s tests -v
 python code/reassemble_archives.py --verify-only
 ```
 

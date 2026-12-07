@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Checks key Phase 14C claims independently from exported CSVs."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from portable_paths import resolve_data_root
 import csv,json,numpy as np,hashlib,zipfile
-D=Path('/mnt/data/pace_phase14c_analysis');ROOT=D.parent
+ROOT=resolve_data_root(__file__);D=ROOT/'pace_phase14c_analysis'
 
 def get(s):
  with (D/s).open(encoding='utf-8',newline='') as f:return list(csv.DictReader(f))

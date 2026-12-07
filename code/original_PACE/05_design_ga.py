@@ -1,8 +1,9 @@
-"""Stage 5: multi-objective de novo design of ESKAPE-directed peptides.
+"""Stage 5: fixed-weight scalar-fitness genetic algorithm for ESKAPE-directed peptides.
 
-Fitness combines P(AMP), predicted broad-spectrum potency, predicted safety
-(haemolysis-derived selectivity index) and novelty against every known peptide
-used anywhere in this study.
+The implementation ranks candidates using one weighted scalar fitness combining
+AMP probability, mean and worst-target predicted MIC, modeled hemolytic
+selectivity, sequence similarity, and net-charge deviation. This is not a
+multi-objective optimizer; NSGA-II is evaluated separately in the study.
 """
 import numpy as np, pandas as pd, pickle, json, os, sys, collections, warnings
 warnings.filterwarnings('ignore')

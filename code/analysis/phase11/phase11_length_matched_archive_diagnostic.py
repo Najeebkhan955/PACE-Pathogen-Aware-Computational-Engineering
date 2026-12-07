@@ -1,11 +1,14 @@
 """Analysis-only post-hoc PACE length<=25 archive selection, not a new length-restricted GA."""
 import zipfile,csv,io,json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from portable_paths import resolve_data_root
 from itertools import combinations
 from collections import defaultdict
 import numpy as np
-OUT=Path('/mnt/data/pace_phase11_analysis')
-z=zipfile.ZipFile('/mnt/data/PACE_Phase10B_Controlled_Results.zip')
+ROOT=resolve_data_root(__file__); OUT=ROOT/'pace_phase11_analysis'
+z=zipfile.ZipFile(ROOT/'PACE_Phase10B_Controlled_Results.zip')
 
 def grams(s):return frozenset(s[i:i+3] for i in range(len(s)-2))
 def sim(a,b):

@@ -1,11 +1,13 @@
 """Independent verification of user-returned PACE Phase14B external pretrained AMPScanner run.
 Analysis-only. Original user inputs are opened read-only.
 """
-import csv,io,json,zipfile,hashlib,collections, pathlib
+import csv,io,json,zipfile,hashlib,collections, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from portable_paths import resolve_data_root
 import numpy as np
 from sklearn.metrics import roc_auc_score, average_precision_score,balanced_accuracy_score,matthews_corrcoef,brier_score_loss,confusion_matrix
 
-ROOT=pathlib.Path('/mnt/data')
+ROOT=resolve_data_root(__file__)
 OUT=ROOT/'pace_phase14b_verified';OUT.mkdir(exist_ok=True)
 Z=ROOT/'PACE_Phase14B_AMPScanner_External_Results.zip'
 MODS=['PACE90_ET','ESM2_ET','Hybrid_ET','Composition21_ET','AMPScanner_original2018']

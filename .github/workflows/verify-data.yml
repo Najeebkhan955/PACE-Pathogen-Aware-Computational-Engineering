@@ -5,6 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Regenerate and verify complete public manifest
+        run: |
+          python3 code/refresh_public_manifest.py --write
+          python3 code/refresh_public_manifest.py --check
       - name: Compile original PACE Python scripts
         run: python3 -m compileall -q code/original_PACE
       - name: Install minimal feature-preparation test dependencies

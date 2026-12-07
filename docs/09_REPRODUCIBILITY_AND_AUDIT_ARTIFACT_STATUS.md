@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide consolidates the availability and interpretation of four research-supporting artifacts that were previously flagged as missing: cluster-level paired sensitivity, a standalone GA runner, a Phase 8 reproducibility audit, and integrated reliability/generative audit summaries. The audit distinguishes deposited source data from derived summaries and from tasks that would require a new analysis. No scientific result files or model outputs are modified by this documentation.
+This guide consolidates the availability and interpretation of the study's reproducibility records: cluster-level paired sensitivity, the primary GA execution source, Phase 8 provenance, and integrated reliability/generative summaries. It distinguishes deposited source data, derived summaries, and analyses for which complete execution records are not deposited. It documents provenance and availability without changing scientific result files or model outputs.
 
 ## 1. Cluster-level paired sensitivity
 
@@ -27,7 +27,7 @@ The interval for the 90D-minus-21D contrast includes zero; therefore, this table
 
 The S05 file is a prediction-level record suitable for a separately specified cluster-aware paired analysis. It is not itself a cluster-level paired sensitivity summary. The existing uncertainty tables compare random-OOF and similarity-group-OOF residual performance, but they do not replace a pre-specified paired cluster bootstrap of within-cluster prediction differences.
 
-### Cluster-bootstrap paired comparison now derived
+### Cluster-bootstrap paired comparison
 
 The archived S05 table contains 1,271 paired rows across 544 distinct sequence clusters. For each row, the observed HC₅₀ value is compared against both the similarity-group out-of-fold prediction and the archived ordinary 150-tree prediction. The comparison resamples the 544 clusters with replacement (2,000 replicates; fixed xorshift32 seed 20261206), retaining all rows belonging to each sampled cluster. Confidence intervals are percentile intervals over the bootstrap distribution of paired metric differences.
 

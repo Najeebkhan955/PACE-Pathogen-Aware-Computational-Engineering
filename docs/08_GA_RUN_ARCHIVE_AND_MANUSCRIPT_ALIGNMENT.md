@@ -36,4 +36,4 @@ Use this wording only for the primary archive experiment. Report S09's five-conf
 
 ## Verification boundary
 
-This check confirms the repository's file inventory and the complete configuration-by-seed filename matrix. It does not, by filename count alone, establish that every file contains a complete, successful optimization trajectory or that all manuscript-reported numerical summaries were regenerated from those files. Such claims require content-level validation against the corresponding run outputs and analysis scripts.
+This inventory confirms the complete configuration-by-seed filename matrix. The compressed CSV.GZ exports preserve run-level candidate-pool records; they should not be assumed to contain every candidate-level prediction cache or full generation history unless those records are present in the individual files. Filename counts alone do not establish that every run completed successfully or that every manuscript summary can be regenerated. Those claims require content-level validation against the relevant run outputs and analysis source.
