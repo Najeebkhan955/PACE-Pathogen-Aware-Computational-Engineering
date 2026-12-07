@@ -27,7 +27,9 @@ This is a custom relative descriptor, not the Guruprasad instability index; it m
 
 ## Verification expectations
 
-The source definitions establish the expected family counts (28 + 20 + 42 = 90) and ordering. A numerical regeneration of archived matrices is a separate verification task: it requires the exact archived input sequence order, feature-generation environment (including the Biopython isoelectric-point implementation), and archived matrix files. Source-code inspection alone does not constitute successful matrix reproduction. Archived feature matrices and trained-model inputs must remain unchanged.
+The source definitions establish the expected family counts (28 + 20 + 42 = 90) and ordering. The archived S06 matrix has now been numerically reproduced from all 12,979 archived sequences. The regenerated float64 matrix matches the archived float32 matrix exactly after casting to the archive storage dtype (all 1,168,110 cells); the raw precision difference is storage quantization, not a descriptor discrepancy. The archived feature-source SHA-256 also matches the S06 manifest, and the archived/current functional source bodies and ordered feature names are identical.
+
+See [the archived feature-matrix reproduction audit](17_FEATURE_MATRIX_ARCHIVE_REPRODUCIBILITY_AUDIT.md) and run `python code/audit_feature_matrix_archive.py` in the configured CI environment to repeat the check. The audit reconstructs the split archive in a temporary CI workspace and leaves tracked archive parts, feature matrices, and trained-model inputs unchanged.
 
 Run the source module's built-in smoke check from the repository root:
 
