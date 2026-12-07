@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import importlib.util
 import json
 import subprocess
@@ -106,6 +107,49 @@ def main() -> int:
             if name.lower().endswith((".fa", ".fasta", ".faa", ".csv", ".tsv"))
             and any(token in name.lower() for token in ("train", "test", "external", "sequence", "amp", "nonamp"))
         ]
+        npz_inventory = []
+        npz_matrix_comparisons = []
+        for name in members:
+            if not name.lower().endswith(".npz"):
+                continue
+            with np.load(io.BytesIO(zf.read(name)), allow_pickle=False) as bundle:
+                arrays = {key: bundle[key] for key in bundle.files}
+                metadata = []
+                sequence_arrays = {}
+                matrix_arrays = {}
+                for key, array in arrays.items():
+                    metadata.append({
+                        "key": key,
+                        "shape": list(array.shape),
+                        "dtype": str(array.dtype),
+                    })
+                    if array.ndim == 1 and array.dtype.kind in "US":
+                        values = [str(x) for x in array.tolist()]
+                        if values and all(
+                            value and all(ch in "ACDEFGHIKLMNPQRSTVWY" for ch in value.upper())
+                            and len(value) <= 150 for value in values
+                        ):
+                            sequence_arrays[key] = values
+                    if array.ndim == 2 and array.dtype.kind in "fiu" and array.shape[1] == 90:
+                        matrix_arrays[key] = array
+                npz_inventory.append({"path": name, "arrays": metadata})
+                for seq_key, sequences in sequence_arrays.items():
+                    for matrix_key, matrix in matrix_arrays.items():
+                        if len(sequences) != matrix.shape[0]:
+                            continue
+                        regenerated_archived = archived_module.featurize_many(sequences)
+                        regenerated_current = current_module.featurize_many(sequences)
+                        npz_matrix_comparisons.append({
+                            "archive": name,
+                            "sequence_array": seq_key,
+                            "matrix_array": matrix_key,
+                            "n_rows": int(matrix.shape[0]),
+                            "n_features": int(matrix.shape[1]),
+                            "archived_engine_exact_match": bool(np.array_equal(matrix, regenerated_archived)),
+                            "current_engine_exact_match": bool(np.array_equal(matrix, regenerated_current)),
+                            "archived_engine_max_abs_difference": float(np.max(np.abs(matrix - regenerated_archived))),
+                            "current_engine_max_abs_difference": float(np.max(np.abs(matrix - regenerated_current))),
+                        })
         embedded_engine_hashes = []
         for name in members:
             lower = name.lower()
@@ -161,17 +205,19 @@ def main() -> int:
         "matrix_candidate_members": matrix_members,
         "sequence_candidate_members": sequence_members,
         "embedded_feature_source_candidates": embedded_engine_hashes,
+        "npz_array_inventory": npz_inventory,
+        "npz_matrix_comparisons": npz_matrix_comparisons,
         "matrix_level_comparison": (
             "not_run_no_saved_feature_matrix_members_found"
             if not matrix_members else
-            "candidate_matrix_members_found_require_schema_mapping_before_numeric_comparison"
+            ("exact_row_level_matrix_comparison_completed" if npz_matrix_comparisons else "matrix_found_but_sequence_rows_not_available_for_direct_regeneration")
         ),
         "inventory_csv": args.inventory,
         "interpretation": (
             "The archived and current feature-engine implementations are functionally identical "
             "after the module import/docstring header, and the deterministic smoke panel matches "
-            "exactly. This is not a full archived-matrix reproduction unless archived matrix "
-            "arrays and their exact sequence row order are available and compared."
+            "exactly. See npz_array_inventory and npz_matrix_comparisons to determine whether "
+            "the archive contains a matrix with a recoverable exact sequence row order."
         ),
     }
 
