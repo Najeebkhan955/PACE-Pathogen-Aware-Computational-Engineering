@@ -169,3 +169,12 @@ These values are common-surrogate model predictions. They are not measured antim
 ## Reporting convention
 
 Use the deposited files as the source of record. Distinguish grouped or cluster-aware evaluation from random splits, paired comparisons from unpaired summaries, and source observations from model predictions. Report the scope and sample size of each analysis. Do not describe model-scored candidate collections as experimentally validated peptides.
+
+
+## 6. Exploratory MIC feature-family sign-flip sensitivity
+
+The derived table `results/reports/MIC_exploratory_sign_flip_sensitivity.csv` contains 28 comparisons (seven endpoints × four alternative feature families), including sample size, 90D-minus-comparator MAE difference, Monte Carlo sign-flip p-value, and BH-adjusted q-value. Its endpoint sample sizes match those listed in the S04 quantitative metrics summary.
+
+**Status: derived summary available; exact generating code, paired row-level comparison inputs for all feature families, and complete Monte Carlo test settings are not currently deposited or independently verified.** The table should therefore be described as an exploratory deposited analysis, not as an independently reproduced test. The missing provenance items and the exact completion requirements are recorded in [the MIC sign-flip provenance audit](16_MIC_SIGN_FLIP_SENSITIVITY_AUDIT.md).
+
+Do not infer the number of Monte Carlo draws, random seed, two-sided calculation, or zero-difference handling from the p-value precision. Do not claim that the S04 single-prediction OOF table alone reproduces the four feature-family comparisons.
