@@ -144,6 +144,28 @@ def main() -> int:
                             continue
                         regenerated_archived = archived_module.featurize_many(sequences)
                         regenerated_current = current_module.featurize_many(sequences)
+                        delta = matrix.astype(np.float64) - regenerated_current.astype(np.float64)
+                        feature_differences = []
+                        for column, feature_name in enumerate(current_module.FEATURE_NAMES):
+                            col = delta[:, column]
+                            max_abs = float(np.max(np.abs(col)))
+                            if max_abs > 1e-8:
+                                worst_row = int(np.argmax(np.abs(col)))
+                                feature_differences.append({
+                                    "feature": feature_name,
+                                    "max_abs_difference": max_abs,
+                                    "mean_abs_difference": float(np.mean(np.abs(col))),
+                                    "n_rows_abs_diff_gt_1e-6": int(np.sum(np.abs(col) > 1e-6)),
+                                    "worst_row_index": worst_row,
+                                    "worst_sequence": sequences[worst_row],
+                                    "archived_value": float(matrix[worst_row, column]),
+                                    "regenerated_value": float(regenerated_current[worst_row, column]),
+                                })
+                        invalid_sequences = [
+                            {"row": i, "sequence": seq}
+                            for i, seq in enumerate(sequences)
+                            if not seq or any(ch not in "ACDEFGHIKLMNPQRSTVWY" for ch in seq.upper())
+                        ]
                         npz_matrix_comparisons.append({
                             "archive": name,
                             "sequence_array": seq_key,
@@ -152,8 +174,15 @@ def main() -> int:
                             "n_features": int(matrix.shape[1]),
                             "archived_engine_exact_match": bool(np.array_equal(matrix, regenerated_archived)),
                             "current_engine_exact_match": bool(np.array_equal(matrix, regenerated_current)),
-                            "archived_engine_max_abs_difference": float(np.max(np.abs(matrix - regenerated_archived))),
-                            "current_engine_max_abs_difference": float(np.max(np.abs(matrix - regenerated_current))),
+                            "archived_engine_max_abs_difference": float(np.max(np.abs(delta))),
+                            "current_engine_max_abs_difference": float(np.max(np.abs(delta))),
+                            "n_cells_abs_diff_gt_1e-6": int(np.sum(np.abs(delta) > 1e-6)),
+                            "n_rows_with_any_abs_diff_gt_1e-6": int(np.sum(np.any(np.abs(delta) > 1e-6, axis=1))),
+                            "feature_differences": sorted(feature_differences, key=lambda item: item["max_abs_difference"], reverse=True),
+                            "invalid_or_noncanonical_sequence_count": len(invalid_sequences),
+                            "invalid_or_noncanonical_sequence_examples": invalid_sequences[:10],
+                            "sequence_length_min": min(map(len, sequences)),
+                            "sequence_length_max": max(map(len, sequences)),
                         })
         embedded_engine_hashes = []
         for name in members:
@@ -193,6 +222,8 @@ def main() -> int:
         "archive_sha256": sha256_bytes(ARCHIVE.read_bytes()),
         "archive_bytes": ARCHIVE.stat().st_size,
         "manifest_model": manifest.get("model"),
+        "python_version": sys.version.split()[0],
+        "numpy_version": np.__version__,
         "manifest_model_revision": manifest.get("model_revision"),
         "manifest_input_feature_sha256": expected_input_hash,
         "archived_feature_engine_sha256": archived_hash,
