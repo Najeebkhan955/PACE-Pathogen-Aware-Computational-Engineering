@@ -47,6 +47,19 @@ jobs:
       - name: Verify public manifest is exact
         run: python code/refresh_public_manifest.py --check
 
+
+      - name: Audit archived versus regenerated PACE feature engine
+        run: python code/audit_feature_matrix_archive.py
+
+      - name: Upload feature-engine archive audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: pace-feature-matrix-archive-audit
+          path: |
+            results/reports/feature_matrix_archive_audit.json
+            results/reports/feature_matrix_archive_inventory.csv
+          if-no-files-found: error
+
       - name: Compile Python source
         run: python -m compileall -q code tests
 
