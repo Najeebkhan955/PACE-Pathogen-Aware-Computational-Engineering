@@ -1,8 +1,52 @@
-# PACE | Reproducibility, computational records, and data integrity
+# PACE | Research methods and computational checks
 
-This guide describes the repository resources used to inspect, verify, and reproduce the computational analyses documented in the PACE study. The project combines an ordered Python workflow, phase-specific analysis programs, supplementary numerical records, file-integrity manifests, and archive reconstruction utilities.
+This guide explains how the PACE analysis code is organized, how the study's main computational stages are run, and how the project team checks the integrity of its code and research files. The PACE-specific feature engineering, classification and regression workflows, genetic-algorithm implementation, candidate selection, and supporting analyses were developed for this study. External datasets and third-party software are credited separately in the source documentation.
 
-## 1. Repository integrity verification
+## 1. PACE analysis workflow
+
+The primary implementation is in code/original_PACE/. Follow RUN_ORDER.md for the intended sequence, required inputs, and command examples. The main stages are:
+
+1. Validate source files and prepare the input data.
+2. Curate peptide sequences and organize activity measurements.
+3. Generate the 90-descriptor sequence feature matrices.
+4. Train and evaluate the AMP-recognition models.
+5. Develop and evaluate six pathogen-associated MIC regressors and the hemolysis model.
+6. Integrate the model outputs into the PACE genetic-algorithm objective.
+7. Rank and characterize the selected candidate sequences and generate study figures and tables.
+
+The analysis scripts, model settings, input locations, and expected outputs are documented in the primary pipeline guide and the phase-specific instructions.
+
+## 2. Study analyses by research collection
+
+| Analysis | Collection | Main study outputs |
+|---|---|---|
+| AMP recognition and external predictor comparison | S02/DATA | Classification predictions, cohort metrics, and benchmark tables |
+| Measured target-specific activity controls | S03/DATA | Measured MIC controls, sequence-grouped predictions, and paired comparisons |
+| Six quantitative MIC endpoints | S04/DATA | Endpoint predictions, regression metrics, and evaluation tables |
+| Hemolysis prediction | S05/DATA | HC₅₀ predictions, model metrics, and residual records |
+| ESM-2 and QMAP benchmarking | S06/DATA | Representation benchmarks, split-level predictions, and comparison metrics |
+| Multi-task and species-associated MIC analyses | S07/DATA | Multi-task predictions, pooled/separate comparisons, and measured-spectrum records |
+| Candidate characterization | S08/DATA | FASTA sequences, predicted properties, diversity, and applicability-domain tables |
+| Genetic-algorithm objective analysis | S09/DATA | Fitness ablations, seed histories, and candidate summaries |
+| Optimization-method comparison | S10/DATA | Matched-run GA and NSGA-II comparisons |
+| Generated-library comparison | S11/DATA | HydrAMP and AMPGAN v2 sequences and comparative rescoring |
+| Supporting scripts and project checks | S12/DATA | Phase-specific scripts, reports, run logs, and project checks |
+
+## 3. Technical specifications
+
+- [90-descriptor feature-engine specification](10_FEATURE_ENGINE_SPECIFICATION.md) defines the 28 + 20 + 42 feature-family layout and compatibility-sensitive field definitions.
+- [GA implementation specification](11_GA_IMPLEMENTATION_SPECIFICATION.md) documents the fixed-weight scalar objective, search operators, and settings.
+- [Data and statistical provenance](12_DATA_AND_STATISTICAL_PROVENANCE.md) explains the GRAMPA label scale and the distinct provenance of the MIC sign-flip and HC50 cluster-bootstrap tables.
+
+## 4. Code organization
+
+- code/original_PACE/ contains the main PACE implementation.
+- code/analysis/ contains phase-specific benchmark, comparison, and figure-generation scripts.
+- code/audit/ contains utilities for inspecting study outputs and data structure.
+- code/notebooks/ contains interactive Jupyter and Colab research materials.
+- code/ contains project-level checks for source files, manifests, supplementary indexes, notebooks, and large data parts.
+
+## 5. Project checks
 
 Run the following commands from the repository root using Python 3:
 
@@ -17,64 +61,20 @@ python -m unittest discover -s tests -v
 python code/reassemble_archives.py --verify-only
 ```
 
-These utilities provide complementary checks of scientific-file checksums, repository-level file records, and the structure of the preserved multipart research archives.
+These commands check specific properties such as file hashes, index targets, Python syntax, notebook structure, tests, and the integrity of large split data files. A successful check confirms only the condition tested by that command. It does not establish experimental activity of the designed peptides or replace biological validation.
 
-## 2. Primary PACE computational workflow
+## 6. Large input files
 
-The main implementation is located in code/original_PACE/. Its RUN_ORDER.md file provides the execution sequence and command examples for the principal stages:
-
-1. Source-data validation and file fingerprinting.
-2. Peptide-data curation and preparation of analysis tables.
-3. Generation of the 90-descriptor feature matrices.
-4. AMP-recognition model training and ensemble evaluation.
-5. Six pathogen-associated MIC regressors and the hemolysis model.
-6. Integrated quantitative interpretation and evolutionary peptide design.
-7. Candidate selection, scientific figure generation, and supplementary workbook production.
-
-The pipeline guide describes the expected input and output locations, environment variables, and source-data directory conventions.
-
-## 3. Phase-specific analysis collections
-
-| Research analysis | Supporting collection | Main computational records |
-|---|---|---|
-| AMP recognition and external predictor comparison | S02/DATA | Classification predictions, cohort metrics, and benchmark tables |
-| Measured target-specific activity controls | S03/DATA | Measured MIC controls, sequence-grouped predictions, and paired comparisons |
-| Six quantitative MIC endpoints | S04/DATA | Endpoint predictions, regression metrics, and quantitative evaluation tables |
-| Hemolysis prediction | S05/DATA | HC₅₀ predictions, model metrics, and residual records |
-| ESM-2 and QMAP benchmarking | S06/DATA | Representation benchmarks, split-level predictions, and comparison metrics |
-| Multi-task and species-associated MIC analyses | S07/DATA | Multi-task predictions, pooled/separate comparisons, and measured-spectrum records |
-| Candidate characterization | S08/DATA | FASTA sequences, predicted properties, diversity, and applicability-domain tables |
-| Evolutionary objective analysis | S09/DATA | Fitness ablations, seed histories, and candidate summaries |
-| Optimization algorithm comparison | S10/DATA | Matched-run GA and NSGA-II comparisons |
-| Generated-library comparison | S11/DATA | HydrAMP and AMPGAN v2 sequences and comparative rescoring |
-| Computational verification and research records | S12/DATA | Phase-specific scripts, reports, manifests, and run logs |
-
-## 4. Source-level specifications and statistical provenance
-
-- [90-descriptor feature-engine specification](10_FEATURE_ENGINE_SPECIFICATION.md) documents the exact 28 + 20 + 42 feature-family layout and compatibility-sensitive field definitions.
-- [GA implementation specification](11_GA_IMPLEMENTATION_SPECIFICATION.md) records the fixed-weight scalar objective and separates the primary 80-run archive from S09 and S10.
-- [Data and statistical provenance](12_DATA_AND_STATISTICAL_PROVENANCE.md) documents the GRAMPA label scale and the distinct provenance status of the MIC sign-flip and HC50 cluster-bootstrap tables.
-
-## 5. Analysis-code organization
-
-- code/original_PACE/ contains the main PACE implementation.
-- code/analysis/ organizes phase-specific benchmark and verification scripts.
-- code/audit/ contains standalone research-output inspection utilities.
-- code/notebooks/ contains interactive Jupyter and Colab research materials.
-- code/ contains repository-level checksum, manifest, and archive utilities.
-
-## 6. Restoring multipart research archives
-
-Large numerical archives are retained as ordered, byte-preserving parts in S06/DATA/ and S10/DATA/. To reconstruct the original archive files, run:
+Some large data files are stored in ordered parts under S06/DATA/ and S10/DATA/. To assemble the original files for analysis, run:
 
 ```bash
 python code/reassemble_archives.py
 ```
 
-The utility provides the corresponding archive reconstruction and verification workflow.
+The utility checks the parts and writes the assembled file according to its documented behavior. Keep the original parts unchanged when using this process.
 
-## 7. Data provenance and computational context
+## 7. Source data and interpretation
 
-The upstream source datasets and associated software are documented in DATA_SOURCES.md and docs/04_ATTRIBUTION_AND_LICENSES.md. The source-input manifest generated by the PACE preflight utility records relative file paths, byte sizes, and SHA-256 fingerprints for the required source files. Model configurations, analysis-specific settings, and output definitions should be consulted alongside the relevant phase README.
+External datasets and software are listed in DATA_SOURCES.md and docs/04_ATTRIBUTION_AND_LICENSES.md. The PACE source-input manifest records relative paths, file sizes, and SHA-256 fingerprints for the required inputs. Consult the data dictionary and the relevant phase instructions for variable definitions, model settings, and output interpretation.
 
-The repository retains both source observations and derived computational records. Candidate MIC, HC₅₀, and selectivity estimates should be identified as model outputs when reporting the 20 designed sequences.
+The study contains both experimental source observations and computationally derived outputs. Candidate MIC, HC₅₀, and selectivity values for the 20 designed sequences must be reported as model predictions unless laboratory measurements are available.
