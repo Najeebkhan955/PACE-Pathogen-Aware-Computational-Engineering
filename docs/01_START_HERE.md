@@ -11,7 +11,7 @@ The repository is organized in two complementary ways. The S01–S12 collections
 3. **Scientific evidence:** Browse S01–S12 for the datasets, tables, figures, and phase-specific records supporting each research component.
 4. **Implementation:** Read [RUN_ORDER.md](../code/original_PACE/RUN_ORDER.md) before attempting the primary pipeline. Supporting analyses, notebooks, and audit utilities are grouped under code/analysis/, code/notebooks/, and code/audit/.
 5. **Reported outputs:** Use results/ and the [figure inventory](05_FIGURE_INDEX.md) to locate numerical exports, optimization records, figures, and supporting tables.
-6. **Reproduction requirements:** Read the [reproducibility guide](03_REPRODUCIBILITY.md) before running scripts. It describes available environments, verification commands, preserved archives, and dependencies or artifacts that may not be included.
+6. **Study execution and computational checks:** Read the [study methods and computational checks guide](03_RESEARCH_METHODS_AND_COMPUTATIONAL_CHECKS.md) before running scripts. It describes available environments, verification commands, stored research files, and dependencies or artifacts that may not be included.
 
 ## Find material by research question
 
@@ -34,10 +34,10 @@ The repository is organized in two complementary ways. The S01–S12 collections
 
 - **S01/–S12/** — twelve topic-based collections of scientific data, results, figures, and phase materials.
 - **supplementary/** — consolidated Excel workbooks and the supplementary index.
-- **data/** — source-provenance records and preserved input archives.
+- **data/** — source-provenance records and source-data packages.
 - **code/** — the primary PACE implementation, supporting analyses, notebooks, audit utilities, and repository checks.
 - **results/** — derived tables, model metrics, optimization exports, uncertainty analyses, figures, and reports.
-- **docs/** — study navigation, data definitions, reproducibility instructions, attribution information, and interpretation notes.
+- **docs/** — study navigation, data definitions, study execution and computational check instructions, attribution information, and interpretation notes.
 
 Each collection README describes its scope and constituent files. Keep the numbered collections intact when navigating or citing the research record. Avoid moving files out of collection-specific DATA/ folders unless all references, manifests, and dependent scripts are updated together.
 
@@ -53,7 +53,7 @@ PACE proceeds from source-data curation to sequence representation, model evalua
 6. **Candidate characterization:** selected sequences are described using predicted properties, similarity, diversity, and applicability-domain records.
 7. **Comparative analyses:** supplementary work evaluates alternative representations, modeling strategies, optimization settings, and generated peptide libraries.
 
-This is the computational logic of the study, not a guarantee that every historical stage can be rerun from the public deposit without additional artifacts. Consult RUN_ORDER.md and the reproducibility guide for information about inputs, fitted models, and environment requirements.
+This describes the analysis workflow developed for this study. Execution of individual stages depends on the input datasets, software packages, and model files specified in the project instructions. Consult RUN_ORDER.md and the methods guide for information about inputs, fitted models, and environment requirements.
 
 ## Interpreting the evidence
 
@@ -65,9 +65,9 @@ Three kinds of records appear in this repository and must not be treated as inte
 
 The six MIC model endpoints are pathogen-associated groupings defined by the study's curation and modeling protocol. Interpret them using the endpoint definitions in the data dictionary and provenance documentation; do not assume that they represent six identical or fully independent biological assays.
 
-## Reproducibility and file integrity
+## Computational checks and file integrity
 
-Run repository-level verification commands from the repository root, following [docs/03_REPRODUCIBILITY.md](03_REPRODUCIBILITY.md). Depending on the check, these utilities can establish whether deposited files match recorded checksums, whether manifests and supplementary indexes are internally consistent, and whether notebooks and Python files pass specified structural checks.
+Run repository-level verification commands from the repository root, following [docs/03_RESEARCH_METHODS_AND_COMPUTATIONAL_CHECKS.md](03_RESEARCH_METHODS_AND_COMPUTATIONAL_CHECKS.md). Depending on the check, these utilities can establish whether deposited files match recorded checksums, whether manifests and supplementary indexes are internally consistent, and whether notebooks and Python files pass specified structural checks.
 
 A passing integrity or continuous-integration workflow does **not**, by itself, demonstrate that every model can be retrained or that all scientific results have been independently regenerated. The repository distinguishes verified files from unresolved or unavailable historical artifacts. Do not reconstruct missing outputs from summaries or replace original records with newly generated substitutes; consult the relevant audit report for the scope of each verification.
 
