@@ -4,7 +4,7 @@
 
 ### Computational discovery and *de novo* design of antimicrobial peptides against ESKAPE-associated pathogens
 
-PACE combines machine-learning prediction with evolutionary sequence design to prioritize antimicrobial peptide (AMP) candidates across multiple bacterial targets. The study integrates AMP recognition, quantitative minimum inhibitory concentration (MIC) modeling, erythrocyte hemolysis prediction, and sequence optimization within a reproducible, data-driven research workflow.
+PACE combines machine-learning prediction with evolutionary sequence design to prioritize antimicrobial peptide (AMP) candidates across multiple bacterial targets. The study integrates AMP recognition, quantitative minimum inhibitory concentration (MIC) modeling, erythrocyte hemolysis prediction, and sequence optimization within a research workflow designed and implemented by the PACE study team.
 
 **Research contribution:** an interpretable design objective combining overall and worst-target predicted antimicrobial potency, modeled hemolytic selectivity, reference-sequence similarity, and sequence diversity to generate a focused library of **20 candidate peptides**.
 
@@ -45,7 +45,7 @@ The matched external representation benchmark reported ROC–AUC **0.912** (90D 
 | [Full supplementary datasets](S01/) | Numbered research folders, each with its supporting `DATA/` content |
 | [Dataset index](SUPPLEMENTARY_INDEX.csv) | Collection titles, counts, and workbook locations |
 | [Figure inventory](docs/05_FIGURE_INDEX.md) | Figure assets, supporting numerical records, and interpretation notes |
-| [GA run archive and manuscript alignment](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md) | Verified eight-configuration, ten-seed archive and distinction from S09/S10 analyses |
+| [GA run records and manuscript alignment](docs/08_GA_RUN_RECORDS_AND_MANUSCRIPT_ALIGNMENT.md) | Eight-configuration, ten-seed run records and distinction from S09/S10 analyses |
 | [GA implementation specification](docs/11_GA_IMPLEMENTATION_SPECIFICATION.md) | Fixed-weight scalar-fitness objective, operators, constraints, and execution settings |
 | [90-descriptor feature specification](docs/10_FEATURE_ENGINE_SPECIFICATION.md) | Descriptor counts, ordering, pH 7.4 charge implementation, and custom Boman-difference descriptor |
 | [Data and statistical provenance](docs/12_DATA_AND_STATISTICAL_PROVENANCE.md) | GRAMPA label scale, MIC sign-flip provenance, and distinct HC50 cluster-bootstrap records |
@@ -55,7 +55,7 @@ The matched external representation benchmark reported ROC–AUC **0.912** (90D 
 | [PACE Python pipeline](code/original_PACE/) | Curation, model development, evolutionary search and figure scripts |
 | [Canonical analysis scripts](code/analysis/) | Phase-specific benchmarks, numerical analysis and verification scripts; historical supplementary copies remain in [S12/DATA](S12/DATA/) |
 | [Repository navigation](docs/01_START_HERE.md) | Guided entry point and directory map |
-| [Reproducibility guide](docs/03_REPRODUCIBILITY.md) | Execution context, integrity verification and archive restoration |
+| [Research methods and computational checks guide](docs/03_RESEARCH_METHODS_AND_COMPUTATIONAL_CHECKS.md) | Study execution, computational checks, and large-file handling |
 | [Citation guidance](CITATION.md) | Study identity, version-specific referencing and attribution |
 
 ### Supplementary collections at a glance
@@ -93,9 +93,9 @@ PACE is organized as a connected computational research workflow. Source peptide
 | Candidate characterization | Sequence descriptors, similarity, applicability-domain, and ranking analyses | Twenty computationally prioritized candidate peptides |
 | Comparative generation | HydrAMP and AMPGAN v2 sequence-library analysis | Generated-library descriptors and common-surrogate rescoring |
 
-### Genetic-algorithm run archive
+### Genetic-algorithm run records
 
-The repository retains **80 seed-level GA result exports**, representing **eight optimization configurations evaluated across the same ten random seeds** (7, 29, 41, 73, 101, 131, 173, 211, 257, and 307). The primary design also records **480 screening assessments** and **42 paired statistical comparisons**. These records belong to the primary 8 × 10 experiment and must not be conflated with S09's five-configuration/two-seed sensitivity analysis or S10's ten-seed GA-versus-NSGA-II comparison. The complete inventory and interpretation are documented in the [GA run archive and manuscript alignment guide](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md); the original compressed files are preserved under [`results/ga_optimization/seed_runs/`](results/ga_optimization/seed_runs/).
+The study team generated and retained **80 seed-level GA result files**, representing **eight optimization configurations evaluated across the same ten random seeds** (7, 29, 41, 73, 101, 131, 173, 211, 257, and 307). The primary design also records **480 screening assessments** and **42 paired statistical comparisons**. These records belong to the primary 8 × 10 experiment and must not be conflated with S09's five-configuration/two-seed sensitivity analysis or S10's ten-seed GA-versus-NSGA-II comparison. The complete inventory and interpretation are documented in the [GA run records and manuscript alignment guide](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md); the original compressed files are preserved under [`results/ga_optimization/seed_runs/`](results/ga_optimization/seed_runs/).
 
 ### Repository directory guide
 
@@ -104,7 +104,7 @@ The repository retains **80 seed-level GA result exports**, representing **eight
 | S01–S12/ | Twelve topic-specific research collections containing detailed data, results, figures, and phase materials. |
 | supplementary/ | Consolidated Excel workbooks and the supplementary collection index. |
 | data/provenance/ | Canonical source-provenance table and dataset references. |
-| data/archives/ | Preserved research archives and packaged source materials. |
+| data/archives/ | Large source-data packages used in the study. |
 | code/original_PACE/ | Primary implementation of curation, feature generation, classification, regression, evolutionary design, and reporting. |
 | code/analysis/ | Phase-specific benchmark, rescoring, residual, verification, and figure-generation scripts. |
 | code/audit/ | Standalone research-output inspection utilities. |
@@ -118,7 +118,7 @@ The PACE workflow brings together four connected evidence layers: AMP-recognitio
 
 The supplementary collections extend the core workflow with measured activity controls, representation-learning benchmarks, multi-task comparisons, objective ablations, matched-budget optimization comparisons, and generated-library analyses. This organization enables readers to move from source data and modeling methods to individual candidate records and comparative research outputs.
 
-## Reproducibility
+## Computational checks and study execution
 
 Use Python 3 from a local clone of this repository:
 
@@ -133,7 +133,7 @@ python -m unittest discover -s tests -v
 python code/reassemble_archives.py --verify-only
 ```
 
-Large numerical archives in S06 and S10 are preserved as verifiable multipart files. To reconstruct them, run `python code/reassemble_archives.py`. The repository provides documented model configurations, retained results, and analysis scripts. Some historical workflow stages depend on fitted-model artifacts and upstream source versions that are not included in the deposit; consult the reproducibility guide before attempting a full replay.
+Large numerical files in S06 and S10 are stored in ordered parts. To reassemble the original files for analysis, run `python code/reassemble_archives.py`. The repository provides documented model configurations, retained results, and analysis scripts. Some historical workflow stages depend on fitted-model artifacts and upstream source versions that are not included in the deposit; consult the study methods and computational checks guide before running the complete analysis.
 
 ## Citation and data use
 
