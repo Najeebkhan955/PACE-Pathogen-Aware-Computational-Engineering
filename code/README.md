@@ -36,7 +36,7 @@ The audit/ directory is separate from the modeling workflow. Its utilities inspe
 
 ## Running integrity checks
 
-Run repository-level checks from the root of the cloned repository, not from inside code/. The commands and their scope are documented in docs/03_REPRODUCIBILITY.md. Depending on the utility, a successful check may confirm file hashes, manifest coverage, supplementary-index targets, notebook structure, Python syntax, or integrity of large study files.
+Run repository-level checks from the root of the cloned repository, not from inside code/. The commands and their scope are documented in docs/03_RESEARCH_METHODS_AND_COMPUTATIONAL_CHECKS.md. Depending on the utility, a successful check may confirm file hashes, manifest coverage, supplementary-index targets, notebook structure, Python syntax, or integrity of large study files.
 
 These checks answer specific software and data-integrity questions. They do not establish that all all earlier model-training stages can be rerun, that every unavailable artifact has been recovered, or that computationally designed peptides have experimental activity.
 
