@@ -67,7 +67,7 @@ The six MIC model endpoints are pathogen-associated groupings defined by the stu
 
 ## Computational checks and file integrity
 
-Run repository-level verification commands from the repository root, following [docs/03_REPRODUCIBILITY.md](03_REPRODUCIBILITY.md). Depending on the check, these utilities can establish whether deposited files match recorded checksums, whether manifests and supplementary indexes are internally consistent, and whether notebooks and Python files pass specified structural checks.
+Run repository-level verification commands from the repository root, following [docs/03_RESEARCH_METHODS_AND_COMPUTATIONAL_CHECKS.md](03_RESEARCH_METHODS_AND_COMPUTATIONAL_CHECKS.md). Depending on the check, these utilities can establish whether deposited files match recorded checksums, whether manifests and supplementary indexes are internally consistent, and whether notebooks and Python files pass specified structural checks.
 
 A passing integrity or continuous-integration workflow does **not**, by itself, demonstrate that every model can be retrained or that all scientific results have been independently regenerated. The repository distinguishes verified files from unresolved or unavailable historical artifacts. Do not reconstruct missing outputs from summaries or replace original records with newly generated substitutes; consult the relevant audit report for the scope of each verification.
 
