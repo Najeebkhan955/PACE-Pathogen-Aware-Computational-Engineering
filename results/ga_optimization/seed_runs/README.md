@@ -1,6 +1,6 @@
-# PACE genetic-algorithm seed-level result archive
+# PACE genetic-algorithm seed-level results
 
-This directory preserves the seed-level compressed CSV exports for the primary eight-configuration genetic-algorithm experiment. The archive contains **80 CSV.GZ files: eight named optimization configurations × ten shared random seeds**. Each file is one configuration–seed export; retain its filename to preserve provenance.
+This directory contains the seed-level compressed CSV exports for the primary eight-configuration genetic-algorithm experiment. The collection contains **80 CSV.GZ files: eight named optimization configurations × ten shared random seeds**. Each file is one configuration–seed export; retain its filename to preserve provenance.
 
 ## Verified experiment inventory
 
@@ -20,7 +20,7 @@ All eight configurations use the same ten seeds: **7, 29, 41, 73, 101, 131, 173,
 
 ## Scope distinction from supplementary collections S09 and S10
 
-The 80-file archive is the seed-level record for the eight-configuration GA experiment described above. It must not be conflated with the separately documented focused analyses in the numbered supplementary collections:
+The 80-file collection is the seed-level record for the eight-configuration GA experiment described above. It must not be conflated with the separately documented focused analyses in the numbered supplementary collections:
 
 - **S09** contains a later, focused objective-sensitivity/ablation analysis with five configurations and two seeds (7 and 29), represented by its own phase-specific history, run-summary, and lead files. Its five-by-two design is not the inventory of the 80-file archive.
 - **S10** contains a controlled fixed-weight GA versus NSGA-II comparison using ten matched seeds. Those ten matched seeds describe the optimizer comparison, not eight GA configurations multiplied by ten seeds.

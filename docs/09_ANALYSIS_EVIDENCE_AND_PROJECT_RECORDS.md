@@ -25,7 +25,7 @@ The S03 bootstrap table reports the following grouped-CV values:
 
 The interval for the 90D-minus-21D contrast includes zero; therefore, this table does not establish a statistically clear advantage for the 90D feature family in this comparison.
 
-The S05 file is a prediction-level record suitable for a separately specified cluster-aware paired analysis. It is not itself a cluster-level paired sensitivity summary. The existing uncertainty tables compare random-OOF and similarity-group-OOF residual performance, but they do not replace a pre-specified paired cluster bootstrap of within-cluster prediction differences.
+The S05 file is the paired prediction-level input. The separately calculated cluster-aware paired sensitivity result is now deposited at `results/uncertainty/cluster_paired_sensitivity_bootstrap.csv`, with its generating script at `code/analysis/cluster_paired_sensitivity_bootstrap.py`. The result resamples sequence clusters rather than individual rows; its scope and interpretation are described below. The earlier random-OOF versus similarity-group-OOF summary tables remain separate analyses.
 
 ### Cluster-bootstrap paired comparison
 
@@ -82,7 +82,7 @@ The notebook describes a potentially hour-long execution and notes that a runtim
 - Notebook: `code/notebooks/PACE_Phase8_ESM2_Independent_Benchmark.ipynb`.
 - Data-package manifest: `S06/DATA/manifest.json`.
 - Multipart data package: `S06/DATA/PACE_Phase8_ESM2_results.zip.part001` through `part009`.
-- Reassembly utility: `code/reassemble_data packages.py`.
+- Reassembly utility: `code/reassemble_archives.py`.
 
 The manifest records:
 
@@ -108,7 +108,7 @@ From the repository root:
 ```bash
 python code/verify_checksums.py
 python code/verify_repository_manifest.py
-python code/reassemble_data packages.py
+python code/reassemble_archives.py
 ```
 
 After reassembly, compare the extracted data package's `manifest.json` with the deposited `S06/DATA/manifest.json`, verify the recorded source-file SHA-256 values, and inspect the notebook's environment and execution cells. The Phase B notebook also calls these integrity and reassembly utilities before using the Phase 8 data package.

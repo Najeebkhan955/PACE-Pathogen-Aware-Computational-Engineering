@@ -1,4 +1,4 @@
-# Genetic-algorithm run run records and manuscript alignment
+# Genetic-algorithm run records and manuscript alignment
 
 ## Verified run records inventory
 
@@ -18,7 +18,7 @@ The PACE study contains 80 compressed seed-level GA result files under [`results
 
 The shared seed set is **7, 29, 41, 73, 101, 131, 173, 211, 257, and 307**. The files are named `<configuration>_seed_<seed>.csv.gz`; the per-directory README provides the complete configuration mapping.
 
-## Important distinction: the 80-run run records versus S09 and S10
+## Important distinction: the 80-run experiment versus S09 and S10
 
 The 80-file run records and the focused supplementary analyses are related to GA optimization but are not interchangeable experimental designs:
 
@@ -26,7 +26,7 @@ The 80-file run records and the focused supplementary analyses are related to GA
 - **S09 focused objective-ablation analysis:** five configurations × two seeds (7 and 29), with 10 run summaries, 450 history records, and 200 candidate records. This is a separate sensitivity analysis with its own phase-specific files.
 - **S10 optimizer comparison:** ten matched seeds comparing fixed-weight GA with NSGA-II. This is an algorithm comparison, not an eight-configuration ablation matrix.
 
-The prior documentation described the seed run records as being traceable to “configuration summaries in the S09/S10 supplementary materials,” which could incorrectly imply that S09 or S10 directly documents all 80 run records runs. This guide and the seed-run records README now explicitly separate those scopes.
+The primary 80-run experiment is documented by the seed-level exports in `results/ga_optimization/seed_runs/` and its run summary. S09 and S10 document separate analyses; neither is the source of the full 80-run configuration–seed matrix.
 
 ## Recommended manuscript wording
 
