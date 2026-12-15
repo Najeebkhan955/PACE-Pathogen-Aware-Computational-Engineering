@@ -10,7 +10,7 @@ This guide consolidates the availability and interpretation of the study's suppo
 
 - `S03/DATA/independent_sequence_cluster_bootstrap.csv` reports sequence-cluster bootstrap intervals for the grouped-CV discrimination comparison. It records 1,200 bootstrap iterations and uses distinct peptide sequence as the resampling group.
 - `S05/DATA/hemolysis_similarity_cluster_oof.csv` contains sequence-level observed values, cluster assignments, group-fold identifiers, group-held-out predictions, and ordinary 150-tree predictions.
-- `results/uncertainty/residual_metrics_verified.csv` independently reconciles stored file setd and recalculated residual metrics for random-OOF and similarity-group-OOF evaluation.
+- `results/uncertainty/residual_metrics_verified.csv` independently reconciles saved and recalculated residual metrics for random-OOF and similarity-group-OOF evaluation.
 - `results/uncertainty/similarity_group_error_increase.csv` summarizes the change in RMSE and MAE under similarity-group evaluation.
 
 ### What the current evidence supports
@@ -29,16 +29,16 @@ The S05 file is a prediction-level record suitable for a separately specified cl
 
 ### Cluster-bootstrap paired comparison
 
-The stored file setd S05 table contains 1,271 paired rows across 544 distinct sequence clusters. For each row, the observed HC₅₀ value is compared against both the similarity-group out-of-fold prediction and the stored file setd ordinary 150-tree prediction. The comparison resamples the 544 clusters with replacement (2,000 replicates; fixed xorshift32 seed 20261206), retaining all rows belonging to each sampled cluster. Confidence intervals are percentile intervals over the bootstrap distribution of paired metric differences.
+The saved S05 table contains 1,271 paired rows across 544 distinct sequence clusters. For each row, the observed HC₅₀ value is compared against both the similarity-group out-of-fold prediction and the saved ordinary 150-tree prediction. The comparison resamples the 544 clusters with replacement (2,000 replicates; fixed xorshift32 seed 20261206), retaining all rows belonging to each sampled cluster. Confidence intervals are percentile intervals over the bootstrap distribution of paired metric differences.
 
 | Metric | Ordinary 150-tree | Similarity-group OOF | Relative increase | 95% cluster-bootstrap interval for relative increase |
 |---|---:|---:|---:|---:|
 | RMSE (log₁₀ units) | 0.5965 | 0.7089 | 18.84% | 11.23%–26.59% |
 | MAE (log₁₀ units) | 0.4557 | 0.5744 | 26.07% | 17.40%–34.23% |
 
-Both paired cluster-bootstrap intervals are above zero, indicating higher error under the similarity-group OOF predictions than under the ordinary 150-tree comparator for this stored file setd HC₅₀ dataset. The point estimates are calculated on the same peptide rows, and the bootstrap resampling unit is the distinct sequence cluster rather than the individual peptide row.
+Both paired cluster-bootstrap intervals are above zero, indicating higher error under the similarity-group OOF predictions than under the ordinary 150-tree comparator for this saved HC₅₀ dataset. The point estimates are calculated on the same peptide rows, and the bootstrap resampling unit is the distinct sequence cluster rather than the individual peptide row.
 
-This is a comparison of the two stored file setd prediction columns, not a controlled experiment isolating the effect of data splitting alone: model training and prediction-generation procedures may differ. It is an internal, cluster-aware sensitivity analysis on the deposited dataset, not external validation or a calibrated uncertainty guarantee.
+This is a comparison of the two saved prediction columns, not a controlled experiment isolating the effect of data splitting alone: model training and prediction-generation procedures may differ. It is an internal, cluster-aware sensitivity analysis on the deposited dataset, not external validation or a calibrated uncertainty guarantee.
 
 Reproduce from the repository root with:
 
@@ -55,25 +55,25 @@ The script writes `results/uncertainty/cluster_paired_sensitivity_bootstrap.csv`
 - `code/notebooks/PACE_PhaseB_GA_10Seed_Ablation_Colab.ipynb` is the canonical notebook for the 10-seed objective-ablation design.
 - `results/ga_optimization/GA_run_summary.csv` contains the deposited run-level summary.
 - `results/ga_optimization/seed_runs/` contains the compressed run exports; its README documents eight configurations and ten shared seeds.
-- `docs/08_GA_RUN_RECORDS_AND_MANUSCRIPT_ALIGNMENT.md` documents the stored file set design and distinguishes it from the separate S09 and S10 experiments.
+- `docs/08_GA_RUN_RECORDS_AND_MANUSCRIPT_ALIGNMENT.md` documents the run design and distinguishes it from the separate S09 and S10 experiments.
 
-The stored file setd design is eight objective configurations × ten fixed seeds (80 configuration–seed exports). The notebook specifies a population of 240 and 45 generations per run. The ten seeds are 7, 29, 41, 73, 101, 131, 173, 211, 257, and 307.
+The saved design is eight objective configurations × ten fixed seeds (80 configuration–seed exports). The notebook specifies a population of 240 and 45 generations per run. The ten seeds are 7, 29, 41, 73, 101, 131, 173, 211, 257, and 307.
 
 ### Runner availability
 
-The notebook contains the complete executable workflow, including repository cloning, manifest checks, Phase 8 stored file set reassembly, model refitting, GA objective definitions, checkpointing, result export, and download instructions. The runner code is embedded in notebook cells and relies on a shared in-memory model context created earlier in the notebook.
+The notebook contains the complete executable workflow, including repository cloning, manifest checks, Phase 8 large-file assembly, model refitting, GA objective definitions, checkpointing, result export, and download instructions. The runner code is embedded in notebook cells and relies on a shared in-memory model context created earlier in the notebook.
 
 **Status: executable runner available in the canonical notebook; no separately maintained standalone Python runner is deposited.** Extracting a stand-alone script without preserving the model-fitting context, dependency pins, source acquisition, and checkpoint logic would risk creating a misleading or non-equivalent entry point. The notebook is therefore retained as the canonical execution source rather than duplicating its code.
 
 ### Execution route
 
 1. Open the canonical notebook in Google Colab.
-2. Run the setup cell to clone the public repository and execute the checksum, repository-manifest, and stored file set-reassembly checks.
+2. Run the setup cell to clone the public repository and execute the checksum, repository-manifest, and large-file assembly checks.
 3. Run the original-method model-refitting cell and confirm that it reports `ALL TRAINED MODELS READY`.
 4. Run the 8 × 10 GA cell. It checkpoints completed runs and produces `PACE_PhaseB_GA_10Seed_Results.zip`.
 5. Preserve the downloaded ZIP and its manifest alongside the run summary and per-run compressed exports.
 
-The notebook describes a potentially hour-long execution and notes that a runtime reset loses files stored under `/content`. The stored file setd outputs should be treated as the deposited results; rerunning the notebook is a rerunning the analysis, not a prerequisite for interpreting the existing stored file set.
+The notebook describes a potentially hour-long execution and notes that a runtime reset loses files stored under `/content`. The saved outputs should be treated as the deposited results; rerunning the notebook is rerunning the analysis, not a prerequisite for interpreting the existing data package.
 
 ## 3. Phase 8 source and execution audit
 
@@ -81,8 +81,8 @@ The notebook describes a potentially hour-long execution and notes that a runtim
 
 - Notebook: `code/notebooks/PACE_Phase8_ESM2_Independent_Benchmark.ipynb`.
 - Stored file set manifest: `S06/DATA/manifest.json`.
-- Multipart stored file set: `S06/DATA/PACE_Phase8_ESM2_results.zip.part001` through `part009`.
-- Reassembly utility: `code/reassemble_stored file sets.py`.
+- Multipart data package: `S06/DATA/PACE_Phase8_ESM2_results.zip.part001` through `part009`.
+- Reassembly utility: `code/reassemble_data packages.py`.
 
 The manifest records:
 
@@ -108,12 +108,12 @@ From the repository root:
 ```bash
 python code/verify_checksums.py
 python code/verify_repository_manifest.py
-python code/reassemble_stored file sets.py
+python code/reassemble_data packages.py
 ```
 
-After reassembly, compare the extracted stored file set's `manifest.json` with the deposited `S06/DATA/manifest.json`, verify the recorded source-file SHA-256 values, and inspect the notebook's environment and execution cells. The Phase B notebook also calls these integrity and reassembly utilities before using the Phase 8 stored file set.
+After reassembly, compare the extracted data package's `manifest.json` with the deposited `S06/DATA/manifest.json`, verify the recorded source-file SHA-256 values, and inspect the notebook's environment and execution cells. The Phase B notebook also calls these integrity and reassembly utilities before using the Phase 8 data package.
 
-**Status: provenance manifest, multipart stored file set, independent-benchmark notebook, and reassembly/verification route are deposited.** This repository-level audit documents the recorded provenance and execution and verification steps; it does not claim that a fresh end-to-end Phase 8 computation was executed as part of this documentation change.
+**Status: provenance manifest, multipart data package, independent-benchmark notebook, and reassembly/verification route are deposited.** This repository-level audit documents the recorded provenance and execution and verification steps; it does not claim that a fresh end-to-end Phase 8 computation was executed as part of this documentation change.
 
 ## 4. Reliability and generative-library audit
 
@@ -128,7 +128,7 @@ The following deposited files provide the numerical basis for reliability report
 
 The HC₅₀ conformal-coverage table reports 1,028/1,271 observations covered at nominal 80% coverage (observed 80.88%; median interval width 1.549 log10 units) and 1,164/1,271 at nominal 90% coverage (observed 91.58%; median interval width 2.047 log10 units).
 
-The residual verification table reports exact or floating-point-negligible agreement between recalculated and stored file setd RMSE, MAE, and 90th-percentile absolute-error values across the seven endpoints and both random-OOF and similarity-group-OOF records. These residual quantiles are explicitly diagnostic and are not a calibrated coverage guarantee for designed PACE leads.
+The residual verification table reports exact or floating-point-negligible agreement between recalculated and saved RMSE, MAE, and 90th-percentile absolute-error values across the seven endpoints and both random-OOF and similarity-group-OOF records. These residual quantiles are explicitly diagnostic and are not a calibrated coverage guarantee for designed PACE leads.
 
 Similarity-group evaluation increases error relative to random-OOF evaluation across the seven listed endpoints: RMSE increases range from 7.50% to 21.76%, and MAE increases range from 15.50% to 32.71%. This is an important generalization-sensitivity result and should be reported as such, rather than hidden inside a single aggregate performance value.
 
@@ -163,7 +163,7 @@ These values are common-surrogate model predictions. They are not measured antim
 | GA 10-seed notebook and runner | Notebook runner available; separate script not deposited | `code/notebooks/PACE_PhaseB_GA_10Seed_Ablation_Colab.ipynb` |
 | Cluster-level paired sensitivity | Available; paired cluster-bootstrap results deposited (1,271 rows; 544 clusters; 2,000 replicates) | `code/analysis/cluster_paired_sensitivity_bootstrap.py`; `results/uncertainty/cluster_paired_sensitivity_bootstrap.csv` |
 | Species-pooling verification | Available | `S07/DATA/Phase14A_species_pooled_vs_separate_OOF.csv`; `S07/DATA/Phase14A_species_models_scorecard.csv` |
-| Phase 8 source and execution audit | Provenance and verification route available; no fresh end-to-end rerun claimed | `S06/DATA/manifest.json`; Phase 8 notebook and nine stored file set parts |
+| Phase 8 source and execution audit | Provenance and verification route available; no fresh end-to-end rerun claimed | `S06/DATA/manifest.json`; Phase 8 notebook and nine split data parts |
 | Reliability/generative audit | Source summaries available; consolidated interpretation documented here | `results/uncertainty/`; `results/generative_benchmarks/` |
 
 ## Reporting convention
