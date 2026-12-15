@@ -1,46 +1,76 @@
-# PACE | Research repository guide and navigation
+# PACE research repository: start here
 
-The PACE repository is organized as a structured research resource for the computational identification, quantitative characterization, and evolutionary design of antimicrobial peptides targeting ESKAPE-associated bacterial pathogens. It brings together source-data provenance, curated peptide records, predictive-model evaluations, candidate sequences, supplementary workbooks, executable analysis scripts, figures, and supporting computational reports.
+PACE is a computational study of antimicrobial-peptide (AMP) recognition, activity modeling, and sequence design for ESKAPE-associated bacterial pathogens. This repository brings together source-data records, curated peptide and activity tables, model evaluations, optimization outputs, candidate sequences, figures, notebooks, and supplementary workbooks.
 
-This guide introduces the repository architecture and provides direct routes to the principal research materials. The numbered S01–S12 collections organize the scientific evidence by analytical topic, while the code, data, results, and documentation directories provide role-based access to the computational resources.
+The repository is organized in two complementary ways. The S01–S12 collections group materials by scientific question; the code/, data/, results/, docs/, and supplementary/ directories group them by function. Use the numbered collections to follow the evidence for a research topic and the role-based directories to locate software, inputs, outputs, and guidance.
 
-## Recommended entry points
+## A practical reading route
 
-For the fastest route, read the root [README](../README.md) for the study overview, then use this guide to locate the detailed records. The S01–S12 folders are the topic-based scientific collections; `code/`, `data/`, `results/`, `docs/`, and `supplementary/` are the role-based repository areas. These two views are complementary and should be retained.
+1. **Study overview:** Read the [main README](../README.md) for the research question, computational design, headline evaluations, and candidate output.
+2. **Data origins and definitions:** Consult [DATA_SOURCES.md](../DATA_SOURCES.md), the [data dictionary](02_DATA_DICTIONARY.md), and the [source-provenance table](../data/provenance/DATA_SOURCE_PROVENANCE.csv). These documents explain where input records originated and how endpoints are represented.
+3. **Scientific evidence:** Browse S01–S12 for the datasets, tables, figures, and phase-specific records supporting each research component.
+4. **Implementation:** Read [RUN_ORDER.md](../code/original_PACE/RUN_ORDER.md) before attempting the primary pipeline. Supporting analyses, notebooks, and audit utilities are grouped under code/analysis/, code/notebooks/, and code/audit/.
+5. **Reported outputs:** Use results/ and the [figure inventory](05_FIGURE_INDEX.md) to locate numerical exports, optimization records, figures, and supporting tables.
+6. **Reproduction requirements:** Read the [reproducibility guide](03_REPRODUCIBILITY.md) before running scripts. It describes available environments, verification commands, preserved archives, and dependencies or artifacts that may not be included.
 
-1. **Research overview:** read the repository README for the PACE framework, principal datasets, modeling strategy, and candidate-design results.
-2. **Supplementary workbooks:** browse the supplementary directory for consolidated, reader-friendly tables covering all twelve research collections.
-3. **Research figures:** use the [figure inventory](05_FIGURE_INDEX.md) to locate the current S08 candidate-characterization figures and their supporting CSV records.
-4. **Detailed research data:** use the numbered S01–S12 folders for the associated CSV files, FASTA sequences, figures, manifests, and phase-specific materials.
-5. **Primary computational implementation:** explore code/original_PACE/ and its RUN_ORDER.md guide for the ordered PACE modeling and design workflow.
-6. **Supporting analyses:** browse code/analysis/, code/audit/, and code/notebooks/ for phase-specific numerical analyses, verification utilities, and interactive research notebooks.
-7. **Derived outputs:** use results/ to locate optimization exports, model metrics, uncertainty analyses, generated-library comparisons, reports, and figures.
-8. **Data and reproducibility documentation:** consult [DATA_SOURCES.md](../DATA_SOURCES.md), the [data dictionary](02_DATA_DICTIONARY.md), [source-provenance table](../data/provenance/DATA_SOURCE_PROVENANCE.csv), [attribution guidance](04_ATTRIBUTION_AND_LICENSES.md), and [reproducibility instructions](03_REPRODUCIBILITY.md).
+## Find material by research question
 
-## Navigate by research question
-
-| Research question | Primary collections | Main materials |
+| Research question | Collection | Principal contents |
 |---|---|---|
-| Which source datasets and peptide records support PACE? | S01 | Provenance tables, curated MIC and hemolysis records, sequence curation |
-| How are antimicrobial peptides recognized computationally? | S02 | Classification predictions, model metrics, external benchmarks |
-| How does AMP recognition relate to measured antimicrobial activity? | S03 | Measured activity controls, sequence-grouped predictions, paired comparisons |
-| How is quantitative antimicrobial potency modeled? | S04 | Six MIC endpoint regressors, out-of-fold predictions, model metrics |
-| How is erythrocyte hemolysis characterized? | S05 | HC₅₀ records, predictions, residual and uncertainty analyses |
-| How are sequence representations and external models compared? | S06 | ESM-2, hybrid, composition–length, and QMAP benchmarks |
-| How are multi-target and cross-pathogen activity patterns examined? | S07 | Multi-task outputs, pooled/separate endpoint comparisons, measured-spectrum records |
-| What are the final PACE-designed peptide candidates? | S08 | Twenty candidate sequences, descriptors, predicted properties, applicability-domain tables |
-| How does the evolutionary objective influence candidate search? | S09 | Fitness components, seed runs, objective ablations |
-| How do optimization algorithms compare? | S10 | Fixed-weight GA and NSGA-II matched-run records |
-| How are generated peptide libraries evaluated? | S11 | HydrAMP and AMPGAN v2 libraries, common-surrogate rescoring |
-| Where are the computational scripts and verification records? | S12 and code/ | Analysis scripts, run records, manifests, and research reports |
+| Which peptide and activity records were assembled? | S01 | Dataset provenance, curation decisions, sequence records, MIC and hemolysis tables |
+| How well does the classifier recognize AMP sequences? | S02 | Held-out and external predictions, metrics, and benchmark records |
+| How does AMP recognition relate to measured activity? | S03 | Measured peptide–pathogen controls and prediction comparisons |
+| How is antimicrobial potency estimated? | S04 | Six pathogen-associated MIC endpoints, out-of-fold predictions, and model metrics |
+| How is erythrocyte hemolysis modeled? | S05 | HC₅₀ records, predictions, residual summaries, and uncertainty analyses |
+| How are sequence representations compared? | S06 | ESM-2, hybrid, composition–length, and QMAP benchmarks |
+| How are cross-target activity patterns examined? | S07 | Multi-task, pooled-species, species-associated, and measured-spectrum analyses |
+| Which sequences did PACE prioritize? | S08 | Twenty designed sequences, predicted properties, ranking, diversity, and applicability-domain records |
+| How does the GA objective affect search? | S09 | Fitness-component analyses, objective ablations, and seed-level sensitivity records |
+| How do optimization approaches compare? | S10 | Fixed-weight genetic algorithm and NSGA-II comparison records |
+| How were external generated libraries assessed? | S11 | HydrAMP and AMPGAN v2 libraries and common-surrogate rescoring |
+| Where are scripts and integrity records? | S12 and code/ | Research scripts, run records, manifests, and verification utilities |
 
-## Repository structure
+## Directory map
 
-- **S01–S12/** — topic-organized supplementary research collections.
-- **supplementary/** — consolidated Excel workbooks and the supplementary collection index.
-- **data/** — source-provenance records and preserved archives.
-- **code/** — primary pipeline, phase-specific analyses, notebooks, audit tools, and integrity utilities.
-- **results/** — derived numerical outputs, optimization records, model metrics, figures, and reports.
-- **docs/** — data dictionary, reproducibility guidance, attribution information, and scientific interpretation.
+- **S01/–S12/** — twelve topic-based collections of scientific data, results, figures, and phase materials.
+- **supplementary/** — consolidated Excel workbooks and the supplementary index.
+- **data/** — source-provenance records and preserved input archives.
+- **code/** — the primary PACE implementation, supporting analyses, notebooks, audit utilities, and repository checks.
+- **results/** — derived tables, model metrics, optimization exports, uncertainty analyses, figures, and reports.
+- **docs/** — study navigation, data definitions, reproducibility instructions, attribution information, and interpretation notes.
 
-Each collection README describes its scientific scope, constituent files, and recommended use. Use the S-series folders when following a research question, and use the role-based directories when locating software, source archives, generated results, or documentation. Avoid moving files out of their collection-specific `DATA/` folders unless a replacement path and all dependent links are updated together. For consistent interpretation, retain the distinction between measured source observations and model-predicted characteristics of newly designed peptides.
+Each collection README describes its scope and constituent files. Keep the numbered collections intact when navigating or citing the research record. Avoid moving files out of collection-specific DATA/ folders unless all references, manifests, and dependent scripts are updated together.
+
+## How the computational workflow fits together
+
+PACE proceeds from source-data curation to sequence representation, model evaluation, and candidate search:
+
+1. **Curation:** peptide sequences and activity records are assembled from documented resources, with provenance and eligibility information retained.
+2. **Sequence representation:** the primary feature engine calculates the documented 90 sequence-level descriptors.
+3. **AMP recognition:** a classifier estimates whether a sequence resembles an antimicrobial peptide.
+4. **Activity and hemolysis estimation:** separate models estimate pathogen-associated MIC endpoints and HC₅₀.
+5. **Evolutionary search:** the genetic algorithm combines modeled properties and sequence constraints to explore candidate sequences.
+6. **Candidate characterization:** selected sequences are described using predicted properties, similarity, diversity, and applicability-domain records.
+7. **Comparative analyses:** supplementary work evaluates alternative representations, modeling strategies, optimization settings, and generated peptide libraries.
+
+This is the computational logic of the study, not a guarantee that every historical stage can be rerun from the public deposit without additional artifacts. Consult RUN_ORDER.md and the reproducibility guide for information about inputs, fitted models, and environment requirements.
+
+## Interpreting the evidence
+
+Three kinds of records appear in this repository and must not be treated as interchangeable:
+
+- **Source measurements** are values reported in the underlying experimental datasets, such as observed MIC or hemolysis records.
+- **Model outputs** are estimates generated by trained classifiers or regression models. Their performance must be interpreted in light of the relevant held-out, cross-validation, or external evaluation design.
+- **Designed candidates** are sequences proposed by computational search. Their predicted MIC, HC₅₀, and selectivity values are hypotheses for experimental testing, not evidence of measured antimicrobial activity.
+
+The six MIC model endpoints are pathogen-associated groupings defined by the study's curation and modeling protocol. Interpret them using the endpoint definitions in the data dictionary and provenance documentation; do not assume that they represent six identical or fully independent biological assays.
+
+## Reproducibility and file integrity
+
+Run repository-level verification commands from the repository root, following [docs/03_REPRODUCIBILITY.md](03_REPRODUCIBILITY.md). Depending on the check, these utilities can establish whether deposited files match recorded checksums, whether manifests and supplementary indexes are internally consistent, and whether notebooks and Python files pass specified structural checks.
+
+A passing integrity or continuous-integration workflow does **not**, by itself, demonstrate that every model can be retrained or that all scientific results have been independently regenerated. The repository distinguishes verified files from unresolved or unavailable historical artifacts. Do not reconstruct missing outputs from summaries or replace original records with newly generated substitutes; consult the relevant audit report for the scope of each verification.
+
+## Data reuse and citation
+
+Before reusing a dataset, script, or result, check its source, license, endpoint definition, and processing history. The [attribution and licensing guide](04_ATTRIBUTION_AND_LICENSES.md), [source-provenance table](../data/provenance/DATA_SOURCE_PROVENANCE.csv), and [citation guidance](../CITATION.md) provide the relevant starting points. When citing the repository, identify the exact commit or release used so readers can locate the same version of the research record.

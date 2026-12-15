@@ -1,34 +1,47 @@
-# PACE computational code and research software
+# PACE computational code
 
-The code directory is the central location for executable computational resources supporting the PACE research framework. Use `original_PACE/` for the primary ordered workflow, `analysis/` for phase-specific analyses, and the dedicated audit and notebook folders for their respective supporting tasks. Its structure separates the primary end-to-end peptide-design workflow from phase-specific analysis programs, interactive research notebooks, independent audit utilities, and repository-integrity tools. This role-based organization makes it easier to identify the appropriate program for each research stage and to trace scripts to their associated data and results.
+This directory contains the software used to implement the PACE workflow and inspect its supporting analyses. The code is separated by purpose: original_PACE/ holds the primary research pipeline, analysis/ contains phase-specific analytical scripts, notebooks/ preserves interactive work, and audit/ contains focused checks of research outputs. Repository-level integrity utilities support validation of the deposited files and indexes.
 
-## Directory architecture
+The separation is deliberate. A script that generates a model output, a script that evaluates a supplementary comparison, and a utility that checks file integrity answer different questions. Keeping those roles distinct makes it easier to trace a reported result to its implementation without confusing scientific analysis with repository maintenance.
 
-| Location | Purpose and contents | Typical use |
+## Directory guide
+
+| Location | Contents | When to use it |
 |---|---|---|
-| original_PACE/ | Main PACE implementation, including source-data curation, sequence feature generation, AMP classification, MIC and HC₅₀ regression, genetic-algorithm optimization, candidate selection, figure generation, and supplementary workbook production. | Execute and inspect the principal computational workflow. |
-| analysis/ | Phase-organized analytical scripts supporting benchmarking, comparative rescoring, residual analysis, independent verification, and figure generation. | Reproduce or extend supplementary analyses. |
-| audit/ | Standalone programs for checking numerical outputs, data structure, and consistency of deposited research records. | Run focused analytical and repository audits. |
-| notebooks/ | Jupyter and Colab notebooks for exploratory analyses, model comparisons, generative-library work, and interactive research. | Review the documented computational experiments. |
-| Repository utilities | Checksum verification, repository-manifest verification, tracked-file manifest coverage, supplementary-index target checks, notebook JSON validation, and multipart archive reconstruction. | Verify deposited files, index links, notebook structure, and packaged numerical archives. |
+| original_PACE/ | Source-data curation, sequence feature generation, AMP classification, MIC and HC₅₀ regression, genetic-algorithm optimization, candidate selection, and reporting. | Inspect the primary PACE workflow and its intended execution order. |
+| analysis/ | Phase-specific programs for benchmarks, comparative rescoring, residual analysis, verification, and figure generation. | Trace a supporting analysis to its associated S01–S12 collection. |
+| audit/ | Standalone checks of numerical outputs, data structure, and consistency among deposited research records. | Run a focused audit without treating it as model training. |
+| notebooks/ | Jupyter and Colab notebooks for exploratory work, model comparisons, and generative-library analyses. | Review interactive analysis records and their documented execution context. |
+| Repository-level utilities | Checksum and manifest checks, manifest-coverage validation, supplementary-index validation, notebook validation, and multipart-archive verification or reconstruction. | Check the integrity and organization of the deposited repository. |
 
-## Recommended navigation order
+## Recommended inspection order
 
-1. Start with `original_PACE/RUN_ORDER.md` before executing the primary pipeline.
-2. Use the phase-specific README files in `analysis/` to locate supporting analyses.
-3. Use `audit/` for independent checks and `notebooks/` for interactive exploration.
-4. Run repository integrity utilities from the repository root, as described in `docs/03_REPRODUCIBILITY.md`.
+1. Read original_PACE/RUN_ORDER.md before attempting to execute the primary pipeline.
+2. Check the relevant phase README in analysis/ before running a supporting script.
+3. Inspect the corresponding S01–S12 collection to identify the input records and reported outputs associated with that analysis.
+4. For notebooks, check the recorded package versions, input paths, and execution notes before assuming that the notebook is self-contained.
+5. Run repository-integrity utilities from the repository root, following docs/03_REPRODUCIBILITY.md.
 
-Keep original workflow scripts, phase-specific analysis scripts, notebooks, and integrity utilities in their existing role-based locations. Avoid duplicating executable scripts across folders; link to the canonical implementation instead.
+## Primary workflow
 
-## Primary computational workflow
+The primary implementation is modular. Its documented stages include source-data validation and curation; calculation of the 90 sequence-level descriptors; AMP-recognition model development; pathogen-associated MIC and hemolysis regression; integrated candidate scoring; genetic-algorithm optimization; candidate selection; and production of figures and supplementary workbooks.
 
-The original PACE implementation follows a modular sequence: source-data validation and curation; 90-feature sequence representation; AMP-recognition model development; pathogen-associated MIC and hemolysis regression; integrated candidate scoring; evolutionary sequence optimization; lead selection; and generation of research figures and supplementary workbooks. Detailed command order, input locations, output locations, and execution examples are provided in original_PACE/RUN_ORDER.md.
+The intended order, required inputs, expected outputs, and execution examples are recorded in original_PACE/RUN_ORDER.md. Treat that file as the execution entry point rather than inferring script order from filenames.
 
-## Analysis and research records
+## Supporting analyses and notebooks
 
-The analysis directory groups supporting programs by research phase, making it straightforward to connect a benchmark or verification script with the corresponding S01–S12 collection. The notebooks directory preserves interactive computational records, while the audit directory keeps independent inspection tools separate from the main model-development code.
+The analysis/ directory contains scripts associated with specific research phases. Use the phase documentation and linked supplementary collection to establish what each script evaluates and which output it is expected to produce. The notebooks/ directory preserves interactive computational records; a notebook's presence should not be taken as proof that it can run without the original data, model artifacts, and software environment.
 
-## Integrity and reuse
+The audit/ directory is separate from the modeling workflow. Its utilities inspect deposited records and consistency conditions; they do not replace the underlying scientific analysis or establish biological validity.
 
-Run repository-level verification utilities from the repository root. Consult the data dictionary, source-provenance table, attribution guidance, and relevant phase README before reusing a script or derived table. Keep source measurements, model predictions, and optimization outputs clearly identified in downstream analyses.
+## Running integrity checks
+
+Run repository-level checks from the root of the cloned repository, not from inside code/. The commands and their scope are documented in docs/03_REPRODUCIBILITY.md. Depending on the utility, a successful check may confirm file hashes, manifest coverage, supplementary-index targets, notebook structure, Python syntax, or multipart-archive integrity.
+
+These checks answer specific software and data-integrity questions. They do not establish that all historical model-training stages can be reproduced, that every unavailable artifact has been recovered, or that computationally designed peptides have experimental activity.
+
+## Data handling and reuse
+
+Before using a script or output, identify whether its inputs are source measurements, curated records, model predictions, or optimization products. Preserve those distinctions in downstream analyses and manuscript descriptions. Consult the data dictionary, source-provenance table, attribution guidance, and relevant phase README before reusing third-party data or software.
+
+Avoid maintaining duplicate copies of executable scripts. Where a historical copy is retained as part of a supplementary research record, treat it as an archival item and use the documented canonical implementation for current navigation. Do not overwrite original scientific outputs or supplementary files during routine code cleanup.
