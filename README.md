@@ -95,7 +95,7 @@ PACE is organized as a connected computational research workflow. Source peptide
 
 ### Genetic-algorithm run records
 
-The study team generated and retained **80 seed-level GA result files**, representing **eight optimization configurations evaluated across the same ten random seeds** (7, 29, 41, 73, 101, 131, 173, 211, 257, and 307). The primary design also records **480 screening assessments** and **42 paired statistical comparisons**. These records belong to the primary 8 × 10 experiment and must not be conflated with S09's five-configuration/two-seed sensitivity analysis or S10's ten-seed GA-versus-NSGA-II comparison. The complete inventory and interpretation are documented in the [GA run records and manuscript alignment guide](docs/08_GA_RUN_ARCHIVE_AND_MANUSCRIPT_ALIGNMENT.md); the original compressed files are preserved under [`results/ga_optimization/seed_runs/`](results/ga_optimization/seed_runs/).
+The study team generated and retained **80 seed-level GA result files**, representing **eight optimization configurations evaluated across the same ten random seeds** (7, 29, 41, 73, 101, 131, 173, 211, 257, and 307). The primary design also records **480 screening assessments** and **42 paired statistical comparisons**. These records belong to the primary 8 × 10 experiment and must not be conflated with S09's five-configuration/two-seed sensitivity analysis or S10's ten-seed GA-versus-NSGA-II comparison. The complete inventory and interpretation are documented in the [GA run records and manuscript alignment guide](docs/08_GA_RUN_RECORDS_AND_MANUSCRIPT_ALIGNMENT.md); the original compressed files are preserved under [`results/ga_optimization/seed_runs/`](results/ga_optimization/seed_runs/).
 
 ### Repository directory guide
 
@@ -110,7 +110,7 @@ The study team generated and retained **80 seed-level GA result files**, represe
 | code/audit/ | Standalone research-output inspection utilities. |
 | code/notebooks/ | Interactive Jupyter and Colab research notebooks. |
 | results/ | Derived numerical outputs, optimization exports, model metrics, uncertainty analyses, figures, and reports. |
-| docs/ | Research navigation, data dictionary, reproducibility, attribution, and scientific interpretation guides. |
+| docs/ | Research navigation, data dictionary, study methods, attribution, and scientific interpretation guides. |
 
 ### Principal computational outputs
 
