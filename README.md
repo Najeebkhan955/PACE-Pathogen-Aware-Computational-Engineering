@@ -24,6 +24,12 @@ PACE combines machine-learning prediction with evolutionary sequence design to p
 
 These results describe specified predictive evaluations; activity and selectivity values for the 20 designed peptides are **computational predictions**, not measurements from prospective laboratory tests.
 
+## Original PACE methods and code developed for this study
+
+The PACE-specific analytical workflow was designed and implemented by the study team. This work includes peptide-data curation and preprocessing, the 90-descriptor feature engine, AMP-recognition model development, six pathogen-associated MIC regression models, HC₅₀ modeling, comparative and sensitivity analyses, the fixed-weight genetic-algorithm implementation, and the analysis code used to evaluate and prioritize the 20 candidate sequences.
+
+Public datasets and established external tools are acknowledged as source material, pretrained methods, or comparison methods where they were used. They are not presented as PACE-developed resources. The scientific contribution described here is the team's own integration, implementation, evaluation, and interpretation of these components in the PACE framework.
+
 ## PACE computational architecture
 
 1. **AMP recognition.** Ninety sequence-level descriptors (28 physicochemical, 20 amino-acid composition, and 42 composition–transition descriptors) support a soft-voting AMP classifier.
