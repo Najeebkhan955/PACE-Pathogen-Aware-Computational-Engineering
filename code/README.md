@@ -12,7 +12,7 @@ The separation is deliberate. A script that generates a model output, a script t
 | analysis/ | Phase-specific programs for benchmarks, comparative rescoring, residual analysis, verification, and figure generation. | Trace a supporting analysis to its associated S01–S12 collection. |
 | audit/ | Standalone checks of numerical outputs, data structure, and consistency among deposited research records. | Run a focused audit without treating it as model training. |
 | notebooks/ | Jupyter and Colab notebooks for exploratory work, model comparisons, and generative-library analyses. | Review interactive analysis records and their documented execution context. |
-| Repository-level utilities | Checksum and manifest checks, manifest-coverage validation, supplementary-index validation, notebook validation, and multipart-archive verification or reconstruction. | Check the integrity and organization of the deposited repository. |
+| Repository-level utilities | Checksum and manifest checks, manifest-coverage validation, supplementary-index validation, notebook validation, and large split-file verification or assembly. | Check the integrity and organization of the deposited repository. |
 
 ## Recommended inspection order
 
@@ -20,7 +20,7 @@ The separation is deliberate. A script that generates a model output, a script t
 2. Check the relevant phase README in analysis/ before running a supporting script.
 3. Inspect the corresponding S01–S12 collection to identify the input records and reported outputs associated with that analysis.
 4. For notebooks, check the recorded package versions, input paths, and execution notes before assuming that the notebook is self-contained.
-5. Run project verification utilities from the repository root, following docs/03_REPRODUCIBILITY.md.
+5. Run project verification utilities from the repository root, following docs/03_RESEARCH_METHODS_AND_COMPUTATIONAL_CHECKS.md.
 
 ## Primary workflow
 
@@ -36,12 +36,12 @@ The audit/ directory is separate from the modeling workflow. Its utilities inspe
 
 ## Running integrity checks
 
-Run repository-level checks from the root of the cloned repository, not from inside code/. The commands and their scope are documented in docs/03_REPRODUCIBILITY.md. Depending on the utility, a successful check may confirm file hashes, manifest coverage, supplementary-index targets, notebook structure, Python syntax, or large-file integrity.
+Run repository-level checks from the root of the cloned repository, not from inside code/. The commands and their scope are documented in docs/03_REPRODUCIBILITY.md. Depending on the utility, a successful check may confirm file hashes, manifest coverage, supplementary-index targets, notebook structure, Python syntax, or integrity of large study files.
 
-These checks answer specific software and data-integrity questions. They do not establish that all historical model-training stages can be reproduced, that every unavailable artifact has been recovered, or that computationally designed peptides have experimental activity.
+These checks answer specific software and data-integrity questions. They do not establish that all all earlier model-training stages can be rerun, that every unavailable artifact has been recovered, or that computationally designed peptides have experimental activity.
 
 ## Data handling and reuse
 
 Before using a script or output, identify whether its inputs are source measurements, curated records, model predictions, or optimization products. Preserve those distinctions in downstream analyses and manuscript descriptions. Consult the data dictionary, source-provenance table, attribution guidance, and relevant phase README before reusing third-party data or software.
 
-Avoid maintaining duplicate copies of executable scripts. Where a historical copy is retained as part of a supplementary research record, treat it as an archival item and use the documented canonical implementation for current navigation. Do not overwrite original scientific outputs or supplementary files during routine code cleanup.
+Avoid maintaining duplicate copies of executable scripts. Where a historical copy is retained as part of a supplementary research record, treat it as an historical research record and use the documented canonical implementation for current navigation. Do not overwrite original scientific outputs or supplementary files during routine code cleanup.
