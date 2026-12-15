@@ -24,4 +24,4 @@ The [data provenance table](data/provenance/DATA_SOURCE_PROVENANCE.csv) and [att
 
 ## Publication metadata
 
-A journal publication citation and permanent archival DOI are not currently specified in this repository record. When a peer-reviewed publication or archival DOI becomes available, add its complete bibliographic information here and retain the version-specific repository citation for computational reproducibility.
+A journal publication citation and permanent DOI are not currently specified in this repository record. When a peer-reviewed publication or DOI becomes available, add its complete bibliographic information here and retain the version-specific repository citation for version-specific identification of the code and data used.
