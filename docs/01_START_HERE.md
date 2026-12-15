@@ -11,7 +11,7 @@ The repository is organized in two complementary ways. The S01–S12 collections
 3. **Scientific evidence:** Browse S01–S12 for the datasets, tables, figures, and phase-specific records supporting each research component.
 4. **Implementation:** Read [RUN_ORDER.md](../code/original_PACE/RUN_ORDER.md) before attempting the primary pipeline. Supporting analyses, notebooks, and audit utilities are grouped under code/analysis/, code/notebooks/, and code/audit/.
 5. **Reported outputs:** Use results/ and the [figure inventory](05_FIGURE_INDEX.md) to locate numerical exports, optimization records, figures, and supporting tables.
-6. **Study execution and computational checks:** Read the [study methods and computational checks guide](03_REPRODUCIBILITY.md) before running scripts. It describes available environments, verification commands, stored research files, and dependencies or artifacts that may not be included.
+6. **Study execution and computational checks:** Read the [study methods and computational checks guide](03_RESEARCH_METHODS_AND_COMPUTATIONAL_CHECKS.md) before running scripts. It describes available environments, verification commands, stored research files, and dependencies or artifacts that may not be included.
 
 ## Find material by research question
 
@@ -34,7 +34,7 @@ The repository is organized in two complementary ways. The S01–S12 collections
 
 - **S01/–S12/** — twelve topic-based collections of scientific data, results, figures, and phase materials.
 - **supplementary/** — consolidated Excel workbooks and the supplementary index.
-- **data/** — source-provenance records and preserved input archives.
+- **data/** — source-provenance records and source-data packages.
 - **code/** — the primary PACE implementation, supporting analyses, notebooks, audit utilities, and repository checks.
 - **results/** — derived tables, model metrics, optimization exports, uncertainty analyses, figures, and reports.
 - **docs/** — study navigation, data definitions, study execution and computational check instructions, attribution information, and interpretation notes.
@@ -65,7 +65,7 @@ Three kinds of records appear in this repository and must not be treated as inte
 
 The six MIC model endpoints are pathogen-associated groupings defined by the study's curation and modeling protocol. Interpret them using the endpoint definitions in the data dictionary and provenance documentation; do not assume that they represent six identical or fully independent biological assays.
 
-## Reproducibility and file integrity
+## Computational checks and file integrity
 
 Run repository-level verification commands from the repository root, following [docs/03_REPRODUCIBILITY.md](03_REPRODUCIBILITY.md). Depending on the check, these utilities can establish whether deposited files match recorded checksums, whether manifests and supplementary indexes are internally consistent, and whether notebooks and Python files pass specified structural checks.
 
