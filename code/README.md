@@ -20,7 +20,7 @@ The separation is deliberate. A script that generates a model output, a script t
 2. Check the relevant phase README in analysis/ before running a supporting script.
 3. Inspect the corresponding S01–S12 collection to identify the input records and reported outputs associated with that analysis.
 4. For notebooks, check the recorded package versions, input paths, and execution notes before assuming that the notebook is self-contained.
-5. Run repository-integrity utilities from the repository root, following docs/03_REPRODUCIBILITY.md.
+5. Run project verification utilities from the repository root, following docs/03_REPRODUCIBILITY.md.
 
 ## Primary workflow
 
@@ -36,7 +36,7 @@ The audit/ directory is separate from the modeling workflow. Its utilities inspe
 
 ## Running integrity checks
 
-Run repository-level checks from the root of the cloned repository, not from inside code/. The commands and their scope are documented in docs/03_REPRODUCIBILITY.md. Depending on the utility, a successful check may confirm file hashes, manifest coverage, supplementary-index targets, notebook structure, Python syntax, or multipart-archive integrity.
+Run repository-level checks from the root of the cloned repository, not from inside code/. The commands and their scope are documented in docs/03_REPRODUCIBILITY.md. Depending on the utility, a successful check may confirm file hashes, manifest coverage, supplementary-index targets, notebook structure, Python syntax, or large-file integrity.
 
 These checks answer specific software and data-integrity questions. They do not establish that all historical model-training stages can be reproduced, that every unavailable artifact has been recovered, or that computationally designed peptides have experimental activity.
 
