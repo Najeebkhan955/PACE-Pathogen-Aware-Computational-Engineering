@@ -30,7 +30,7 @@ The prior documentation described the seed run records as being traceable to “
 
 ## Recommended manuscript wording
 
-“Eight genetic-algorithm objective configurations were evaluated across ten shared random seeds, yielding 80 configuration–seed runs. The corresponding compressed seed-level result exports are run recordsd in `results/ga_optimization/seed_runs/`. Separate focused objective-sensitivity and optimizer-comparison analyses are reported in Supplementary Collections S09 and S10, respectively.”
+“Eight genetic-algorithm objective configurations were evaluated across ten shared random seeds, yielding 80 configuration–seed runs. The corresponding compressed seed-level result exports are saved in `results/ga_optimization/seed_runs/`. Separate focused objective-sensitivity and optimizer-comparison analyses are reported in Supplementary Collections S09 and S10, respectively.”
 
 Use this wording only for the primary run records experiment. Report S09's five-configuration/two-seed design and S10's ten-seed GA-versus-NSGA-II comparison separately when describing those analyses.
 
