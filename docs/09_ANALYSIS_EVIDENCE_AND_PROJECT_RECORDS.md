@@ -80,7 +80,7 @@ The notebook describes a potentially hour-long execution and notes that a runtim
 ### Deposited provenance
 
 - Notebook: `code/notebooks/PACE_Phase8_ESM2_Independent_Benchmark.ipynb`.
-- Stored file set manifest: `S06/DATA/manifest.json`.
+- Data-package manifest: `S06/DATA/manifest.json`.
 - Multipart data package: `S06/DATA/PACE_Phase8_ESM2_results.zip.part001` through `part009`.
 - Reassembly utility: `code/reassemble_data packages.py`.
 
