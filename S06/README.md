@@ -18,7 +18,7 @@ The workbook offers a compact comparison of the evaluated representation familie
 
 ## Archived feature-matrix reproduction
 
-The split Phase 8 archive has been reconstructed and its SHA-256 verified. Its all_embeddings_and_features.npz contains 12,979 ordered sequences, a 12,979 × 90 float32 PACE matrix (X90), and a 12,979 × 320 float32 ESM-2 matrix. The embedded pace_original_features.py SHA-256 matches the S06 manifest. The archived and current PACE feature-engine bodies and feature-name ordering are identical.
+The Phase 8 ZIP is stored in the repository as nine tracked parts (`PACE_Phase8_ESM2_results.zip.part001` through `.part009`); the standalone ZIP is reconstructed in the audit workspace and is not a separate tracked file. The reconstructed archive SHA-256 is recorded below. Its all_embeddings_and_features.npz contains 12,979 ordered sequences, a 12,979 × 90 float32 PACE matrix (X90), and a 12,979 × 320 float32 ESM-2 matrix. The embedded pace_original_features.py SHA-256 matches the S06 manifest. The archived and current PACE feature-engine bodies and feature-name ordering are identical.
 
 A full regeneration from the 12,979 archived sequences reproduced all 1,168,110 X90 cells exactly after casting regenerated values to the archive's float32 storage dtype. The raw float64-versus-float32 comparison has a maximum relative difference of 5.9139 × 10⁻⁸, consistent with storage precision. The ESM-2 embeddings were inventoried but not independently regenerated in this audit. See [the full feature-matrix audit](../docs/17_FEATURE_MATRIX_ARCHIVE_REPRODUCIBILITY_AUDIT.md).
 
@@ -36,7 +36,7 @@ Use benchmark-specific cohort and metric definitions when comparing representati
 | QMAP_experimental_MIC_binarized_OOF.csv | 3610 | pace_phase12b_analysis/QMAP_experimental_MIC_binarized_OOF.csv | `af6b911f5c144d5f2fec6d3648a1283e87bc09d8b4b74dc4182e41fceb7d4967` |
 | QMAP_experimental_activity_discrimination_metrics.csv | 12 | pace_phase12b_analysis/QMAP_experimental_activity_discrimination_metrics.csv | `5022c8bddb21a845e3aa769521973e94e20cd5728ceae632a31639688d612fd0` |
 | QMAP_five_split_paired_differences.csv | 5 | pace_phase12b_analysis/QMAP_five_split_paired_differences.csv | `51dce015bc2bd39a107526611edeedbe12d7ffbfbfa06cb67269ed9c0d230e4b` |
-| PACE_Phase8_ESM2_results.zip |  | PACE_Phase8_ESM2_results.zip | `9daf9f932a07ec46121e9e65508c11d68874ceae5d771ec8dd7a3961342edeea` |
+| PACE_Phase8_ESM2_results.zip (reconstructed from nine tracked parts) |  | PACE_Phase8_ESM2_results.zip | `9daf9f932a07ec46121e9e65508c11d68874ceae5d771ec8dd7a3961342edeea` |
 | qmap_oof_predictions.csv | 14282 | PACE_Phase11B_QMAP_Results.zip::qmap_oof_predictions.csv | `e6f138f05a1335ca36ea00469a2e3c158c50656032148a3b5c8f852f40497c81` |
 | qmap_split_metrics.csv | 30 | PACE_Phase11B_QMAP_Results.zip::qmap_split_metrics.csv | `4d09d89efa776ff2898381dbd8a7e27d5cac4d67bbe60f152c15e10fb448fcb2` |
 | manifest.json |  | PACE_Phase8_ESM2_results.zip::manifest.json | `5b19ced319511979f2642cacdc171d8afa8babaef41a8696ef97a7e27adec681` |

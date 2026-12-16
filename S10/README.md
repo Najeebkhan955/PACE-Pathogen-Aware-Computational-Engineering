@@ -14,7 +14,7 @@ S10 contains the controlled comparison of the PACE fixed-weight genetic algorith
 - **Lead metrics:** independently recalculated candidate metrics for selected output sets.
 - **Controlled results archive:** packaged source tables and supporting analysis outputs.
 
-The S10 workbook provides a readable summary of the algorithm comparison, while CSV tables and the ZIP archive retain detailed numerical evidence. The collection complements S09 by evaluating alternative optimization strategies under the documented matched-budget design.
+The S10 workbook provides a readable summary of the algorithm comparison, while CSV tables and the reconstructed ZIP archive retain detailed numerical evidence. The ZIP is represented in the repository by six tracked parts (`PACE_Phase10B_Controlled_Results.zip.part001` through `.part006`); the standalone ZIP is reconstructed in the audit workspace and is not a separate tracked file. The collection complements S09 by evaluating alternative optimization strategies under the documented matched-budget design.
 
 ## Recommended use
 
@@ -38,5 +38,5 @@ The history audit also reports different counts for NSGA-II's final-generation u
 | cross_algorithm_consistency.csv | 10 | pace_phase10b_verified/cross_algorithm_consistency.csv | `95bff535599eff2530fd9a5554eb3339c4bbfc4ef99751d5f20da22ae97d06f3` |
 | history_checks.csv | 20 | pace_phase10b_verified/history_checks.csv | `b980f91846bdfaf4c35fe38bfa7c799eb7e3a12a32f5dcc83ea5aeefcb129a7b` |
 | lead_metrics_independently_verified.csv | 40 | pace_phase10b_verified/lead_metrics_independently_verified.csv | `9a704e889ed6425a0bef1731a1bc397f4b2e43daf2cb3f538e73491e7d2c15d2` |
-| PACE_Phase10B_Controlled_Results.zip |  | PACE_Phase10B_Controlled_Results.zip | `54f5e7472bbd0b638813d4415aabbb68134177500a4ea996ad0ee6cb314517cd` |
+| PACE_Phase10B_Controlled_Results.zip (reconstructed from six tracked parts) |  | PACE_Phase10B_Controlled_Results.zip | `54f5e7472bbd0b638813d4415aabbb68134177500a4ea996ad0ee6cb314517cd` |
 | S10_Supplementary_Tables.xlsx |  | Generated with artifact_tool from original verified CSV files | `285682d9ad4704dd9df13071829a68658e197f47b774cb0b2fb77fa79e47ec3d` |

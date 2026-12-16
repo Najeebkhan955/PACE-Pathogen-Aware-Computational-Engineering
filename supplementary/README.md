@@ -46,6 +46,6 @@ The S01 source and curation records establish the input data context. S02 and S0
 
 Use the [SUPPLEMENTARY_INDEX.csv](../SUPPLEMENTARY_INDEX.csv) for a machine-readable overview of collection titles and workbook locations. Each collection README lists its detailed files and provides a topic-specific description. The corresponding DATA directories contain the numerical records and supporting materials for research reuse.
 
-For dataset origin and source context, consult [DATA_SOURCES.md](../DATA_SOURCES.md) and [the provenance table](../data/provenance/DATA_SOURCE_PROVENANCE.csv). For file verification and archive restoration, follow the [reproducibility guide](../docs/03_REPRODUCIBILITY.md). For source attribution and reuse, see [the attribution guide](../docs/04_ATTRIBUTION_AND_LICENSES.md).
+For dataset origin and source context, consult [DATA_SOURCES.md](../DATA_SOURCES.md) and [the provenance table](../data/provenance/DATA_SOURCE_PROVENANCE.csv). For file verification and archive restoration, follow the [reproducibility guide](../docs/13_ENVIRONMENT_AND_EXECUTION.md). For source attribution and reuse, see [the attribution guide](../docs/04_ATTRIBUTION_AND_LICENSES.md).
 
 **Evidence convention:** experimental source measurements and model-derived properties of the 20 computationally designed PACE peptides are identified as separate evidence types throughout the collection.

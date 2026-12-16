@@ -6,7 +6,7 @@
 
 ## Archived source and integrity
 
-- Archive: S06/DATA/PACE_Phase8_ESM2_results.zip
+- Archive: reconstructed as `PACE_Phase8_ESM2_results.zip` from the nine tracked parts `S06/DATA/PACE_Phase8_ESM2_results.zip.part001` through `.part009` (the standalone ZIP is not tracked)
 - Archive size: 18,662,769 bytes
 - Reconstructed archive SHA-256: 9daf9f932a07ec46121e9e65508c11d68874ceae5d771ec8dd7a3961342edeea
 - ZIP integrity: passed

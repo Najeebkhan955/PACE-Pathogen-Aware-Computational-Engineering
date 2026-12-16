@@ -48,7 +48,7 @@ The analysis scripts, model settings, input locations, and expected outputs are 
 
 ## 5. Project checks
 
-Run the following commands from the repository root using Python 3:
+Run the following commands from the repository root using the environment described in [the environment and execution guide](13_ENVIRONMENT_AND_EXECUTION.md). The dependency declarations are minimum versions rather than a complete lockfile; install `pytest` as described there before running the pytest suite.
 
 ```bash
 python code/verify_checksums.py
@@ -58,6 +58,7 @@ python code/validate_supplementary_index.py
 python code/validate_notebooks.py
 python -m compileall -q code tests
 python -m unittest discover -s tests -v
+python -m pytest -q tests
 python code/reassemble_archives.py --verify-only
 ```
 
