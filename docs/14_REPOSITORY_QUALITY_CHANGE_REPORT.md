@@ -108,3 +108,7 @@ python code/reassemble_archives.py --verify-only
 ## Scientific integrity statement
 
 No original experimental data, S01–S12 supplementary materials, candidate sequences, model predictions, statistical result tables, or archived scientific output files were intentionally modified. Changes to the feature and GA Python modules are limited to module-level documentation strings. The branch is intended for pull-request review and is not merged into `main`.
+
+## Historical status clarification
+
+This report is a snapshot of the earlier `repository-quality-fixes-2026-12` branch and the repository state at the time its checks were recorded. Statements above that the earlier branch's pull request was open and unmerged, or that `main` was unchanged by that earlier work, are historical statements rather than live status indicators. For current branch, pull-request, and workflow status, consult GitHub directly. The present audit is being conducted on a separate branch and does not alter the historical verification record in this report.
