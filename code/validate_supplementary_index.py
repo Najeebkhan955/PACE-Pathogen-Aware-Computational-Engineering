@@ -25,8 +25,15 @@ def main() -> int:
             seen.add(group)
             for field in ("workbook", "resource_path"):
                 relative = (row.get(field) or "").strip()
-                if relative and not (ROOT / relative).is_file():
-                    missing.append(f"MISSING {field} target for {group}: {relative}")
+                if not relative:
+                    continue
+                target = ROOT / relative
+                # A trailing slash in the index explicitly denotes a directory;
+                # workbook and file targets are checked as regular files.
+                valid = target.is_dir() if relative.endswith(("/", "\\")) else target.is_file()
+                if not valid:
+                    expected = "directory" if relative.endswith(("/", "\\")) else "file"
+                    missing.append(f"MISSING {field} {expected} target for {group}: {relative}")
     print(f"Supplementary index groups: {len(seen)} | missing/invalid targets: {len(missing)}")
     for item in missing:
         print(item, file=sys.stderr)
