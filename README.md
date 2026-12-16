@@ -48,7 +48,7 @@ The matched external representation benchmark reported ROC–AUC **0.912** (90D 
 | Resource | Description |
 |---|---|
 | [Supplementary collections S01–S12](supplementary/) | Downloadable scientific workbooks with summary tables and results |
-| [Full supplementary datasets](S01/) | Numbered research folders, each with its supporting `DATA/` content |
+| [S01 source-curation collection](S01/) | Source-data provenance, peptide curation, and supporting `DATA/` records |
 | [Dataset index](SUPPLEMENTARY_INDEX.csv) | Collection titles, counts, and workbook locations |
 | [Figure inventory](docs/05_FIGURE_INDEX.md) | Figure assets, supporting numerical records, and interpretation notes |
 | [GA run records and manuscript alignment](docs/08_GA_RUN_RECORDS_AND_MANUSCRIPT_ALIGNMENT.md) | Eight-configuration, ten-seed run records and distinction from S09/S10 analyses |
